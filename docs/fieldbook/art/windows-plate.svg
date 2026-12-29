@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="384" viewBox="0 0 768 384" role="img" aria-labelledby="windows-plot-title windows-plot-desc">
+  <title id="windows-plot-title">The lead reverses between the two windows</title>
+  <desc id="windows-plot-desc">Original instructions: Plan B is 0.25 higher. Revised instructions: Plan A is 0.25 higher. Both windows have six of six paired exercises. Bars show supplied intervals.</desc>
+  <defs>
+    <pattern id="windows-paper-rule" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 9.5h10" stroke="#c0b5a2" stroke-opacity=".24"/>
+    </pattern>
+  </defs>
+  <rect width="768" height="384" fill="#eee7d6"/>
+  <path d="M0 0h384v384H0z" fill="#dbb6a1" fill-opacity=".21"/>
+  <path d="M384 0h384v384H384z" fill="#bed1bf" fill-opacity=".35"/>
+  <rect width="768" height="384" fill="url(#windows-paper-rule)"/>
+  <path d="M26 26h716v332H26z" fill="none" stroke="#524f40"/>
+  <path d="M384 73v242" stroke="#504b3b" stroke-width="2" stroke-dasharray="5 6"/>
+  <path d="M92 142h584 M92 259h584" fill="none" stroke="#a79d88"/>
+  <path d="M96 142l10-6m-10 6 10 6m566-6-10-6m10 6-10 6
+           M96 259l10-6m-10 6 10 6m566-6-10-6m10 6-10 6" fill="none" stroke="#a79d88"/>
+  <g font-family="Georgia,serif" text-anchor="middle">
+    <text x="211" y="64" font-size="29" fill="#823d28">Plan B higher</text>
+    <text x="557" y="64" font-size="29" fill="#205646">Plan A higher</text>
+    <text x="384" y="347" font-size="26" fill="#38372c">0</text>
+    <text x="207" y="114" font-size="26" fill="#423829">Original instructions</text>
+    <text x="561" y="231" font-size="26" fill="#293c31">Revised instructions</text>
+  </g>
+  <path d="M119 142h177m-177-12v24m177-24v24" stroke="#8b3e29" stroke-width="4"/>
+  <circle cx="207" cy="142" r="13" fill="#8b3e29"/>
+  <path d="M472 259h177m-177-12v24m177-24v24" stroke="#205646" stroke-width="4"/>
+  <path d="m561 243 16 16-16 16-16-16z" fill="#205646"/>
+  <g font-family="Georgia,serif" font-size="38" font-weight="bold" text-anchor="middle">
+    <text x="207" y="192" fill="#783420">−0.25</text>
+    <text x="561" y="309" fill="#1e4c3d">+0.25</text>
+  </g>
+</svg>

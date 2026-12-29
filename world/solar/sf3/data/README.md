@@ -1,0 +1,16 @@
+# Data credits
+
+Both files by **Yago Herrera & Aldo Serenelli**, Institute of Space Sciences. Distributed unchanged under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), not relicensed as ORIGIN code. Please keep these credits with downstream copies and indicate changes. The authors do not endorse this solver.
+
+- [Standard Solar Models B23 / SF-III, v1.2](https://doi.org/10.5281/zenodo.10822316) · [Zenodo](https://zenodo.org/records/10822316) · `SolarModels_ICE2023_v1.2.zip` · SHA-256 `382037d76ed35c9b50a4094d3ada3c90284af025c3235b49cda9d932699f87d0`.
+- [Astrophysical S-factors for H-burning stars, 1.0](https://doi.org/10.5281/zenodo.13945119) · [Zenodo](https://zenodo.org/records/13945119) · `SF3_S-factors.dat` · SHA-256 `7054dd1d7e282251c0d885191f6f84a391cbe0f7340fe846969c561614fe3fe2`.
+
+**Use and modifications.** The files above are the originals. This package reads only `struct+nu_SF3_AAG21.dat`, `fluxes_SF3_AAG21.dat`, and `Cs_obs.dat` from the archive's `SolarModels/` directory; it does not run the included code. The first two files contain GarStEC model predictions, not observations. The third contains BiSON helioseismic inversions. No opacity or equation-of-state tables are bundled.
+
+- The surface metal mixture is normalized per unit metal mass fraction Z to obtain the ion, electron, screening, and C+N catalyst number moments. For S11, S33, S34, S17, and S114, the available Taylor coefficients are converted to the solver's units. Stellar evolution does not read the reference model's central conditions, luminosity, radial abundance profiles, inversion values, or fluxes.
+- The original desktop export preserved attribution for the reference-data conversions; that export is not included in this source release. At the 2,001 tabulated r/R points, the comparison converts logged profile quantities to linear values and converts units to SI where applicable. It combines helium isotopes, sums metals, and interpolates this model to compute model-minus-B23 residuals. For the reference production distributions, tiny negative interpolation tails are clipped to zero before trapezoidal integration in r/R and normalization. This model integrates production over shell mass and interpolates in volume within each shell. The reference CN distribution combines nitrogen-13 and oxygen-15 contributions weighted by their fluxes. The solver does not simulate hep or fluorine-17. With CN disabled, the total is zero and the normalized distribution is undefined, so no curve is reported.
+- `bison13_inversions` reports each model's differences from the inversions at each series' own radii, not by matching row numbers. Relative RMS is the square root of the mean squared relative error across the radii, not a significance test weighted by the reported uncertainties.
+
+## Read the comparison data
+
+After a complete SF-III run, the `sun` host uses `sf3.Load()` to build the `sf3` comparison report. To read the reference data directly, import `github.com/origin-realm/origin/world/solar/sf3` and call `sf3.Load()`. It returns the B23 AAG21 model profiles and fluxes in `Points` and `Flux`, and the BiSON sound-speed and density inversions in `Sound` and `Density`. The loader reads the bundled v1.2 archive; you can verify the original files against the SHA-256 digests above.

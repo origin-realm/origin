@@ -1,0 +1,231 @@
+{
+  "identity": {
+    "semantic": true,
+    "metadata": false,
+    "aion_id": "sol-iii.closure.basalt-cove",
+    "name": "Basalt Cove Closure",
+    "version": "0.1.1",
+    "protocol_version": "0.1.0",
+    "hash_algorithm": "sha256-v1",
+    "content_hash": "sha256:302d0ede6620b4b34368ccf327e5b41ff810c3ff92d8375f15601e658017ca1b"
+  },
+  "genesis": {
+    "semantic": true,
+    "metadata": false,
+    "checkpoint": {
+      "ref": "basalt-cove.genesis",
+      "state_hash": "sha256:a05eb8845b6ac64abbe8e2704dad444347344cb79a9bc99cdcf5cc12506a0f56",
+      "at": 0,
+      "provenance": "authored-closure-fixture"
+    },
+    "entrance_anchors": ["north-bluff"],
+    "seed_commitment": "sha256:fcd752b11736359510d51524c67efda13195435e787b565ef4787db5e8417e7c",
+    "initial_entities": [
+      {
+        "entity_id": "weather",
+        "archetype": "weather-front",
+        "location": "north-bluff",
+        "components": {"phase": "calm", "rain-mm": 0},
+        "provenance": "genesis"
+      },
+      {
+        "entity_id": "causeway",
+        "archetype": "causeway",
+        "location": "north-bluff",
+        "components": {"water-mm": 40},
+        "provenance": "measured-at-genesis"
+      },
+      {
+        "entity_id": "locker",
+        "archetype": "locker",
+        "location": "signal-hut",
+        "components": {"open": false},
+        "provenance": "genesis"
+      },
+      {
+        "entity_id": "tide-card",
+        "archetype": "portable-artifact",
+        "location": "signal-hut",
+        "components": {"owner": "unowned"},
+        "provenance": "station-inventory"
+      },
+      {
+        "entity_id": "probe-tier-7",
+        "archetype": "tier-7-probe",
+        "location": "north-bluff",
+        "components": {"location": "north-bluff", "life-state": "active", "temperature-mk": 310150},
+        "provenance": "genesis-declared-standing"
+      },
+      {
+        "entity_id": "probe-tier-4",
+        "archetype": "tier-4-probe",
+        "location": "north-bluff",
+        "components": {"location": "north-bluff", "life-state": "active", "temperature-mk": 310150},
+        "provenance": "genesis-declared-standing"
+      }
+    ],
+    "residents": [
+      {"self_id": "self.basalt-cove.tier-7-probe", "incarnation_id": "incarnation.basalt-cove.tier-7-probe", "mind_epoch_id": "mind.basalt-cove.tier-7-probe", "entity_id": "probe-tier-7", "profile_id": "tier-7-probe"},
+      {"self_id": "self.basalt-cove.tier-4-probe", "incarnation_id": "incarnation.basalt-cove.tier-4-probe", "mind_epoch_id": "mind.basalt-cove.tier-4-probe", "entity_id": "probe-tier-4", "profile_id": "tier-4-probe"}
+    ]
+  },
+  "ontology": {
+    "semantic": true,
+    "metadata": false,
+    "components": [
+      {"component_id": "location", "kind": "id", "default": "north-bluff"},
+      {"component_id": "life-state", "kind": "string", "enum": ["active", "incapacitated", "departed"], "default": "active"},
+      {"component_id": "temperature-mk", "kind": "int", "minimum": 0, "maximum": 400000, "default": 310150},
+      {"component_id": "phase", "kind": "string", "enum": ["calm", "squall", "abated"], "default": "calm"},
+      {"component_id": "rain-mm", "kind": "int", "minimum": 0, "maximum": 1000, "default": 0},
+      {"component_id": "water-mm", "kind": "int", "minimum": 0, "maximum": 10000, "default": 40},
+      {"component_id": "drainage-mm", "kind": "int", "minimum": 10, "maximum": 14, "default": 12},
+      {"component_id": "open", "kind": "bool", "default": false},
+      {"component_id": "owner", "kind": "id", "default": "unowned"}
+    ],
+    "archetypes": [
+      {"archetype_id": "tier-7-probe", "required": ["location", "life-state", "temperature-mk"]},
+      {"archetype_id": "tier-4-probe", "required": ["location", "life-state", "temperature-mk"]},
+      {"archetype_id": "weather-front", "required": ["phase", "rain-mm"]},
+      {"archetype_id": "causeway", "required": ["water-mm"]},
+      {"archetype_id": "catchment", "required": ["drainage-mm"]},
+      {"archetype_id": "locker", "required": ["open"]},
+      {"archetype_id": "portable-artifact", "required": ["owner"]}
+    ]
+  },
+  "space": {
+    "semantic": true,
+    "metadata": false,
+    "unit": "millimetre",
+    "locations": [
+      {"location_id": "north-bluff", "anchor": {"x_mm": 0, "y_mm": 0, "z_mm": 12000}},
+      {"location_id": "south-ledge", "anchor": {"x_mm": 180000, "y_mm": 0, "z_mm": 9000}},
+      {"location_id": "signal-hut", "parent": "south-ledge", "anchor": {"x_mm": 190000, "y_mm": 8000, "z_mm": 10000}}
+    ],
+    "edges": [
+      {"from": "north-bluff", "to": "south-ledge", "verb": "cross"},
+      {"from": "south-ledge", "to": "north-bluff", "verb": "cross"},
+      {"from": "south-ledge", "to": "signal-hut", "verb": "enter"}
+    ]
+  },
+  "verbs": {
+    "semantic": true,
+    "metadata": false,
+    "verbs": [
+      {"verb_id": "cross", "arguments": [{"name": "target", "kind": "id", "required": true}], "target_kind": "location", "origins": ["resident-will"], "governing_law": "law.cross", "capability": "act.cross", "temporal_mode": "instant"},
+      {"verb_id": "enter", "arguments": [{"name": "target", "kind": "id", "required": true}], "target_kind": "location", "origins": ["resident-will"], "governing_law": "law.enter", "capability": "act.enter", "temporal_mode": "instant"},
+      {"verb_id": "open", "arguments": [{"name": "target", "kind": "id", "required": true}], "target_kind": "entity", "origins": ["resident-will"], "governing_law": "law.open", "capability": "act.open", "temporal_mode": "instant"},
+      {"verb_id": "take", "arguments": [{"name": "target", "kind": "id", "required": true}], "target_kind": "artifact", "origins": ["resident-will"], "governing_law": "law.take", "capability": "act.take", "temporal_mode": "instant"},
+      {"verb_id": "depart", "arguments": [], "target_kind": "none", "origins": ["resident-will"], "governing_law": "law.depart", "capability": "act.depart", "temporal_mode": "instant"},
+      {"verb_id": "storm-arrive", "arguments": [], "target_kind": "none", "origins": ["world-driver"], "governing_law": "law.storm-arrive", "capability": "world.weather", "temporal_mode": "instant"},
+      {"verb_id": "runoff", "arguments": [], "target_kind": "none", "origins": ["world-driver"], "governing_law": "law.runoff", "capability": "world.hydrology", "temporal_mode": "periodic"},
+      {"verb_id": "expose", "arguments": [], "target_kind": "none", "origins": ["world-driver"], "governing_law": "law.exposure", "capability": "world.weather", "temporal_mode": "periodic"},
+      {"verb_id": "storm-abate", "arguments": [], "target_kind": "none", "origins": ["world-driver"], "governing_law": "law.storm-abate", "capability": "world.weather", "temporal_mode": "instant"},
+      {"verb_id": "drain", "arguments": [], "target_kind": "none", "origins": ["world-driver"], "governing_law": "law.drain", "capability": "world.hydrology", "temporal_mode": "instant"}
+    ]
+  },
+  "laws": {
+    "semantic": true,
+    "metadata": false,
+    "laws": [
+      {"law_id": "law.cross", "version": "0.1.0", "implementation": "basalt/cross-v1", "governs": ["cross"], "reads": ["subject.location", "causeway.water-mm", "subject.life-state"], "writes": ["subject.location"], "depends_on": [], "precondition": {"op": "and", "args": [{"op": "eq", "path": "subject.life-state", "value": "active"}, {"op": "lte", "path": "causeway.water-mm", "value": 200}]}, "effects": [{"op": "set", "path": "subject.location", "value": {"from": "intent.target"}}], "invariants": [{"op": "exists", "path": "subject.location"}]},
+      {"law_id": "law.enter", "version": "0.1.0", "implementation": "basalt/enter-v1", "governs": ["enter"], "reads": ["subject.location", "subject.life-state"], "writes": ["subject.location"], "depends_on": [], "precondition": {"op": "eq", "path": "subject.life-state", "value": "active"}, "effects": [{"op": "set", "path": "subject.location", "value": "signal-hut"}], "invariants": [{"op": "exists", "path": "subject.location"}]},
+      {"law_id": "law.open", "version": "0.1.0", "implementation": "basalt/open-v1", "governs": ["open"], "reads": ["subject.location", "locker.open"], "writes": ["locker.open"], "depends_on": [], "precondition": {"op": "eq", "path": "subject.location", "value": "signal-hut"}, "effects": [{"op": "set", "path": "locker.open", "value": true}], "invariants": [{"op": "exists", "path": "locker.open"}]},
+      {"law_id": "law.take", "version": "0.1.0", "implementation": "basalt/take-v1", "governs": ["take"], "reads": ["subject.location", "locker.open", "tide-card.owner"], "writes": ["tide-card.owner"], "depends_on": ["law.open"], "precondition": {"op": "and", "args": [{"op": "eq", "path": "subject.location", "value": "signal-hut"}, {"op": "eq", "path": "locker.open", "value": true}]}, "effects": [{"op": "set", "path": "tide-card.owner", "value": {"from": "intent.self-id"}}], "invariants": [{"op": "exists", "path": "tide-card.owner"}]},
+      {"law_id": "law.depart", "version": "0.1.0", "implementation": "basalt/depart-v1", "governs": ["depart"], "reads": ["subject.location", "subject.life-state", "tide-card.owner", "weather.phase"], "writes": ["subject.life-state"], "depends_on": ["law.take"], "precondition": {"op": "and", "args": [{"op": "eq", "path": "subject.location", "value": "north-bluff"}, {"op": "eq", "path": "weather.phase", "value": "abated"}]}, "effects": [{"op": "set", "path": "subject.life-state", "value": "departed"}], "invariants": [{"op": "exists", "path": "subject.life-state"}]},
+      {"law_id": "law.storm-arrive", "version": "0.1.0", "implementation": "basalt/storm-arrive-v1", "governs": ["storm-arrive"], "reads": ["weather.phase"], "writes": ["weather.phase", "weather.rain-mm"], "depends_on": [], "precondition": {"op": "eq", "path": "weather.phase", "value": "calm"}, "effects": [{"op": "set", "path": "weather.phase", "value": "squall"}, {"op": "set", "path": "weather.rain-mm", "value": {"from": "entropy.storm-intensity"}}], "invariants": [{"op": "gte", "path": "weather.rain-mm", "value": 0}]},
+      {"law_id": "law.runoff", "version": "0.1.0", "implementation": "basalt/runoff-v1", "governs": ["runoff"], "reads": ["weather.rain-mm", "catchment.drainage-mm", "causeway.water-mm"], "writes": ["causeway.water-mm"], "depends_on": ["law.storm-arrive"], "precondition": {"op": "gt", "path": "weather.rain-mm", "value": 0}, "effects": [{"op": "add", "path": "causeway.water-mm", "value": {"from": "basalt/runoff-v1"}}], "invariants": [{"op": "gte", "path": "causeway.water-mm", "value": 0}]},
+      {"law_id": "law.exposure", "version": "0.1.0", "implementation": "basalt/exposure-v1", "governs": ["expose"], "reads": ["weather.phase", "subject.location", "subject.temperature-mk"], "writes": ["subject.temperature-mk", "subject.life-state"], "depends_on": ["law.storm-arrive"], "precondition": {"op": "eq", "path": "weather.phase", "value": "squall"}, "effects": [{"op": "add", "path": "subject.temperature-mk", "value": {"from": "basalt/exposure-v1"}}, {"op": "set", "path": "subject.life-state", "value": {"from": "basalt/exposure-v1"}}], "invariants": [{"op": "gte", "path": "subject.temperature-mk", "value": 0}]},
+      {"law_id": "law.storm-abate", "version": "0.1.0", "implementation": "basalt/storm-abate-v1", "governs": ["storm-abate"], "reads": ["weather.phase"], "writes": ["weather.phase", "weather.rain-mm"], "depends_on": ["law.storm-arrive"], "precondition": {"op": "eq", "path": "weather.phase", "value": "squall"}, "effects": [{"op": "set", "path": "weather.phase", "value": "abated"}, {"op": "set", "path": "weather.rain-mm", "value": 0}], "invariants": [{"op": "gte", "path": "weather.rain-mm", "value": 0}]},
+      {"law_id": "law.drain", "version": "0.1.0", "implementation": "basalt/drain-v1", "governs": ["drain"], "reads": ["weather.phase", "causeway.water-mm"], "writes": ["causeway.water-mm"], "depends_on": ["law.runoff", "law.storm-abate"], "precondition": {"op": "eq", "path": "weather.phase", "value": "abated"}, "effects": [{"op": "set", "path": "causeway.water-mm", "value": 40}], "invariants": [{"op": "gte", "path": "causeway.water-mm", "value": 0}]}
+    ]
+  },
+  "time": {
+    "semantic": true,
+    "metadata": false,
+    "clock": {"unit": "minute", "nanoseconds_per_moment": 60000000000, "start": 0, "end": 6},
+    "entry_windows": [{"start": 0, "end": 0}],
+    "chronostrata": [{"chronostratum_id": "holocene-fixture", "start": 0, "end": 6, "checkpoint_ref": "basalt-cove.genesis"}],
+    "simulation_regimes": [{"regime_id": "closure-exact", "start": 0, "end": 6, "step_moments": 1, "resolution": "one-minute-coastal-fixture"}],
+    "law_epochs": [{"law_epoch_id": "basalt-v1", "start": 0, "law_versions": {"law.cross": "0.1.0", "law.enter": "0.1.0", "law.open": "0.1.0", "law.take": "0.1.0", "law.depart": "0.1.0", "law.storm-arrive": "0.1.0", "law.runoff": "0.1.0", "law.exposure": "0.1.0", "law.storm-abate": "0.1.0", "law.drain": "0.1.0"}}]
+  },
+  "dynamics": {
+    "semantic": true,
+    "metadata": false,
+    "entropy_streams": [
+      {"stream_id": "storm-intensity", "algorithm": "sha256-counter-v1", "budget": 1, "domain": "weather.rain-mm", "distribution": "uniform-inclusive-int64-v1", "minimum": 18, "maximum": 22},
+      {"stream_id": "catchment-refinement", "algorithm": "sha256-counter-v1", "budget": 1, "domain": "catchment.drainage-mm", "distribution": "uniform-inclusive-int64-v1", "minimum": 10, "maximum": 14}
+    ],
+    "drivers": [
+      {"driver_id": "squall-arrives", "origin": "world-driver", "priority": 100, "cadence_moments": 1, "trigger": {"op": "eq", "path": "world.time", "value": 1}, "emits": "storm-arrive", "entropy_stream": "storm-intensity"},
+      {"driver_id": "rain-runs-off", "origin": "world-driver", "priority": 90, "cadence_moments": 1, "trigger": {"op": "eq", "path": "world.time", "value": 1}, "emits": "runoff"},
+      {"driver_id": "cold-exposure", "origin": "world-driver", "priority": 80, "cadence_moments": 1, "trigger": {"op": "and", "args": [{"op": "gte", "path": "world.time", "value": 1}, {"op": "lte", "path": "world.time", "value": 4}]}, "emits": "expose"},
+      {"driver_id": "squall-abates", "origin": "world-driver", "priority": 100, "cadence_moments": 1, "trigger": {"op": "eq", "path": "world.time", "value": 5}, "emits": "storm-abate"},
+      {"driver_id": "causeway-drains", "origin": "world-driver", "priority": 90, "cadence_moments": 1, "trigger": {"op": "eq", "path": "world.time", "value": 5}, "emits": "drain"}
+    ]
+  },
+  "observation": {
+    "semantic": true,
+    "metadata": false,
+    "profiles": [
+      {"profile_id": "tier-7-probe", "channels": ["sight", "touch", "literacy"], "range_mm": 250000, "exposure_delta_mk": -500, "fields": [
+        {"name": "exact-water", "source_path": "causeway.water-mm", "transform": "integer-identity-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}},
+        {"name": "exact-temperature", "source_path": "subject.temperature-mk", "transform": "integer-identity-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}},
+        {"name": "tide-card-text", "source_path": "tide-card.owner", "transform": "literacy-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}
+      ]},
+      {"profile_id": "tier-4-probe", "channels": ["sight", "touch"], "range_mm": 80000, "exposure_delta_mk": -4000, "fields": [
+        {"name": "categorical-water", "source_path": "causeway.water-mm", "transform": "passable-category-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}},
+        {"name": "temperature-band", "source_path": "subject.temperature-mk", "transform": "temperature-band-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}
+      ]}
+    ],
+    "memory_policy": {"mode": "encoded-experience", "requires_receipt": true, "raw_ledger_allowed": false}
+  },
+  "lifecycle": {
+    "semantic": true,
+    "metadata": false,
+    "initial_state": "active",
+    "transitions": [
+      {"from": "active", "to": "incapacitated", "law": "law.exposure"},
+      {"from": "active", "to": "departed", "law": "law.depart"}
+    ],
+    "outcomes": [
+      {"outcome_id": "artifact-returned", "predicate": {"op": "and", "args": [{"op": "eq", "path": "subject.life-state", "value": "departed"}, {"op": "eq", "path": "subject.location", "value": "north-bluff"}, {"op": "eq", "path": "tide-card.owner", "value": {"from": "subject.self-id"}}, {"op": "eq", "path": "weather.phase", "value": "abated"}]}, "disposition": "exit", "world_policy": "seal-run", "body_policy": "remain-in-aion", "memory_policy": "encoded-experience", "export_policy": "portable-only", "priority": 100},
+      {"outcome_id": "cold-incapacitation", "predicate": {"op": "eq", "path": "subject.life-state", "value": "incapacitated"}, "disposition": "suspend", "world_policy": "seal-visit", "body_policy": "remain-in-aion", "memory_policy": "encoded-experience", "export_policy": "no-artifacts", "priority": 90}
+    ]
+  },
+  "boundary": {
+    "semantic": true,
+    "metadata": false,
+    "admission": {
+      "policy_id": "field-entry",
+      "allowed_origin_aions": ["origin.field"],
+      "memory_mode": "seal",
+      "allowed_capabilities": ["act.cross", "act.enter", "act.open", "act.take", "act.depart"],
+      "artifact_policy": {"mode": "none", "allowed_kinds": []},
+      "credential_kinds": ["closure-probe-v1"],
+      "destination_archetype": "tier-7-probe",
+      "destination_profile": "tier-7-probe",
+      "entrance_anchor": "north-bluff",
+      "create_local_body": true,
+      "require_exclusive_lease": true
+    },
+    "export": {
+      "memory_mode": "encoded-experience",
+      "allowed_artifacts": ["tide-card"],
+      "allowed_capabilities": [],
+      "ledger_mode": "lineage-attestation",
+      "body_mode": "remain-in-aion"
+    }
+  },
+  "materialization": {
+    "semantic": true,
+    "metadata": false,
+    "regions": [
+      {"region_id": "catchment", "initial_tier": "latent", "commitment_status": "summary-committed", "summary_hash": "sha256:3840f6484bc391d56eead9ed67b35e8ade480c42464a19a9033866904fa6645d", "materializer": "basalt/catchment-v1", "version": "0.1.0", "entropy_stream": "catchment-refinement", "demand_paths": ["catchment.drainage-mm"], "catch_up_law": "law.runoff"}
+    ],
+    "refinements": [
+      {"region_id": "catchment", "invariant": "detail-implies-summary-v1", "summary_constraints": [{"path": "catchment.drainage-mm", "kind": "interval", "minimum": 10, "maximum": 14}], "projection": "basalt/drainage-projection-v1", "projection_version": "0.1.0"}
+    ],
+    "temporary_state": {"discardable": true, "may_cause": false, "may_be_perceived": false, "may_be_exported": false, "may_consume_semantic_entropy": false}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "cistern",
+  "name": "Cistern Watcher",
+  "steps": 6,
+  "step_unit": "action turns",
+  "clock": {"unit": "action turns"},
+  "quantities": [
+    {"key": "level", "name": "Water level", "unit": "point", "kind": "stock", "range": [0, 10]},
+    {"key": "capacity", "name": "Capacity", "unit": "point", "kind": "stock"},
+    {"key": "target", "name": "Target water level", "unit": "point", "kind": "stock"},
+    {"key": "fills", "name": "Successful fills", "unit": "turn", "kind": "stock"},
+    {"key": "drains", "name": "Successful drains", "unit": "turn", "kind": "stock"},
+    {"key": "waits", "name": "Waits in place", "unit": "turn", "kind": "stock"}
+  ],
+  "conserves": [
+    {"name": "Water enters and leaves only through actions", "sum": {"level": 1}, "in": "choice", "only": {"outcome": "granted"},
+     "amounts": {"fill": 3, "drain": -2, "overfill": 5, "wait": 0}}
+  ],
+  "controls": [
+    {"key": "choice", "name": "Next action", "unit": "option", "type": "string",
+     "note": "Six steps reach water level 6; it cannot exceed capacity 10, and a denied action still uses a step. No model is needed.",
+     "choices": ["fill", "drain", "wait", "overfill"]}
+  ]
+}

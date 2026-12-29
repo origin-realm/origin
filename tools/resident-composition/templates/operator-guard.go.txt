@@ -1,0 +1,341 @@
+// The guarded operator is emitted only for the composer's -guarded option.
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"github.com/origin-realm/origin/installation"
+	"github.com/origin-realm/origin/installation/callbudget"
+	"github.com/origin-realm/origin/kosmos/aions/metron"
+	"github.com/origin-realm/origin/nous/oracle"
+	"github.com/origin-realm/origin/nous/resident/supervision"
+	"github.com/origin-realm/origin/proto/spec"
+)
+
+const (
+	guardPhases      = 2
+	maxGuardEvidence = 64 << 10
+)
+
+func init() {
+	guardedCommand = runGuard
+}
+
+type guardOffer struct {
+	binding  *supervision.OperatorBinding
+	config   supervision.Config
+	provider func(spec.SelfID) oracle.Oracle
+}
+
+type guardReport struct {
+	Charged  int                           `json:"charged_calls"`
+	Limit    int                           `json:"call_limit"`
+	Progress *supervision.OperatorProgress `json:"progress,omitempty"`
+	Lab      *guardLab                     `json:"verified_lab,omitempty"`
+}
+
+// Keep authored measurements in the readout, not reports or request text.
+type guardLab struct {
+	SampleSerial int64                `json:"sample_serial"`
+	Ready        bool                 `json:"ready"`
+	Measurements []metron.Measurement `json:"measurements"`
+}
+
+func runGuard(ctx context.Context, args []string, offers map[string]installation.InstallationOffer) error {
+	if len(args) == 0 {
+		return errors.New("guard requires init, check, or advance")
+	}
+	mode := args[0]
+	switch mode {
+	case "init", "check", "advance":
+	default:
+		return errors.New("guard requires init, check, or advance")
+	}
+	flags := flag.NewFlagSet("guard "+mode, flag.ContinueOnError)
+	name := flags.String("offer", "", "one compiled METRON offer: notebook or assay")
+	directory := flags.String("directory", "", "dedicated guarded installation directory")
+	expect := flags.String("expect", "", "independently retained Position file")
+	save := flags.String("save", "", "new Position file outside the installation")
+	receiptPath := flags.String("receipts", "", "optional independent JSON array of WorkReceipt values")
+	lab := flags.Bool("lab", false, "read only the verified METRON laboratory state as the trusted local operator")
+	if err := flags.Parse(args[1:]); err != nil {
+		return err
+	}
+	selected, found := offers[*name]
+	if flags.NArg() != 0 || *directory == "" || !found {
+		return errors.New("guard requires -directory and one explicit -offer (notebook or assay)")
+	}
+	if mode == "init" && (*save == "" || *expect != "" || *receiptPath != "" || *lab) {
+		return errors.New("guard init requires -save and does not accept -expect, -receipts, or -lab")
+	}
+	if mode == "check" && (*expect == "" || *save != "") ||
+		mode == "advance" && (*expect == "" || *save == "" || *lab) {
+		return errors.New("guard check requires -expect; guard advance requires -expect and -save")
+	}
+	root, err := filepath.Abs(*directory)
+	if err != nil {
+		return err
+	}
+	offer, err := bindGuardOffer(*name, selected)
+	if err != nil {
+		return err
+	}
+	world, budget := filepath.Join(root, "world"), filepath.Join(root, "budget")
+	if mode == "init" {
+		if err := ordinaryGuardDirectory(filepath.Dir(root)); err != nil {
+			return err
+		}
+		if _, err := os.Lstat(root); !errors.Is(err, os.ErrNotExist) {
+			return errors.New("guard init requires a new, absent installation directory")
+		}
+		return writeGuardResult(root, *save, func() (callbudget.Position, guardReport, error) {
+			return enrollGuard(ctx, offer, root, world, budget)
+		})
+	}
+	if err := ordinaryGuardDirectory(root); err != nil {
+		return err
+	}
+	var retained callbudget.Position
+	if err := readGuardEvidence(root, *expect, &retained); err != nil {
+		return fmt.Errorf("read retained position: %w", err)
+	}
+	var receipts []callbudget.WorkReceipt
+	if *receiptPath != "" {
+		if err := readGuardEvidence(root, *receiptPath, &receipts); err != nil {
+			return fmt.Errorf("read independent work receipts: %w", err)
+		}
+		if receipts == nil {
+			return errors.New("work receipts must be a JSON array")
+		}
+	}
+	ledger, err := callbudget.Open(budget, retained.Pin)
+	if err != nil {
+		return err
+	}
+	// These are independently retained expectations, not a new cut inferred
+	// from either restored store. No provider factory runs on this path.
+	if err := ledger.VerifyHandoff(ctx, offer.binding, world, retained, receipts...); err != nil {
+		return err
+	}
+	snapshot, err := ledger.Inspect()
+	if err != nil {
+		return err
+	}
+	report := guardReport{Charged: len(snapshot.Calls), Limit: snapshot.Pin.Limit}
+	if mode == "check" {
+		if *lab {
+			view, err := offer.binding.Inspect(ctx, world, supervision.OperatorAccess{TrustedOperator: true, IncludePrivate: true})
+			if err != nil {
+				return err
+			}
+			actual := supervision.OperatorCut{OperationalRevision: view.Revision, History: view.StoredWorldPrefix}
+			if actual != retained.Cut || view.Private == nil || !view.WorldPrefixVerified || !view.OperationsConsistent {
+				return fmt.Errorf("%w: laboratory view does not match the retained cut", supervision.ErrConflict)
+			}
+			value, err := observedLab(view)
+			if err != nil {
+				return err
+			}
+			report.Lab = &guardLab{
+				SampleSerial: value.SampleSerial, Ready: value.Ready, Measurements: value.Measurements,
+			}
+		}
+		return printResult(report, nil)
+	}
+	if report.Charged+len(offer.config.Residents) > report.Limit {
+		return callbudget.ErrExhausted
+	}
+	return writeGuardResult(root, *save, func() (callbudget.Position, guardReport, error) {
+		devices := make(map[spec.SelfID]oracle.Oracle, len(offer.config.Residents))
+		for _, member := range offer.config.Residents {
+			devices[member.SelfID] = offer.provider(member.SelfID)
+		}
+		progress, next, err := ledger.AdvanceFrom(ctx, offer.binding, world, retained, devices, receipts...)
+		if err != nil {
+			return callbudget.Position{}, report, err
+		}
+		report.Charged += progress.Completed * len(offer.config.Residents)
+		report.Progress = &progress
+		return next, report, nil
+	})
+}
+
+func bindGuardOffer(name string, offer installation.InstallationOffer) (guardOffer, error) {
+	if offer.World != "metron/first-measure" || offer.ResidentProfile != "metron/static" ||
+		offer.DeviceProfile == "" || offer.Version == "" || offer.Assemble == nil || offer.Provider == nil {
+		return guardOffer{}, errors.New("guard supports only the compiled static METRON offer")
+	}
+	hosted, config, err := offer.Assemble()
+	if err != nil {
+		return guardOffer{}, err
+	}
+	if hosted == nil || hosted.Realm() == nil || config.PopulationVersion != supervision.StaticPopulationVersion ||
+		config.PhaseLimit < guardPhases || config.PhaseLimit < offer.MinimumPhases || config.PhaseLimit > offer.MaximumPhases {
+		return guardOffer{}, errors.New("guard requires a bound METRON realm and a static roster for both example phases")
+	}
+	// Distinguish the two authored device policies and versions even when
+	// their underlying realm and roster are structurally identical.
+	offerDigest, err := spec.CanonicalDigest([]string{"resident-composition/guard/1", name, offer.World, offer.ResidentProfile, offer.DeviceProfile, offer.Version})
+	if err != nil {
+		return guardOffer{}, err
+	}
+	config.RunID = spec.RunID("run.metron.guard." + strings.TrimPrefix(string(offerDigest), "sha256:"))
+	// Match the owned typed value accepted by supervision.BindOperator.
+	data, err := json.Marshal(config)
+	if err != nil {
+		return guardOffer{}, err
+	}
+	var owned supervision.Config
+	if err := json.Unmarshal(data, &owned); err != nil {
+		return guardOffer{}, err
+	}
+	digest, err := spec.CanonicalDigest(owned)
+	if err != nil {
+		return guardOffer{}, err
+	}
+	binding, err := supervision.BindOperator(hosted, owned, supervision.OperatorIdentity{
+		RunID: owned.RunID, GenesisSelf: owned.GenesisSelf,
+		Scripture: hosted.Realm().ContentHash(), ConfigDigest: digest,
+	})
+	return guardOffer{binding: binding, config: owned, provider: offer.Provider}, err
+}
+
+func enrollGuard(ctx context.Context, offer guardOffer, root, world, budget string) (callbudget.Position, guardReport, error) {
+	if err := os.Mkdir(root, 0700); err != nil {
+		return callbudget.Position{}, guardReport{}, err
+	}
+	session, err := offer.binding.Create(ctx, world)
+	if err != nil {
+		return callbudget.Position{}, guardReport{}, err
+	}
+	status, err := session.Status()
+	if err := errors.Join(err, session.Close()); err != nil {
+		return callbudget.Position{}, guardReport{}, err
+	}
+	limit := guardPhases * len(offer.config.Residents)
+	ledger, err := callbudget.Create(budget, offer.binding, offer.config, limit)
+	if err != nil {
+		return callbudget.Position{}, guardReport{}, err
+	}
+	position, err := ledger.CapturePosition(ctx, offer.binding, world, status.Cut)
+	return position, guardReport{Limit: limit}, err
+}
+
+// Reserve the caller's independent destination before any initialization or
+// provider entry. A failing run can leave an empty or partial file, never an
+// overwritten position or an automatic replacement for the input position.
+func writeGuardResult(root, path string, run func() (callbudget.Position, guardReport, error)) error {
+	path, err := guardArtifactPath(root, path)
+	if err != nil {
+		return err
+	}
+	file, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	if err != nil {
+		return fmt.Errorf("reserve new position file: %w", err)
+	}
+	position, report, err := run()
+	if err != nil {
+		return errors.Join(err, file.Close())
+	}
+	err = json.NewEncoder(file).Encode(position)
+	if err == nil {
+		err = file.Sync()
+	}
+	if err := errors.Join(err, file.Close()); err != nil {
+		return fmt.Errorf("position output was not confirmed; do not retry an unresolved call: %w", err)
+	}
+	return printResult(report, nil)
+}
+
+func readGuardEvidence(root, path string, result any) error {
+	path, err := guardArtifactPath(root, path)
+	if err != nil {
+		return err
+	}
+	info, err := os.Lstat(path)
+	if err != nil || !info.Mode().IsRegular() || info.Size() > maxGuardEvidence {
+		return errors.New("evidence must be an ordinary bounded JSON file")
+	}
+	file, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	opened, err := file.Stat()
+	if err != nil || !os.SameFile(info, opened) {
+		return errors.Join(errors.New("evidence changed while opening"), err, file.Close())
+	}
+	raw, err := io.ReadAll(io.LimitReader(file, maxGuardEvidence+1))
+	if err := errors.Join(err, file.Close()); err != nil {
+		return err
+	}
+	if len(raw) > maxGuardEvidence {
+		return errors.New("evidence exceeds the size limit")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(result); err != nil {
+		return err
+	}
+	if err := decoder.Decode(new(any)); !errors.Is(err, io.EOF) {
+		return errors.New("evidence must contain exactly one JSON value")
+	}
+	return nil
+}
+
+func guardArtifactPath(root, path string) (string, error) {
+	target, err := filepath.Abs(path)
+	if err != nil {
+		return "", err
+	}
+	if err := externalPath(root, target); err != nil {
+		return "", err
+	}
+	parent := filepath.Dir(target)
+	if err := ordinaryGuardDirectory(parent); err != nil {
+		return "", err
+	}
+	// Catch filesystem aliases of an existing root independently of path
+	// spelling. For init, the guarded root is still absent.
+	info, err := os.Lstat(root)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return "", err
+	}
+	for component := parent; info != nil; component = filepath.Dir(component) {
+		ancestor, err := os.Lstat(component)
+		if err != nil {
+			return "", err
+		}
+		if os.SameFile(info, ancestor) {
+			return "", errors.New("retain the position and receipts outside the guarded installation")
+		}
+		if component == filepath.Dir(component) {
+			break
+		}
+	}
+	return target, nil
+}
+
+func ordinaryGuardDirectory(path string) error {
+	if volume := filepath.VolumeName(path); volume != "" && (len(volume) != 2 || volume[1] != ':') {
+		return errors.New("guard uses ordinary local directories")
+	}
+	if parent := filepath.Dir(path); parent != path {
+		if err := ordinaryGuardDirectory(parent); err != nil {
+			return err
+		}
+	}
+	info, err := os.Lstat(path)
+	if err != nil || !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+		return fmt.Errorf("guard requires an ordinary directory at %q", path)
+	}
+	return nil
+}

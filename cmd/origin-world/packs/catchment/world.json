@@ -1,0 +1,24 @@
+{
+  "id": "catchment",
+  "name": "A Water Collector Who Learns",
+  "steps": 16,
+  "step_unit": "step",
+  "clock": {"unit": "step"},
+  "quantities": [
+    {"key": "reserve", "name": "Resident water reserve", "unit": "unit", "kind": "stock"},
+    {"key": "effort", "name": "Remaining effort", "unit": "point", "kind": "stock"},
+    {"key": "store", "name": "Stored water", "unit": "unit", "kind": "stock"},
+    {"key": "obstruction", "name": "Obstructions", "unit": "site", "kind": "stock"},
+    {"key": "rain", "name": "Rainfall this step", "unit": "unit", "kind": "flow"},
+    {"key": "collect_grants", "name": "Successful water collections", "unit": "turn", "kind": "stock"},
+    {"key": "collect_denials", "name": "Denied water-collection attempts", "unit": "turn", "kind": "stock"}
+  ],
+  "controls": [
+    {"key": "policy", "name": "Does the resident use experience?", "unit": "option", "type": "string", "at_start": true,
+     "note": "At step 0, compare baseline (does not use water-collection experience to avoid mistakes) and adaptive (uses experience to avoid mistakes).",
+     "choices": ["baseline", "adaptive"]},
+    {"key": "profile", "name": "When does it rain?", "unit": "option", "type": "string", "at_start": true,
+     "note": "At step 0, start a separate branch. All four rain sequences use the same resident and the same water ledger.",
+     "choices": ["current", "shifted", "clustered", "sparse"]}
+  ]
+}

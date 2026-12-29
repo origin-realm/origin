@@ -1,0 +1,145 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"reflect"
+	"runtime"
+	"strings"
+	"unicode/utf8"
+)
+
+type originRequest struct {
+	Operation string
+	Step      int
+	State     []byte
+	Input     []byte
+	Sources   map[string]json.RawMessage
+}
+
+type originReply struct {
+	Ready       bool
+	State       []byte
+	View        map[string]any
+	Error       string
+	ReadSources []string `json:",omitempty"`
+}
+
+var originSources map[string]json.RawMessage
+var originReads map[string]struct{}
+
+// Reading apart from the rules lets this process end with its parent even while
+// a rule or an init hangs. A package variable initialized before this one is not
+// covered: until that is done, nothing here reads.
+var originRequests = originRead()
+
+func originRead() <-chan originRequest {
+	requests := make(chan originRequest)
+	go func() {
+		decode := json.NewDecoder(os.Stdin)
+		for {
+			var request originRequest
+			if err := decode.Decode(&request); err != nil {
+				if err != io.EOF {
+					fmt.Fprintln(os.Stderr, err)
+				}
+				os.Exit(0)
+			}
+			requests <- request
+		}
+	}()
+	return requests
+}
+
+// source decodes a fresh copy of a declared local input by its source key.
+func source(key string, out any) error {
+	raw, ok := originSources[key]
+	if !ok {
+		return fmt.Errorf("data %q was not declared or provided", key)
+	}
+	if err := json.Unmarshal(raw, out); err != nil {
+		return err
+	}
+	originReads[key] = struct{}{}
+	return nil
+}
+
+func main() {
+	// stdout is exclusively the parent pipe protocol. A rule's diagnostic
+	// print must not be mistaken for a valid reply.
+	encode := json.NewEncoder(os.Stdout)
+	os.Stdout = os.Stderr
+	if err := encode.Encode(originReply{Ready: true}); err != nil {
+		return
+	}
+	for request := range originRequests {
+		if err := encode.Encode(originDispatch(request)); err != nil {
+			_ = encode.Encode(originReply{Error: originLocation(view) + ": " + err.Error()})
+		}
+	}
+}
+
+func originDispatch(r originRequest) (reply originReply) {
+	var err error
+	var rule any
+	originSources = r.Sources
+	originReads = make(map[string]struct{})
+	defer func() {
+		for key := range originReads {
+			reply.ReadSources = append(reply.ReadSources, key)
+		}
+		originSources = nil
+		originReads = nil
+		if failure := recover(); failure != nil {
+			location := originLocation(rule)
+			var pcs [32]uintptr
+			frames := runtime.CallersFrames(pcs[:runtime.Callers(3, pcs[:])])
+			for {
+				frame, more := frames.Next()
+				if strings.HasPrefix(frame.Function, "main.") && filepath.Base(frame.File) != "origin_author_bridge.go" {
+					location = fmt.Sprintf("%s:%d", filepath.Base(frame.File), frame.Line)
+					break
+				}
+				if !more {
+					break
+				}
+			}
+			reply = originReply{Error: fmt.Sprintf("%s: %v", location, failure)}
+		}
+	}()
+	switch r.Operation {
+	case "initial":
+		rule = initial
+		reply.State, err = initial()
+	case "advance":
+		rule = advance
+		reply.State, err = advance(r.Step, r.State, r.Input)
+	case "change":
+		rule = change
+		reply.State, err = change(r.Step, r.State, r.Input)
+	case "view":
+		rule = view
+		reply.View, err = view(r.State)
+	default:
+		return originReply{Error: "unknown author operation"}
+	}
+	if err != nil {
+		return originReply{Error: originLocation(rule) + ": " + err.Error()}
+	}
+	if r.Operation != "view" && (!utf8.Valid(reply.State) || !json.Valid(reply.State)) {
+		return originReply{Error: originLocation(rule) + ": world state must be UTF-8 JSON"}
+	}
+	return reply
+}
+
+func originLocation(rule any) string {
+	if rule == nil {
+		return "world.go:1"
+	}
+	pc := reflect.ValueOf(rule).Pointer()
+	file, line := runtime.FuncForPC(pc).FileLine(pc)
+	return fmt.Sprintf("%s:%d", filepath.Base(file), line)
+}

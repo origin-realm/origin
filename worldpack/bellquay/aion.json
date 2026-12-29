@@ -1,0 +1,965 @@
+{
+  "identity": {
+    "semantic": true,
+    "metadata": false,
+    "aion_id": "bellquay.duty-registry",
+    "name": "Bell Quay Duty Registry",
+    "version": "1.0.0",
+    "protocol_version": "0.1.1",
+    "rulebook": "bellquay-duty-registry",
+    "rulebook_binding": {
+      "version": "1.0.0",
+      "surface": [
+        "attendance",
+        "dated-undertaking"
+      ]
+    },
+    "hash_algorithm": "sha256-v1",
+    "content_hash": "sha256:6dec2c3d6ee732049ba5f21ccebabd22a9df07189a0106bb71129588d47047b9"
+  },
+  "genesis": {
+    "semantic": true,
+    "metadata": false,
+    "checkpoint": {
+      "ref": "checkpoint.genesis",
+      "state_hash": "sha256:0f9b0460415ef16a333109b9072def9f565a1959d8843fa028e9171b45e1b3cd",
+      "at": 0,
+      "provenance": "bellquay-author"
+    },
+    "entrance_anchors": [
+      "bell-quay"
+    ],
+    "seed_commitment": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "initial_entities": [
+      {
+        "entity_id": "mira",
+        "archetype": "bell-keeper",
+        "location": "bell-quay",
+        "components": {
+          "attendance": 0,
+          "last-rest-at": -1,
+          "life-state": "active",
+          "location": "bell-quay"
+        },
+        "provenance": "genesis"
+      },
+      {
+        "entity_id": "ren",
+        "archetype": "bell-keeper",
+        "location": "bell-quay",
+        "components": {
+          "attendance": 0,
+          "last-rest-at": -1,
+          "life-state": "active",
+          "location": "bell-quay"
+        },
+        "provenance": "genesis"
+      },
+      {
+        "entity_id": "low-bell",
+        "archetype": "bell-shift",
+        "location": "bell-quay",
+        "components": {
+          "due": 2,
+          "holder": "unassigned",
+          "location": "bell-quay",
+          "resolved-at": -1,
+          "status": "free"
+        },
+        "provenance": "genesis"
+      },
+      {
+        "entity_id": "high-bell",
+        "archetype": "bell-shift",
+        "location": "bell-quay",
+        "components": {
+          "due": 3,
+          "holder": "unassigned",
+          "location": "bell-quay",
+          "resolved-at": -1,
+          "status": "free"
+        },
+        "provenance": "genesis"
+      }
+    ],
+    "residents": [
+      {
+        "self_id": "self.bellquay.mira",
+        "incarnation_id": "incarnation.self.bellquay.mira",
+        "mind_epoch_id": "mind.self.bellquay.mira",
+        "entity_id": "mira",
+        "profile_id": "bell-keeper-mira"
+      },
+      {
+        "self_id": "self.bellquay.ren",
+        "incarnation_id": "incarnation.self.bellquay.ren",
+        "mind_epoch_id": "mind.self.bellquay.ren",
+        "entity_id": "ren",
+        "profile_id": "bell-keeper-ren"
+      }
+    ]
+  },
+  "ontology": {
+    "semantic": true,
+    "metadata": false,
+    "components": [
+      {
+        "component_id": "location",
+        "kind": "id",
+        "default": "bell-quay"
+      },
+      {
+        "component_id": "life-state",
+        "kind": "string",
+        "enum": [
+          "active"
+        ],
+        "default": "active"
+      },
+      {
+        "component_id": "attendance",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "component_id": "last-rest-at",
+        "kind": "int",
+        "default": -1
+      },
+      {
+        "component_id": "due",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "component_id": "holder",
+        "kind": "id",
+        "default": "unassigned"
+      },
+      {
+        "component_id": "status",
+        "kind": "string",
+        "enum": [
+          "free",
+          "open",
+          "fulfilled",
+          "withdrawn"
+        ],
+        "default": "free"
+      },
+      {
+        "component_id": "resolved-at",
+        "kind": "int",
+        "default": -1
+      }
+    ],
+    "archetypes": [
+      {
+        "archetype_id": "bell-keeper",
+        "required": [
+          "location",
+          "life-state",
+          "attendance",
+          "last-rest-at"
+        ]
+      },
+      {
+        "archetype_id": "visiting-clerk",
+        "required": [
+          "location",
+          "life-state",
+          "attendance",
+          "last-rest-at"
+        ]
+      },
+      {
+        "archetype_id": "bell-shift",
+        "required": [
+          "location",
+          "due",
+          "holder",
+          "status",
+          "resolved-at"
+        ]
+      }
+    ]
+  },
+  "space": {
+    "semantic": true,
+    "metadata": false,
+    "unit": "millimetre",
+    "locations": [
+      {
+        "location_id": "bell-quay",
+        "anchor": {
+          "x_mm": 0,
+          "y_mm": 0,
+          "z_mm": 0
+        }
+      }
+    ],
+    "edges": null
+  },
+  "verbs": {
+    "semantic": true,
+    "metadata": false,
+    "verbs": [
+      {
+        "verb_id": "rest",
+        "arguments": null,
+        "target_kind": "none",
+        "origins": [
+          "resident-will"
+        ],
+        "governing_law": "law.rest",
+        "capability": "act.rest",
+        "temporal_mode": "instant"
+      },
+      {
+        "verb_id": "idle",
+        "arguments": null,
+        "target_kind": "none",
+        "origins": [
+          "world-driver"
+        ],
+        "governing_law": "law.idle",
+        "capability": "act.idle",
+        "temporal_mode": "instant"
+      },
+      {
+        "verb_id": "admit-visitor",
+        "arguments": [
+          {
+            "name": "request_id",
+            "kind": "string",
+            "required": true
+          },
+          {
+            "name": "ark",
+            "kind": "object",
+            "required": true
+          }
+        ],
+        "target_kind": "none",
+        "origins": [
+          "boundary"
+        ],
+        "governing_law": "law.admit-visitor",
+        "capability": "act.admit-visitor",
+        "temporal_mode": "instant"
+      },
+      {
+        "verb_id": "undertake-low-bell",
+        "arguments": null,
+        "target_kind": "none",
+        "origins": [
+          "resident-will"
+        ],
+        "governing_law": "law.undertake-low-bell",
+        "capability": "act.undertake-low-bell",
+        "temporal_mode": "instant"
+      },
+      {
+        "verb_id": "attend-low-bell",
+        "arguments": null,
+        "target_kind": "none",
+        "origins": [
+          "resident-will"
+        ],
+        "governing_law": "law.attend-low-bell",
+        "capability": "act.attend-low-bell",
+        "temporal_mode": "instant"
+      },
+      {
+        "verb_id": "fulfil-low-bell",
+        "arguments": null,
+        "target_kind": "none",
+        "origins": [
+          "resident-will"
+        ],
+        "governing_law": "law.fulfil-low-bell",
+        "capability": "act.fulfil-low-bell",
+        "temporal_mode": "instant"
+      },
+      {
+        "verb_id": "withdraw-low-bell",
+        "arguments": null,
+        "target_kind": "none",
+        "origins": [
+          "resident-will"
+        ],
+        "governing_law": "law.withdraw-low-bell",
+        "capability": "act.withdraw-low-bell",
+        "temporal_mode": "instant"
+      },
+      {
+        "verb_id": "undertake-high-bell",
+        "arguments": null,
+        "target_kind": "none",
+        "origins": [
+          "resident-will"
+        ],
+        "governing_law": "law.undertake-high-bell",
+        "capability": "act.undertake-high-bell",
+        "temporal_mode": "instant"
+      },
+      {
+        "verb_id": "attend-high-bell",
+        "arguments": null,
+        "target_kind": "none",
+        "origins": [
+          "resident-will"
+        ],
+        "governing_law": "law.attend-high-bell",
+        "capability": "act.attend-high-bell",
+        "temporal_mode": "instant"
+      },
+      {
+        "verb_id": "fulfil-high-bell",
+        "arguments": null,
+        "target_kind": "none",
+        "origins": [
+          "resident-will"
+        ],
+        "governing_law": "law.fulfil-high-bell",
+        "capability": "act.fulfil-high-bell",
+        "temporal_mode": "instant"
+      },
+      {
+        "verb_id": "withdraw-high-bell",
+        "arguments": null,
+        "target_kind": "none",
+        "origins": [
+          "resident-will"
+        ],
+        "governing_law": "law.withdraw-high-bell",
+        "capability": "act.withdraw-high-bell",
+        "temporal_mode": "instant"
+      }
+    ]
+  },
+  "laws": {
+    "semantic": true,
+    "metadata": false,
+    "laws": [
+      {
+        "law_id": "law.rest",
+        "version": "1.0.0",
+        "implementation": "bellquay/rest-v1",
+        "governs": [
+          "rest"
+        ],
+        "reads": [
+          "world.time"
+        ],
+        "writes": [
+          "subject.last-rest-at"
+        ],
+        "depends_on": null,
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "set",
+            "path": "subject.last-rest-at",
+            "value": {
+              "from": "bellquay/rest-v1"
+            }
+          }
+        ],
+        "invariants": null
+      },
+      {
+        "law_id": "law.idle",
+        "version": "1.0.0",
+        "implementation": "bellquay/idle-v1",
+        "governs": [
+          "idle"
+        ],
+        "reads": [
+          "subject.last-rest-at"
+        ],
+        "writes": [
+          "subject.last-rest-at"
+        ],
+        "depends_on": null,
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "set",
+            "path": "subject.last-rest-at",
+            "value": {
+              "from": "bellquay/idle-v1"
+            }
+          }
+        ],
+        "invariants": null
+      },
+      {
+        "law_id": "law.admit-visitor",
+        "version": "1.0.0",
+        "implementation": "bellquay/admit-visitor-v1",
+        "governs": [
+          "admit-visitor"
+        ],
+        "reads": [
+          "subject.last-rest-at"
+        ],
+        "writes": [
+          "subject.last-rest-at"
+        ],
+        "depends_on": null,
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "set",
+            "path": "subject.last-rest-at",
+            "value": {
+              "from": "bellquay/admit-visitor-v1"
+            }
+          }
+        ],
+        "invariants": null
+      },
+      {
+        "law_id": "law.undertake-low-bell",
+        "version": "1.0.0",
+        "implementation": "bellquay/undertake-low-bell-v1",
+        "governs": [
+          "undertake-low-bell"
+        ],
+        "reads": [
+          "entities.low-bell.holder",
+          "entities.low-bell.due",
+          "entities.low-bell.status",
+          "world.time"
+        ],
+        "writes": [
+          "entities.low-bell.holder",
+          "entities.low-bell.status"
+        ],
+        "depends_on": null,
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "set",
+            "path": "entities.low-bell.holder",
+            "value": {
+              "from": "bellquay/undertake-low-bell-v1"
+            }
+          },
+          {
+            "op": "set",
+            "path": "entities.low-bell.status",
+            "value": {
+              "from": "bellquay/undertake-low-bell-v1"
+            }
+          }
+        ],
+        "invariants": null
+      },
+      {
+        "law_id": "law.attend-low-bell",
+        "version": "1.0.0",
+        "implementation": "bellquay/attend-low-bell-v1",
+        "governs": [
+          "attend-low-bell"
+        ],
+        "reads": [
+          "subject.attendance"
+        ],
+        "writes": [
+          "subject.attendance"
+        ],
+        "depends_on": null,
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "add",
+            "path": "subject.attendance",
+            "value": 1
+          }
+        ],
+        "invariants": null
+      },
+      {
+        "law_id": "law.fulfil-low-bell",
+        "version": "1.0.0",
+        "implementation": "bellquay/fulfil-low-bell-v1",
+        "governs": [
+          "fulfil-low-bell"
+        ],
+        "reads": [
+          "entities.low-bell.holder",
+          "entities.low-bell.due",
+          "entities.low-bell.status",
+          "world.time",
+          "subject.attendance"
+        ],
+        "writes": [
+          "entities.low-bell.status",
+          "entities.low-bell.resolved-at",
+          "subject.attendance"
+        ],
+        "depends_on": null,
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "set",
+            "path": "entities.low-bell.status",
+            "value": {
+              "from": "bellquay/fulfil-low-bell-v1"
+            }
+          },
+          {
+            "op": "set",
+            "path": "entities.low-bell.resolved-at",
+            "value": {
+              "from": "bellquay/fulfil-low-bell-v1"
+            }
+          },
+          {
+            "op": "add",
+            "path": "subject.attendance",
+            "value": 1
+          }
+        ],
+        "invariants": null
+      },
+      {
+        "law_id": "law.withdraw-low-bell",
+        "version": "1.0.0",
+        "implementation": "bellquay/withdraw-low-bell-v1",
+        "governs": [
+          "withdraw-low-bell"
+        ],
+        "reads": [
+          "entities.low-bell.holder",
+          "entities.low-bell.due",
+          "entities.low-bell.status",
+          "world.time"
+        ],
+        "writes": [
+          "entities.low-bell.status",
+          "entities.low-bell.resolved-at"
+        ],
+        "depends_on": null,
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "set",
+            "path": "entities.low-bell.status",
+            "value": {
+              "from": "bellquay/withdraw-low-bell-v1"
+            }
+          },
+          {
+            "op": "set",
+            "path": "entities.low-bell.resolved-at",
+            "value": {
+              "from": "bellquay/withdraw-low-bell-v1"
+            }
+          }
+        ],
+        "invariants": null
+      },
+      {
+        "law_id": "law.undertake-high-bell",
+        "version": "1.0.0",
+        "implementation": "bellquay/undertake-high-bell-v1",
+        "governs": [
+          "undertake-high-bell"
+        ],
+        "reads": [
+          "entities.high-bell.holder",
+          "entities.high-bell.due",
+          "entities.high-bell.status",
+          "world.time"
+        ],
+        "writes": [
+          "entities.high-bell.holder",
+          "entities.high-bell.status"
+        ],
+        "depends_on": null,
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "set",
+            "path": "entities.high-bell.holder",
+            "value": {
+              "from": "bellquay/undertake-high-bell-v1"
+            }
+          },
+          {
+            "op": "set",
+            "path": "entities.high-bell.status",
+            "value": {
+              "from": "bellquay/undertake-high-bell-v1"
+            }
+          }
+        ],
+        "invariants": null
+      },
+      {
+        "law_id": "law.attend-high-bell",
+        "version": "1.0.0",
+        "implementation": "bellquay/attend-high-bell-v1",
+        "governs": [
+          "attend-high-bell"
+        ],
+        "reads": [
+          "subject.attendance"
+        ],
+        "writes": [
+          "subject.attendance"
+        ],
+        "depends_on": null,
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "add",
+            "path": "subject.attendance",
+            "value": 1
+          }
+        ],
+        "invariants": null
+      },
+      {
+        "law_id": "law.fulfil-high-bell",
+        "version": "1.0.0",
+        "implementation": "bellquay/fulfil-high-bell-v1",
+        "governs": [
+          "fulfil-high-bell"
+        ],
+        "reads": [
+          "entities.high-bell.holder",
+          "entities.high-bell.due",
+          "entities.high-bell.status",
+          "world.time",
+          "subject.attendance"
+        ],
+        "writes": [
+          "entities.high-bell.status",
+          "entities.high-bell.resolved-at",
+          "subject.attendance"
+        ],
+        "depends_on": null,
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "set",
+            "path": "entities.high-bell.status",
+            "value": {
+              "from": "bellquay/fulfil-high-bell-v1"
+            }
+          },
+          {
+            "op": "set",
+            "path": "entities.high-bell.resolved-at",
+            "value": {
+              "from": "bellquay/fulfil-high-bell-v1"
+            }
+          },
+          {
+            "op": "add",
+            "path": "subject.attendance",
+            "value": 1
+          }
+        ],
+        "invariants": null
+      },
+      {
+        "law_id": "law.withdraw-high-bell",
+        "version": "1.0.0",
+        "implementation": "bellquay/withdraw-high-bell-v1",
+        "governs": [
+          "withdraw-high-bell"
+        ],
+        "reads": [
+          "entities.high-bell.holder",
+          "entities.high-bell.due",
+          "entities.high-bell.status",
+          "world.time"
+        ],
+        "writes": [
+          "entities.high-bell.status",
+          "entities.high-bell.resolved-at"
+        ],
+        "depends_on": null,
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "set",
+            "path": "entities.high-bell.status",
+            "value": {
+              "from": "bellquay/withdraw-high-bell-v1"
+            }
+          },
+          {
+            "op": "set",
+            "path": "entities.high-bell.resolved-at",
+            "value": {
+              "from": "bellquay/withdraw-high-bell-v1"
+            }
+          }
+        ],
+        "invariants": null
+      }
+    ]
+  },
+  "time": {
+    "semantic": true,
+    "metadata": false,
+    "clock": {
+      "unit": "second",
+      "nanoseconds_per_moment": 1000000000,
+      "start": 0,
+      "end": 12
+    },
+    "entry_windows": [
+      {
+        "start": 0,
+        "end": 12
+      }
+    ],
+    "chronostrata": [
+      {
+        "chronostratum_id": "quay",
+        "start": 0,
+        "end": 12,
+        "checkpoint_ref": "checkpoint.genesis"
+      }
+    ],
+    "simulation_regimes": [
+      {
+        "regime_id": "exact",
+        "start": 0,
+        "end": 12,
+        "step_moments": 1,
+        "resolution": "quay"
+      }
+    ],
+    "law_epochs": [
+      {
+        "law_epoch_id": "law-epoch.quay",
+        "start": 0,
+        "law_versions": {
+          "law.admit-visitor": "1.0.0",
+          "law.attend-high-bell": "1.0.0",
+          "law.attend-low-bell": "1.0.0",
+          "law.fulfil-high-bell": "1.0.0",
+          "law.fulfil-low-bell": "1.0.0",
+          "law.idle": "1.0.0",
+          "law.rest": "1.0.0",
+          "law.undertake-high-bell": "1.0.0",
+          "law.undertake-low-bell": "1.0.0",
+          "law.withdraw-high-bell": "1.0.0",
+          "law.withdraw-low-bell": "1.0.0"
+        }
+      }
+    ]
+  },
+  "dynamics": {
+    "semantic": true,
+    "metadata": false,
+    "chance": "none",
+    "entropy_streams": null,
+    "drivers": [
+      {
+        "driver_id": "driver.inactive",
+        "origin": "world-driver",
+        "priority": 0,
+        "cadence_moments": 1,
+        "trigger": {
+          "op": "false"
+        },
+        "emits": "idle"
+      }
+    ]
+  },
+  "observation": {
+    "semantic": true,
+    "metadata": false,
+    "profiles": [
+      {
+        "profile_id": "bell-keeper-mira",
+        "channels": [
+          "presence"
+        ],
+        "range_mm": 0,
+        "exposure_delta_mk": 0,
+        "fields": [
+          {
+            "name": "low-bell-status",
+            "source_path": "entities.low-bell.status",
+            "transform": "bellquay/registry-status-v1",
+            "visibility_policy": {
+              "existence": "disclosed",
+              "metadata": "disclosed",
+              "payload_hash": "disclosed",
+              "payload": "disclosed",
+              "audience": "resident"
+            }
+          },
+          {
+            "name": "high-bell-status",
+            "source_path": "entities.high-bell.status",
+            "transform": "bellquay/registry-status-v1",
+            "visibility_policy": {
+              "existence": "disclosed",
+              "metadata": "disclosed",
+              "payload_hash": "disclosed",
+              "payload": "disclosed",
+              "audience": "resident"
+            }
+          }
+        ]
+      },
+      {
+        "profile_id": "bell-keeper-ren",
+        "channels": [
+          "presence"
+        ],
+        "range_mm": 0,
+        "exposure_delta_mk": 0,
+        "fields": [
+          {
+            "name": "low-bell-status",
+            "source_path": "entities.low-bell.status",
+            "transform": "bellquay/registry-status-v1",
+            "visibility_policy": {
+              "existence": "disclosed",
+              "metadata": "disclosed",
+              "payload_hash": "disclosed",
+              "payload": "disclosed",
+              "audience": "resident"
+            }
+          },
+          {
+            "name": "high-bell-status",
+            "source_path": "entities.high-bell.status",
+            "transform": "bellquay/registry-status-v1",
+            "visibility_policy": {
+              "existence": "disclosed",
+              "metadata": "disclosed",
+              "payload_hash": "disclosed",
+              "payload": "disclosed",
+              "audience": "resident"
+            }
+          }
+        ]
+      },
+      {
+        "profile_id": "visiting-clerk",
+        "channels": [
+          "presence"
+        ],
+        "range_mm": 0,
+        "exposure_delta_mk": 0,
+        "fields": [
+          {
+            "name": "low-bell-status",
+            "source_path": "entities.low-bell.status",
+            "transform": "bellquay/registry-status-v1",
+            "visibility_policy": {
+              "existence": "disclosed",
+              "metadata": "disclosed",
+              "payload_hash": "disclosed",
+              "payload": "disclosed",
+              "audience": "resident"
+            }
+          },
+          {
+            "name": "high-bell-status",
+            "source_path": "entities.high-bell.status",
+            "transform": "bellquay/registry-status-v1",
+            "visibility_policy": {
+              "existence": "disclosed",
+              "metadata": "disclosed",
+              "payload_hash": "disclosed",
+              "payload": "disclosed",
+              "audience": "resident"
+            }
+          }
+        ]
+      }
+    ],
+    "memory_policy": {
+      "mode": "none",
+      "requires_receipt": false,
+      "raw_ledger_allowed": false
+    }
+  },
+  "lifecycle": {
+    "semantic": true,
+    "metadata": false,
+    "terminal": "none",
+    "initial_state": "active",
+    "transitions": null,
+    "outcomes": null
+  },
+  "boundary": {
+    "semantic": true,
+    "metadata": false,
+    "admission": {
+      "policy_id": "bell-quay",
+      "allowed_origin_aions": [
+        "licensed-harbour"
+      ],
+      "memory_mode": "seal",
+      "allowed_capabilities": null,
+      "artifact_policy": {
+        "mode": "none",
+        "allowed_kinds": null
+      },
+      "credential_kinds": null,
+      "destination_archetype": "visiting-clerk",
+      "destination_profile": "visiting-clerk",
+      "entrance_anchor": "bell-quay",
+      "create_local_body": true,
+      "require_exclusive_lease": true
+    },
+    "export": {
+      "memory_mode": "none",
+      "allowed_artifacts": null,
+      "allowed_capabilities": null,
+      "ledger_mode": "lineage-attestation",
+      "body_mode": "remain-in-aion"
+    }
+  },
+  "materialization": {
+    "semantic": true,
+    "metadata": false,
+    "substance": "genesis-complete",
+    "regions": null,
+    "refinements": null,
+    "temporary_state": {
+      "discardable": true,
+      "may_cause": false,
+      "may_be_perceived": false,
+      "may_be_exported": false,
+      "may_consume_semantic_entropy": false
+    }
+  }
+}

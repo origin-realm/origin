@@ -1,0 +1,222 @@
+{
+  "identity": {
+    "semantic": true,
+    "metadata": false,
+    "aion_id": "atlas",
+    "name": "ATLAS",
+    "version": "0.2.0",
+    "protocol_version": "0.1.2",
+    "hash_algorithm": "sha256-v1",
+    "content_hash": "sha256:9a7acc6bc1d15372bd4890ccf42bcabb96d474d0c7357dcd8a5287f6adef15bc"
+  },
+  "genesis": {
+    "semantic": true,
+    "metadata": false,
+    "checkpoint": {
+      "ref": "atlas.genesis",
+      "state_hash": "sha256:9d14a4947a2cdaa01b10898e4d7f9ca67f96393067111f2a5154229367a8b03a",
+      "at": 0,
+      "provenance": "atlas-workbook-v1"
+    },
+    "entrance_anchors": ["cross-zone"],
+    "seed_commitment": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "initial_entities": [
+      {"entity_id": "bridge", "archetype": "evidence-bridge", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone", "workbook": {"open": {}}}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "local-operator", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "receipt-checker", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "codex-01", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "codex-02", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "codex-03", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "codex-04", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "codex-05", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "codex-06", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "codex-07", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "codex-08", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "devin-01", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "devin-02", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "devin-03", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "devin-04", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "devin-05", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "devin-06", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "devin-07", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"},
+      {"entity_id": "devin-08", "archetype": "resident-seat", "location": "cross-zone", "components": {"life-state": "active", "location": "cross-zone"}, "provenance": "declared-atlas-seat"}
+    ],
+    "residents": [
+      {"self_id": "self.atlas.bridge", "incarnation_id": "inc.atlas.bridge", "mind_epoch_id": "mind.atlas.bridge", "entity_id": "bridge", "profile_id": "atlas-presence.bridge"},
+      {"self_id": "self.atlas.local-operator", "incarnation_id": "inc.atlas.local-operator", "mind_epoch_id": "mind.atlas.local-operator", "entity_id": "local-operator", "profile_id": "atlas-presence.local-operator"},
+      {"self_id": "self.atlas.receipt-checker", "incarnation_id": "inc.atlas.receipt-checker", "mind_epoch_id": "mind.atlas.receipt-checker", "entity_id": "receipt-checker", "profile_id": "atlas-presence.receipt-checker"},
+      {"self_id": "self.atlas.codex-01", "incarnation_id": "inc.atlas.codex-01", "mind_epoch_id": "mind.atlas.codex-01", "entity_id": "codex-01", "profile_id": "atlas-presence.codex-01"},
+      {"self_id": "self.atlas.codex-02", "incarnation_id": "inc.atlas.codex-02", "mind_epoch_id": "mind.atlas.codex-02", "entity_id": "codex-02", "profile_id": "atlas-presence.codex-02"},
+      {"self_id": "self.atlas.codex-03", "incarnation_id": "inc.atlas.codex-03", "mind_epoch_id": "mind.atlas.codex-03", "entity_id": "codex-03", "profile_id": "atlas-presence.codex-03"},
+      {"self_id": "self.atlas.codex-04", "incarnation_id": "inc.atlas.codex-04", "mind_epoch_id": "mind.atlas.codex-04", "entity_id": "codex-04", "profile_id": "atlas-presence.codex-04"},
+      {"self_id": "self.atlas.codex-05", "incarnation_id": "inc.atlas.codex-05", "mind_epoch_id": "mind.atlas.codex-05", "entity_id": "codex-05", "profile_id": "atlas-presence.codex-05"},
+      {"self_id": "self.atlas.codex-06", "incarnation_id": "inc.atlas.codex-06", "mind_epoch_id": "mind.atlas.codex-06", "entity_id": "codex-06", "profile_id": "atlas-presence.codex-06"},
+      {"self_id": "self.atlas.codex-07", "incarnation_id": "inc.atlas.codex-07", "mind_epoch_id": "mind.atlas.codex-07", "entity_id": "codex-07", "profile_id": "atlas-presence.codex-07"},
+      {"self_id": "self.atlas.codex-08", "incarnation_id": "inc.atlas.codex-08", "mind_epoch_id": "mind.atlas.codex-08", "entity_id": "codex-08", "profile_id": "atlas-presence.codex-08"},
+      {"self_id": "self.atlas.devin-01", "incarnation_id": "inc.atlas.devin-01", "mind_epoch_id": "mind.atlas.devin-01", "entity_id": "devin-01", "profile_id": "atlas-presence.devin-01"},
+      {"self_id": "self.atlas.devin-02", "incarnation_id": "inc.atlas.devin-02", "mind_epoch_id": "mind.atlas.devin-02", "entity_id": "devin-02", "profile_id": "atlas-presence.devin-02"},
+      {"self_id": "self.atlas.devin-03", "incarnation_id": "inc.atlas.devin-03", "mind_epoch_id": "mind.atlas.devin-03", "entity_id": "devin-03", "profile_id": "atlas-presence.devin-03"},
+      {"self_id": "self.atlas.devin-04", "incarnation_id": "inc.atlas.devin-04", "mind_epoch_id": "mind.atlas.devin-04", "entity_id": "devin-04", "profile_id": "atlas-presence.devin-04"},
+      {"self_id": "self.atlas.devin-05", "incarnation_id": "inc.atlas.devin-05", "mind_epoch_id": "mind.atlas.devin-05", "entity_id": "devin-05", "profile_id": "atlas-presence.devin-05"},
+      {"self_id": "self.atlas.devin-06", "incarnation_id": "inc.atlas.devin-06", "mind_epoch_id": "mind.atlas.devin-06", "entity_id": "devin-06", "profile_id": "atlas-presence.devin-06"},
+      {"self_id": "self.atlas.devin-07", "incarnation_id": "inc.atlas.devin-07", "mind_epoch_id": "mind.atlas.devin-07", "entity_id": "devin-07", "profile_id": "atlas-presence.devin-07"},
+      {"self_id": "self.atlas.devin-08", "incarnation_id": "inc.atlas.devin-08", "mind_epoch_id": "mind.atlas.devin-08", "entity_id": "devin-08", "profile_id": "atlas-presence.devin-08"}
+    ]
+  },
+  "ontology": {
+    "semantic": true,
+    "metadata": false,
+    "components": [
+      {"component_id": "location", "kind": "id", "default": "cross-zone"},
+      {"component_id": "life-state", "kind": "string", "enum": ["active"], "default": "active"},
+      {"component_id": "workbook", "kind": "object", "default": {"open": {}}}
+    ],
+    "archetypes": [
+      {"archetype_id": "resident-seat", "required": ["location", "life-state"]},
+      {"archetype_id": "evidence-bridge", "required": ["location", "life-state", "workbook"]}
+    ]
+  },
+  "space": {
+    "semantic": true,
+    "metadata": false,
+    "unit": "millimetre",
+    "locations": [
+      {"location_id": "cross-zone", "anchor": {"x_mm": 0, "y_mm": 0, "z_mm": 0}},
+      {"location_id": "z1", "anchor": {"x_mm": 1000, "y_mm": 0, "z_mm": 0}},
+      {"location_id": "z2", "anchor": {"x_mm": 2000, "y_mm": 0, "z_mm": 0}},
+      {"location_id": "z3", "anchor": {"x_mm": 3000, "y_mm": 0, "z_mm": 0}},
+      {"location_id": "z4", "anchor": {"x_mm": 0, "y_mm": 1000, "z_mm": 0}},
+      {"location_id": "z5", "anchor": {"x_mm": 1000, "y_mm": 1000, "z_mm": 0}},
+      {"location_id": "z6", "anchor": {"x_mm": 2000, "y_mm": 1000, "z_mm": 0}},
+      {"location_id": "z7", "anchor": {"x_mm": 3000, "y_mm": 1000, "z_mm": 0}},
+      {"location_id": "z8", "anchor": {"x_mm": 0, "y_mm": 2000, "z_mm": 0}},
+      {"location_id": "z9", "anchor": {"x_mm": 1000, "y_mm": 2000, "z_mm": 0}}
+    ],
+    "edges": null
+  },
+  "verbs": {
+    "semantic": true,
+    "metadata": false,
+    "verbs": [
+      {"verb_id": "inscribe-evidence", "arguments": [{"name": "evidence", "kind": "object", "required": true}], "target_kind": "none", "origins": ["resident-will", "world-driver"], "governing_law": "law.atlas.evidence", "capability": "atlas.inscribe", "temporal_mode": "instant"}
+    ]
+  },
+  "laws": {
+    "semantic": true,
+    "metadata": false,
+    "laws": [
+      {"law_id": "law.atlas.evidence", "version": "2.0.0", "implementation": "atlas/evidence-v2", "governs": ["inscribe-evidence"], "reads": ["bridge.workbook"], "writes": ["bridge.workbook"], "depends_on": null, "precondition": {"op": "true"}, "effects": [{"op": "set", "path": "bridge.workbook", "value": {"from": "atlas/evidence-v2"}}], "invariants": null}
+    ]
+  },
+  "time": {
+    "semantic": true,
+    "metadata": false,
+    "clock": {
+      "unit": "input-batch",
+      "nanoseconds_per_moment": 1,
+      "start": 0,
+      "end": 8191
+    },
+    "entry_windows": [
+      {"start": 0, "end": 0}
+    ],
+    "chronostrata": [
+      {"chronostratum_id": "workbook-window", "start": 0, "end": 8191, "checkpoint_ref": "atlas.genesis"}
+    ],
+    "simulation_regimes": [
+      {"regime_id": "ordered-evidence", "start": 0, "end": 8191, "step_moments": 1, "resolution": "input-batch"}
+    ],
+    "law_epochs": [
+      {"law_epoch_id": "atlas-workbook-v2", "start": 0, "law_versions": {"law.atlas.evidence": "2.0.0"}}
+    ]
+  },
+  "dynamics": {
+    "semantic": true,
+    "metadata": false,
+    "chance": "none",
+    "entropy_streams": null,
+    "drivers": [
+      {"driver_id": "dormant", "origin": "world-driver", "priority": 0, "cadence_moments": 1, "trigger": {"op": "false"}, "emits": "inscribe-evidence"}
+    ]
+  },
+  "observation": {
+    "semantic": true,
+    "metadata": false,
+    "profiles": [
+      {"profile_id": "atlas-presence.bridge", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.local-operator", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.receipt-checker", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.codex-01", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.codex-02", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.codex-03", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.codex-04", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.codex-05", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.codex-06", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.codex-07", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.codex-08", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.devin-01", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.devin-02", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.devin-03", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.devin-04", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.devin-05", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.devin-06", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.devin-07", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]},
+      {"profile_id": "atlas-presence.devin-08", "channels": ["presence"], "range_mm": 0, "exposure_delta_mk": 0, "fields": [{"name": "bridge-location", "source_path": "bridge.location", "transform": "atlas/presence-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}]}
+    ],
+    "memory_policy": {
+      "mode": "none",
+      "requires_receipt": false,
+      "raw_ledger_allowed": false
+    }
+  },
+  "lifecycle": {
+    "semantic": true,
+    "metadata": false,
+    "terminal": "none",
+    "initial_state": "active",
+    "transitions": null,
+    "outcomes": null
+  },
+  "boundary": {
+    "semantic": true,
+    "metadata": false,
+    "entry": "none",
+    "admission": {
+      "policy_id": "",
+      "allowed_origin_aions": null,
+      "memory_mode": "",
+      "allowed_capabilities": null,
+      "artifact_policy": {
+        "mode": "",
+        "allowed_kinds": null
+      },
+      "credential_kinds": null,
+      "destination_archetype": "",
+      "destination_profile": "",
+      "entrance_anchor": "",
+      "create_local_body": false,
+      "require_exclusive_lease": false
+    },
+    "export": {
+      "memory_mode": "none",
+      "allowed_artifacts": null,
+      "allowed_capabilities": null,
+      "ledger_mode": "lineage-attestation",
+      "body_mode": "remain-in-aion"
+    }
+  },
+  "materialization": {
+    "semantic": true,
+    "metadata": false,
+    "substance": "genesis-complete",
+    "regions": null,
+    "refinements": null,
+    "temporary_state": {
+      "discardable": true,
+      "may_cause": false,
+      "may_be_perceived": false,
+      "may_be_exported": false,
+      "may_consume_semantic_entropy": false
+    }
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "source": "NOAA CPC Conventional Observation Reanalysis (CORe), NODD monthly FLX ensemble mean",
+  "source_observed_utc_date": "2026-12-29",
+  "reference_month": "2022-01",
+  "source_messages": {
+    "2020": {
+      "url": "https://storage.googleapis.com/noaa-nws-ncep-core/grib/month/flx/2020/flx.202001.grb",
+      "range": "bytes=2733592-2871896",
+      "bytes": 138305,
+      "sha256": "c4ad7295239366057965fb389a44e6204fe9f9f25a4152a9e1108b4618f83f1e",
+      "index_url": "https://storage.googleapis.com/noaa-nws-ncep-core/grib/month/flx/2020/flx.202001.idx",
+      "index_bytes": 9134,
+      "index_sha256": "439044dea76ad6527ac7feb32ac2719a93179a7b884df34e80cc8ee27a6053cf",
+      "index_entry": "21:2733592:d=2020010100:TMP:2 m above ground:248@3 hour ave(anl),missing=0:ens mean"
+    },
+    "2021": {
+      "url": "https://storage.googleapis.com/noaa-nws-ncep-core/grib/month/flx/2021/flx.202101.grb",
+      "range": "bytes=2760708-2899004",
+      "bytes": 138297,
+      "sha256": "ecaddbaa5d909390e839b96045534ded8d6dc1f9f691e3d85327fe2db213f5d5",
+      "index_url": "https://storage.googleapis.com/noaa-nws-ncep-core/grib/month/flx/2021/flx.202101.idx",
+      "index_bytes": 9136,
+      "index_sha256": "b1c8fbe97c88d1ee1570582c782f3f3ac9974ddde9c746a44b9850643fba634a",
+      "index_entry": "21:2760708:d=2021010100:TMP:2 m above ground:248@3 hour ave(anl),missing=0:ens mean"
+    },
+    "2022": {
+      "url": "https://storage.googleapis.com/noaa-nws-ncep-core/grib/month/flx/2022/flx.202201.grb",
+      "range": "bytes=2735865-2875045",
+      "bytes": 139181,
+      "sha256": "9674fee75a97f37a016c8485b2081cce396340cd09b11807a356c6cb86e0796e",
+      "index_url": "https://storage.googleapis.com/noaa-nws-ncep-core/grib/month/flx/2022/flx.202201.idx",
+      "index_bytes": 9135,
+      "index_sha256": "201001638a7179051e0e1349907aa2b7304f6adb1378d350d5256eb59a3b7703",
+      "index_entry": "21:2735865:d=2022010100:TMP:2 m above ground:248@3 hour ave(anl),missing=0:ens mean"
+    }
+  },
+  "evidence": {
+    "rows": 36,
+    "cols": 72,
+    "month": 1,
+    "areas_sha256": "e7dfadb61b668f20fb6b113744f52f03bb52ccf5c2580f036650891c0f73d064",
+    "reference_sha256": "9904076628591031376a0ef760a8ad8c915e7523ea15543ec3799ed3a922af33",
+    "candidate_a": {
+      "label": "2020-01",
+      "sha256": "42412fbfc1783a04241240b33955b10e0fbcc473340e51dbfce9291f0369c187"
+    },
+    "candidate_b": {
+      "label": "2021-01",
+      "sha256": "f4df9b1d51faac52739d907be088244947c6c5b67a90c93580da686f160aedf8"
+    },
+    "bands": [
+      {
+        "south_millideg": -90000,
+        "north_millideg": -85000,
+        "area_m2": "970477335072",
+        "a_absolute_error_mk_m2": "840959047395516",
+        "b_absolute_error_mk_m2": "1705923929982188"
+      },
+      {
+        "south_millideg": -85000,
+        "north_millideg": -80000,
+        "area_m2": "2904046086816",
+        "a_absolute_error_mk_m2": "1708869786197504",
+        "b_absolute_error_mk_m2": "4290929763137780"
+      },
+      {
+        "south_millideg": -80000,
+        "north_millideg": -75000,
+        "area_m2": "4815513294264",
+        "a_absolute_error_mk_m2": "5798145534810204",
+        "b_absolute_error_mk_m2": "6890464467059088"
+      },
+      {
+        "south_millideg": -75000,
+        "north_millideg": -70000,
+        "area_m2": "6690331537848",
+        "a_absolute_error_mk_m2": "9478805970060231",
+        "b_absolute_error_mk_m2": "6923192243873654"
+      },
+      {
+        "south_millideg": -70000,
+        "north_millideg": -65000,
+        "area_m2": "8514232318728",
+        "a_absolute_error_mk_m2": "8176501103418456",
+        "b_absolute_error_mk_m2": "4842824390956497"
+      },
+      {
+        "south_millideg": -65000,
+        "north_millideg": -60000,
+        "area_m2": "10273334650632",
+        "a_absolute_error_mk_m2": "9335179437744425",
+        "b_absolute_error_mk_m2": "3710386031319924"
+      },
+      {
+        "south_millideg": -60000,
+        "north_millideg": -55000,
+        "area_m2": "11954250702576",
+        "a_absolute_error_mk_m2": "10271689916188428",
+        "b_absolute_error_mk_m2": "5546108200956232"
+      },
+      {
+        "south_millideg": -55000,
+        "north_millideg": -50000,
+        "area_m2": "13544187688584",
+        "a_absolute_error_mk_m2": "6697600812004788",
+        "b_absolute_error_mk_m2": "7731661919284597"
+      },
+      {
+        "south_millideg": -50000,
+        "north_millideg": -45000,
+        "area_m2": "15031045228032",
+        "a_absolute_error_mk_m2": "6959165176061760",
+        "b_absolute_error_mk_m2": "8984807285056128"
+      },
+      {
+        "south_millideg": -45000,
+        "north_millideg": -40000,
+        "area_m2": "16403507437320",
+        "a_absolute_error_mk_m2": "14445794389974295",
+        "b_absolute_error_mk_m2": "13808791517825035"
+      },
+      {
+        "south_millideg": -40000,
+        "north_millideg": -35000,
+        "area_m2": "17651129050296",
+        "a_absolute_error_mk_m2": "15049548751938484",
+        "b_absolute_error_mk_m2": "13630839254520943"
+      },
+      {
+        "south_millideg": -35000,
+        "north_millideg": -30000,
+        "area_m2": "18764414913096",
+        "a_absolute_error_mk_m2": "16393583212201079",
+        "b_absolute_error_mk_m2": "14862198461793411"
+      },
+      {
+        "south_millideg": -30000,
+        "north_millideg": -25000,
+        "area_m2": "19734892248240",
+        "a_absolute_error_mk_m2": "15028120447034760",
+        "b_absolute_error_mk_m2": "18696069447950700"
+      },
+      {
+        "south_millideg": -25000,
+        "north_millideg": -20000,
+        "area_m2": "20555175137040",
+        "a_absolute_error_mk_m2": "12170947589476240",
+        "b_absolute_error_mk_m2": "15153160915608460"
+      },
+      {
+        "south_millideg": -20000,
+        "north_millideg": -15000,
+        "area_m2": "21219020731584",
+        "a_absolute_error_mk_m2": "10626308757204504",
+        "b_absolute_error_mk_m2": "11554935622832576"
+      },
+      {
+        "south_millideg": -15000,
+        "north_millideg": -10000,
+        "area_m2": "21721376765880",
+        "a_absolute_error_mk_m2": "8359713196979650",
+        "b_absolute_error_mk_m2": "9249384587015485"
+      },
+      {
+        "south_millideg": -10000,
+        "north_millideg": -5000,
+        "area_m2": "22058420007312",
+        "a_absolute_error_mk_m2": "12304921960745544",
+        "b_absolute_error_mk_m2": "10419233417064914"
+      },
+      {
+        "south_millideg": -5000,
+        "north_millideg": 0,
+        "area_m2": "22227585353208",
+        "a_absolute_error_mk_m2": "16114073231686083",
+        "b_absolute_error_mk_m2": "11474682222130391"
+      },
+      {
+        "south_millideg": 0,
+        "north_millideg": 5000,
+        "area_m2": "22227585353208",
+        "a_absolute_error_mk_m2": "13938239598777611",
+        "b_absolute_error_mk_m2": "10314834469741468"
+      },
+      {
+        "south_millideg": 5000,
+        "north_millideg": 10000,
+        "area_m2": "22058420007312",
+        "a_absolute_error_mk_m2": "10015135417208740",
+        "b_absolute_error_mk_m2": "8281404878022926"
+      },
+      {
+        "south_millideg": 10000,
+        "north_millideg": 15000,
+        "area_m2": "21721376765880",
+        "a_absolute_error_mk_m2": "8722037828866065",
+        "b_absolute_error_mk_m2": "15417048845371745"
+      },
+      {
+        "south_millideg": 15000,
+        "north_millideg": 20000,
+        "area_m2": "21219020731584",
+        "a_absolute_error_mk_m2": "11402865974256224",
+        "b_absolute_error_mk_m2": "23033247004134432"
+      },
+      {
+        "south_millideg": 20000,
+        "north_millideg": 25000,
+        "area_m2": "20555175137040",
+        "a_absolute_error_mk_m2": "13508461416101690",
+        "b_absolute_error_mk_m2": "24866337633490570"
+      },
+      {
+        "south_millideg": 25000,
+        "north_millideg": 30000,
+        "area_m2": "19734892248240",
+        "a_absolute_error_mk_m2": "16557300500547690",
+        "b_absolute_error_mk_m2": "23006772925562790"
+      },
+      {
+        "south_millideg": 30000,
+        "north_millideg": 35000,
+        "area_m2": "18764414913096",
+        "a_absolute_error_mk_m2": "20191292297112675",
+        "b_absolute_error_mk_m2": "27319424412225018"
+      },
+      {
+        "south_millideg": 35000,
+        "north_millideg": 40000,
+        "area_m2": "17651129050296",
+        "a_absolute_error_mk_m2": "23094050816610886",
+        "b_absolute_error_mk_m2": "23109495554529895"
+      },
+      {
+        "south_millideg": 40000,
+        "north_millideg": 45000,
+        "area_m2": "16403507437320",
+        "a_absolute_error_mk_m2": "22027404396906725",
+        "b_absolute_error_mk_m2": "29602407435565790"
+      },
+      {
+        "south_millideg": 45000,
+        "north_millideg": 50000,
+        "area_m2": "15031045228032",
+        "a_absolute_error_mk_m2": "26241699793939200",
+        "b_absolute_error_mk_m2": "37955059316917248"
+      },
+      {
+        "south_millideg": 50000,
+        "north_millideg": 55000,
+        "area_m2": "13544187688584",
+        "a_absolute_error_mk_m2": "29547774124953378",
+        "b_absolute_error_mk_m2": "46940204140556307"
+      },
+      {
+        "south_millideg": 55000,
+        "north_millideg": 60000,
+        "area_m2": "11954250702576",
+        "a_absolute_error_mk_m2": "34909898707976838",
+        "b_absolute_error_mk_m2": "56691539675628858"
+      },
+      {
+        "south_millideg": 60000,
+        "north_millideg": 65000,
+        "area_m2": "10273334650632",
+        "a_absolute_error_mk_m2": "31123923435310530",
+        "b_absolute_error_mk_m2": "53794747360796177"
+      },
+      {
+        "south_millideg": 65000,
+        "north_millideg": 70000,
+        "area_m2": "8514232318728",
+        "a_absolute_error_mk_m2": "15438195245480248",
+        "b_absolute_error_mk_m2": "37421943092435944"
+      },
+      {
+        "south_millideg": 70000,
+        "north_millideg": 75000,
+        "area_m2": "6690331537848",
+        "a_absolute_error_mk_m2": "12846272844110391",
+        "b_absolute_error_mk_m2": "15237415919991538"
+      },
+      {
+        "south_millideg": 75000,
+        "north_millideg": 80000,
+        "area_m2": "4815513294264",
+        "a_absolute_error_mk_m2": "14325081936370008",
+        "b_absolute_error_mk_m2": "12292868444061513"
+      },
+      {
+        "south_millideg": 80000,
+        "north_millideg": 85000,
+        "area_m2": "2904046086816",
+        "a_absolute_error_mk_m2": "9333563789053196",
+        "b_absolute_error_mk_m2": "7835600349910704"
+      },
+      {
+        "south_millideg": 85000,
+        "north_millideg": 90000,
+        "area_m2": "970477335072",
+        "a_absolute_error_mk_m2": "2641248419361580",
+        "b_absolute_error_mk_m2": "1910182451311092"
+      }
+    ]
+  },
+  "exact_mae_mk": {
+    "area": {
+      "a_mk": "82604062477344271/85010980162176",
+      "b_mk": "312253063794311009/255032940486528",
+      "b_minus_a_mk": "16110219090569549/63758235121632",
+      "winner": "a"
+    },
+    "equal-bands": {
+      "a_mk": "43655/36",
+      "b_mk": "483793/324",
+      "b_minus_a_mk": "45449/162",
+      "winner": "a"
+    }
+  },
+  "history": {
+    "fork_step": 1,
+    "common_prefix_root": "sha256:624f67b3b58e8918a5ceba9eaa391dd40185728e2140c3403a2537a0e169d654",
+    "choice_change": "unchanged",
+    "original_root": "sha256:6c3b646b67b2edf47b5fe6006f3ac9d6b04bb6b4fccb9e5231cf4925be84e0c2",
+    "alternative_root": "sha256:45514b556ccffc8fa17640cf47cf660b046360c09f25ddce3e04afed3fdeab76",
+    "file_sha256": {
+      "area/cut.json": "309e5bc69786e9cc878f2d2902dc3c634539f77484f157673318a207d7e26bba",
+      "area/history.jsonl": "6c3b646b67b2edf47b5fe6006f3ac9d6b04bb6b4fccb9e5231cf4925be84e0c2",
+      "area/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal-bands/cut.json": "01e45ee2d908300fa2455e62e8c48677e7ad702114b5a2493a7ed43f5111aba9",
+      "equal-bands/history.jsonl": "45514b556ccffc8fa17640cf47cf660b046360c09f25ddce3e04afed3fdeab76",
+      "equal-bands/owner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

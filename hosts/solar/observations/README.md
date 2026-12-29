@@ -1,0 +1,28 @@
+# Solar observational comparisons
+
+## Helioseismic sound speed
+
+`Sound` uses 12 reference radii from [Basu, Pinsonneault, and Bahcall (2000), ApJ 529, §6, Table 2 (p. 1091)](https://www.sns.ias.edu/~jnb/Papers/Preprints/Referencemodel/paper.pdf#page=8). It covers `0.0672421 ≤ r/R☉ ≤ 0.934217` and retains two points near the base of the convection zone. `Radius` is the dimensionless `r/R☉`. `Speed` is the adiabatic sound speed `c`, converted from the table's `cm/s` to `m/s` by dividing by 100. No values were read from plots, interpolated, or extrapolated to the center or photosphere. The authors also published a [denser grid from the same inversion](https://www.sns.ias.edu/~jnb/SNdata/Export/BP99soundspeeds/bp99soundspeeds.dat), listed separately from the theoretical BP98 and BP2000 sound-speed tables in the [IAS data catalog](https://www.sns.ias.edu/~jnb/SNdata/oldsndata.html).
+
+These solar sound speeds come from a SOLA inversion of measured SOHO/MDI oscillation frequencies, not raw `c` from the theoretical model `STD`. `STD` provides the reference sound speed and inversion kernels. The inversion estimates a relative correction to `c²` and combines it with the reference to obtain the absolute sound speed (paper §§5 and 9.1). For the chosen points, the tabulated measurement uncertainties at `1σ` are about `14–394 m/s`. In §10.1, the authors estimate that finite radial resolution adds about `0.02%–0.04%` RMS systematic error to the profile, rising near the center and the base of the convection zone. Across their more realistic reference models, the RMS profile difference from the `STD`-based inversion averages about `0.03%`. These are not universal per-point uncertainties, and the points cannot be treated as independent (the inversion averaging kernels may overlap).
+
+## Neutrino fluxes
+
+These are source-equivalent integrated fluxes at Earth's distance (about 1 AU), in `cm⁻² s⁻¹`, summed over `νₑ + νμ + ντ`. They are not electron-neutrino-only fluxes at Earth, nor were they measured at the solar surface. Uncertainties are given in statistical, then systematic order.
+
+| Constant | Central value and uncertainties | Original experiment |
+| --- | --- | --- |
+| `PP` | `(6.1 ± 0.5 +0.3/−0.5) × 10¹⁰` | [Borexino Phase II, Agostini et al., Nature 562 (2018), Table 2, pp row, experimental flux column](https://nrcki.ru/files/pdf/2018-Nature.pdf#page=4) |
+| `Be7` | `(4.99 ± 0.11 +0.06/−0.08) × 10⁹` | [Borexino Phase II, Agostini et al., Nature 562 (2018), Table 2, ⁷Be row, experimental flux column](https://nrcki.ru/files/pdf/2018-Nature.pdf#page=4) |
+| `B8` | `(5.25 ± 0.16 +0.11/−0.13) × 10⁶` | [SNO combined three-phase analysis, Aharmim et al., Phys. Rev. C 88 (2013), Table VII, ΦB row, including total systematic uncertainty](https://sno.phy.queensu.ca/sno/papers/PhysRevC.88.025501.pdf#page=13) |
+
+- **pp and ⁷Be:** [Borexino's original paper](https://doi.org/10.1038/s41586-018-0624-y) counts neutrino–electron elastic scattering events and converts the rates to source-equivalent fluxes using standard flavor-specific scattering cross sections and MSW-LMA oscillation parameters. These are not from the standard solar model prediction column. Both results come from the same low-energy spectrum fit; the experiment's [fit correlation matrix](https://borex.lngs.infn.it/wp-content/uploads/OpenData/Nature2018_SimoneCorrMatrix.txt) shows they are not statistically independent. The fit constrains the CNO background using high- and low-metallicity models; the paper reports a visible difference between the two constraints only for pep.
+- **⁸B:** SNO's deuterium neutral-current reaction is equally sensitive to the three active flavors. The total active flux does not require a particular oscillation model or a solar-model flux prediction. Table VII gives the combined fit, which fits the electron-flavor survival probability and uses the ⁸B spectral shape and reaction cross sections. If conversion to sterile flavors occurs, the total measured active flux is not necessarily equal to the entire source flux.
+
+**Redistribution scope:** No explicit redistribution license was found for the IAS sound-speed files. Only a small set of factual radius and sound-speed values and the scale of their uncertainties are included. For the neutrino experiments, only central values and numerical uncertainties are included. Original data files, full tables, figures, and source text are not distributed. Public access is not an open license.
+
+## Independent comparisons added in v2
+
+- [Borexino's analysis paper, Phys. Rev. D 100, 082004, Table II](https://doi.org/10.1103/PhysRevD.100.082004) also lists the pp and ⁷Be experimental fluxes above. The ⁸B value is from SNO Table VII as cited above. [Borexino 2022](https://arxiv.org/pdf/2205.15975) separately reports a total CNO flux of 6.6 (+2.0/−0.9)×10⁸. The package counts only steady-state ¹³N+¹⁵O, so the quantities differ.
+- [Bergström et al. 2016, Eq. (3.2)](https://arxiv.org/pdf/1601.00972) gives pp 5.971×10¹⁰, pep 1.448×10⁸, ⁷Be 4.80×10⁹, and ⁸B 5.16×10⁶. These are from a **global fit constrained by solar luminosity**, with priors including the pep/pp relation. The values are taken directly from the equation, not from the rounded values in B16 Table 6. They are not four new independent measurements.
+- [Herrera & Serenelli open data and attribution](../../../world/solar/sf3/data/README.md): B23 AAG21 is a separate model, while BiSON-13 is an oscillation inversion. The export attributes them separately. Their two 37-point grids do not coincide, and the source table's flux correlation matrix is not used as an observational covariance matrix.

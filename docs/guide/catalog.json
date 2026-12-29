@@ -1,0 +1,2902 @@
+{
+  "schemaVersion": 1,
+  "inventoryMethod": "Static non-test Go source by directory, including conditional files and internal commands. Not a Go build, API stability, or support assertion.",
+  "source": {
+    "module": "github.com/origin-realm/origin",
+    "goVersion": "1.23",
+    "sourceDigest": "sha256:2c61af94245d38df12d81b2ff22bdc48780489c24f4573814a15d19c91819194",
+    "sourceDigestScope": "go.mod and inventoried Go files (names and original bytes)"
+  },
+  "counts": {
+    "sourceDirectories": 182,
+    "nonTestGoFiles": 1344,
+    "externalPackageDirectories": 125,
+    "commandDirectories": 29,
+    "internalDirectories": 30,
+    "directoriesWithBuildConstraints": 20,
+    "buildConstrainedFiles": 74,
+    "documentedDirectories": 179
+  },
+  "packages": [
+    {
+      "directory": ".",
+      "packageNames": [
+        "origin"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/runtime-and-host"
+      }
+    },
+    {
+      "directory": "aether",
+      "packageNames": [
+        "aether"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/runtime-and-host"
+      }
+    },
+    {
+      "directory": "bridge/cove",
+      "packageNames": [
+        "cove"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/bridge-and-abi"
+      }
+    },
+    {
+      "directory": "bridge/v1",
+      "packageNames": [
+        "bridge"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 8,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/bridge-and-abi"
+      }
+    },
+    {
+      "directory": "chronos",
+      "packageNames": [
+        "chronos"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 27,
+      "constrainedFiles": [
+        {
+          "file": "journal_owner_linux.go",
+          "goBuild": "linux && !android",
+          "goos": "linux"
+        },
+        {
+          "file": "journal_owner_other.go",
+          "goBuild": "(!windows && !linux) || android"
+        },
+        {
+          "file": "journal_owner_windows.go",
+          "goBuild": "windows",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "libraries/archive-records"
+      }
+    },
+    {
+      "directory": "cmd/closure-probe",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/standalone"
+      }
+    },
+    {
+      "directory": "cmd/eclipse-map",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "cmd/genesis-ignite",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 12,
+      "constrainedFiles": [
+        {
+          "file": "lock_other.go",
+          "goBuild": "!(windows || linux || darwin || freebsd || openbsd || netbsd || dragonfly)"
+        },
+        {
+          "file": "lock_unix.go",
+          "goBuild": "linux || darwin || freebsd || openbsd || netbsd || dragonfly"
+        },
+        {
+          "file": "lock_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "tools/standalone"
+      }
+    },
+    {
+      "directory": "cmd/metron-desk",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/standalone"
+      }
+    },
+    {
+      "directory": "cmd/oh",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 57,
+      "constrainedFiles": [
+        {
+          "file": "resident_packed_legacy.go",
+          "goBuild": "!windows && !linux && (!unix || !go1.25)"
+        },
+        {
+          "file": "resident_packed_linux_legacy.go",
+          "goBuild": "linux && !go1.25"
+        },
+        {
+          "file": "resident_packed_root.go",
+          "goBuild": "unix && go1.25"
+        },
+        {
+          "file": "resident_packed_windows.go",
+          "goos": "windows"
+        },
+        {
+          "file": "resident_scope_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "tools/oh"
+      }
+    },
+    {
+      "directory": "cmd/oh/house",
+      "packageNames": [
+        "house"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 22,
+      "constrainedFiles": [
+        {
+          "file": "hostlock_linux.go",
+          "goos": "linux"
+        },
+        {
+          "file": "hostlock_other.go",
+          "goBuild": "!linux && !windows"
+        },
+        {
+          "file": "hostlock_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "tools/oh"
+      }
+    },
+    {
+      "directory": "cmd/oh/precedent",
+      "packageNames": [
+        "precedent"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 5,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/oh"
+      }
+    },
+    {
+      "directory": "cmd/oh/tenant",
+      "packageNames": [
+        "tenant"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/oh"
+      }
+    },
+    {
+      "directory": "cmd/origin-handoff",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/composition-and-handoff"
+      }
+    },
+    {
+      "directory": "cmd/origin-replay",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 15,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "histories/migrate-and-replay"
+      }
+    },
+    {
+      "directory": "cmd/origin-replay/internal/atlas",
+      "packageNames": [
+        "atlas"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "histories/migrate-and-replay"
+      }
+    },
+    {
+      "directory": "cmd/origin-replay/internal/atlasbridge",
+      "packageNames": [
+        "atlasbridge"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "histories/migrate-and-replay"
+      }
+    },
+    {
+      "directory": "cmd/origin-replay/internal/labcontract",
+      "packageNames": [
+        "contract"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "histories/migrate-and-replay"
+      }
+    },
+    {
+      "directory": "cmd/origin-replay/internal/labcontract/v2",
+      "packageNames": [
+        "v2"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 6,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "histories/migrate-and-replay"
+      }
+    },
+    {
+      "directory": "cmd/origin-replay/internal/workroom",
+      "packageNames": [
+        "workroom"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "histories/migrate-and-replay"
+      }
+    },
+    {
+      "directory": "cmd/origin-world",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 54,
+      "constrainedFiles": [
+        {
+          "file": "local_task_separate_gate_other.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "local_task_separate_gate_windows.go",
+          "goos": "windows"
+        },
+        {
+          "file": "local_task_sit_terminal_bsd.go",
+          "goBuild": "darwin || dragonfly || freebsd || netbsd || (openbsd && !ppc64 && !riscv64)"
+        },
+        {
+          "file": "local_task_sit_terminal_linux.go",
+          "goos": "linux"
+        },
+        {
+          "file": "local_task_sit_terminal_other.go",
+          "goBuild": "!windows && !linux && !darwin && !dragonfly && !freebsd && !netbsd && (!openbsd || ppc64 || riscv64)"
+        },
+        {
+          "file": "local_task_sit_terminal_unix.go",
+          "goBuild": "linux || darwin || dragonfly || freebsd || netbsd || (openbsd && !ppc64 && !riscv64)"
+        },
+        {
+          "file": "local_task_sit_terminal_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "runtime/cli"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/entry",
+      "packageNames": [
+        "entry"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 111,
+      "constrainedFiles": [
+        {
+          "file": "human_seat_pin_other.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "human_seat_pin_windows.go",
+          "goos": "windows"
+        },
+        {
+          "file": "local_decision_identity_posix.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "local_decision_identity_windows.go",
+          "goos": "windows"
+        },
+        {
+          "file": "local_reply_publish_linux.go",
+          "goos": "linux"
+        },
+        {
+          "file": "local_reply_publish_other.go",
+          "goBuild": "!linux && !windows"
+        },
+        {
+          "file": "local_reply_publish_windows.go",
+          "goos": "windows"
+        },
+        {
+          "file": "movein_other.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "movein_windows.go",
+          "goBuild": "windows",
+          "goos": "windows"
+        },
+        {
+          "file": "shared_work_other.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "shared_work_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "runtime/cli"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/internal/bundleview",
+      "packageNames": [
+        "bundleview"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/cli"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/internal/engine",
+      "packageNames": [
+        "engine"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/cli"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/internal/localenv",
+      "packageNames": [
+        "localenv"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 6,
+      "constrainedFiles": [
+        {
+          "file": "workspace_other.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "workspace_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "runtime/cli"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/internal/localmap",
+      "packageNames": [
+        "localmap"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/cli"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/internal/localmodel",
+      "packageNames": [
+        "localmodel"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 5,
+      "constrainedFiles": [
+        {
+          "file": "files_windows.go",
+          "goos": "windows"
+        },
+        {
+          "file": "owner_windows.go",
+          "goos": "windows"
+        },
+        {
+          "file": "service_other.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "service_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "runtime/cli"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/internal/nativeio",
+      "packageNames": [
+        "nativeio"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/cli"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/internal/sightings",
+      "packageNames": [
+        "sightings"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/cli"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs",
+      "packageNames": [
+        "packs"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/bellquay",
+      "packageNames": [
+        "bellquay"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/catchment",
+      "packageNames": [
+        "catchment"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 8,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/cistern",
+      "packageNames": [
+        "cistern"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/internal/installgen",
+      "packageNames": [
+        "installgen"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/internal/installgen/cmd/install",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "rules/prepare-a-worldpack"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/internal/perspective",
+      "packageNames": [
+        "perspective"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/internal/sample",
+      "packageNames": [
+        "sample"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/orbit",
+      "packageNames": [
+        "orbit"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/press",
+      "packageNames": [
+        "press"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/sensory",
+      "packageNames": [
+        "sensory"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 6,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/solar",
+      "packageNames": [
+        "solar"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/tidewatch",
+      "packageNames": [
+        "tidewatch"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/winter",
+      "packageNames": [
+        "winter"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 8,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/packs/witness",
+      "packageNames": [
+        "witness"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/wasm",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [
+        {
+          "file": "main_js_wasm.go",
+          "goarch": "wasm",
+          "goos": "js"
+        },
+        {
+          "file": "preview.go",
+          "goBuild": "js && wasm"
+        }
+      ],
+      "docs": {
+        "id": "rules/edit-a-task",
+        "anchor": "preview-the-rules-in-a-local-browser-page"
+      }
+    },
+    {
+      "directory": "cmd/origin-world/witnessbook",
+      "packageNames": [
+        "witnessbook"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worlds",
+        "anchor": "write-one-encounter-in-witness"
+      }
+    },
+    {
+      "directory": "cmd/sanctify-aion",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "rules/prepare-a-worldpack"
+      }
+    },
+    {
+      "directory": "cmd/soliii-globe",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "cmd/temperature-history",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/temperature-history"
+      }
+    },
+    {
+      "directory": "cmd/tidewatch-operator",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/world-operators"
+      }
+    },
+    {
+      "directory": "cmd/winter-lab",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 7,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/world-operators"
+      }
+    },
+    {
+      "directory": "genesis",
+      "packageNames": [
+        "genesis"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 20,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "rules/prepare-a-worldpack"
+      }
+    },
+    {
+      "directory": "hosts/catchment",
+      "packageNames": [
+        "catchment"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 9,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "rules/build-a-catchment-host"
+      }
+    },
+    {
+      "directory": "hosts/catchment/cmd/catchment",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "histories/migrate-and-replay"
+      }
+    },
+    {
+      "directory": "hosts/cell",
+      "packageNames": [
+        "sensory"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 14,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/hosts"
+      }
+    },
+    {
+      "directory": "hosts/cell/cmd/cell",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/hosts"
+      }
+    },
+    {
+      "directory": "hosts/cistern",
+      "packageNames": [
+        "cistern"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 6,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "rules/prepare-a-worldpack"
+      }
+    },
+    {
+      "directory": "hosts/cistern/cmd/cistern",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "rules/prepare-a-worldpack"
+      }
+    },
+    {
+      "directory": "hosts/hosted-values",
+      "packageNames": [
+        "hostedvalues"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/hosts"
+      }
+    },
+    {
+      "directory": "hosts/hosted-values/cmd/hosted-values",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/hosts"
+      }
+    },
+    {
+      "directory": "hosts/hosted-values/scaleprofile",
+      "packageNames": [
+        "scaleprofile"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/hosts"
+      }
+    },
+    {
+      "directory": "hosts/solar",
+      "packageNames": [
+        "solar"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "hosts/solar/cmd/sky",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "hosts/solar/cmd/sky-audit",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "hosts/solar/cmd/sun",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "hosts/solar/eclipse",
+      "packageNames": [
+        "eclipse"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 6,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "hosts/solar/ledger",
+      "packageNames": [
+        "ledger"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "hosts/solar/observations",
+      "packageNames": [
+        "observations"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "hosts/solar/orbit",
+      "packageNames": [
+        "orbit"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "hosts/solar/sf3",
+      "packageNames": [
+        "sf3"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "hosts/solar/star",
+      "packageNames": [
+        "star"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "installation",
+      "packageNames": [
+        "installation"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 5,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/installation-and-callbudget"
+      }
+    },
+    {
+      "directory": "installation/callbudget",
+      "packageNames": [
+        "callbudget"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/installation-and-callbudget"
+      }
+    },
+    {
+      "directory": "internal/atlasscratch",
+      "packageNames": [
+        "atlasscratch"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": null
+    },
+    {
+      "directory": "internal/legacyworld",
+      "packageNames": [
+        "legacyworld"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": null
+    },
+    {
+      "directory": "internal/tenantprompt",
+      "packageNames": [
+        "tenantprompt"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": null
+    },
+    {
+      "directory": "kernel",
+      "packageNames": [
+        "kernel"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 34,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/runtime-and-host"
+      }
+    },
+    {
+      "directory": "kosmos/aions/basalt-cove",
+      "packageNames": [
+        "basaltcove"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/runtime-and-host"
+      }
+    },
+    {
+      "directory": "kosmos/aions/metron",
+      "packageNames": [
+        "metron"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 5,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/bounded-experiments"
+      }
+    },
+    {
+      "directory": "kosmos/aions/ring-dial",
+      "packageNames": [
+        "ringdial"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/runtime-and-host"
+      }
+    },
+    {
+      "directory": "lab00/counter",
+      "packageNames": [
+        "counter"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 27,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/bounded-experiments"
+      }
+    },
+    {
+      "directory": "lab00/counter/cmd/counter",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/bounded-experiments"
+      }
+    },
+    {
+      "directory": "lab00/counter/precedent",
+      "packageNames": [
+        "precedent"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/bounded-experiments"
+      }
+    },
+    {
+      "directory": "lab00/evidencepath",
+      "packageNames": [
+        "evidencepath"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/bounded-experiments"
+      }
+    },
+    {
+      "directory": "lab00/n2grid",
+      "packageNames": [
+        "n2grid"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 21,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/bounded-experiments"
+      }
+    },
+    {
+      "directory": "lab00/radix2",
+      "packageNames": [
+        "radix2"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/bounded-experiments"
+      }
+    },
+    {
+      "directory": "logos/canons",
+      "packageNames": [
+        "canons"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/runtime-and-host"
+      }
+    },
+    {
+      "directory": "mythos",
+      "packageNames": [
+        "mythos"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/runtime-and-host"
+      }
+    },
+    {
+      "directory": "nous/memory",
+      "packageNames": [
+        "memory"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 7,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/memory/revisit",
+      "packageNames": [
+        "revisit"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/oracle",
+      "packageNames": [
+        "oracle"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 7,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/resident",
+      "packageNames": [
+        "resident"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 14,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/resident/attemptstore",
+      "packageNames": [
+        "attemptstore"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/inspect-managed-work"
+      }
+    },
+    {
+      "directory": "nous/resident/diagnostics",
+      "packageNames": [
+        "diagnostics"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/resident/dlc",
+      "packageNames": [
+        "dlc"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/resident/execution",
+      "packageNames": [
+        "execution"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 8,
+      "constrainedFiles": [
+        {
+          "file": "confinement_other.go",
+          "goBuild": "!windows || (!amd64 && !arm64)"
+        },
+        {
+          "file": "confinement_windows.go",
+          "goBuild": "windows && (amd64 || arm64)",
+          "goos": "windows"
+        },
+        {
+          "file": "restricted_linux_amd64.go",
+          "goBuild": "linux && !android && amd64",
+          "goarch": "amd64",
+          "goos": "linux"
+        },
+        {
+          "file": "restricted_other.go",
+          "goBuild": "!linux || android || !amd64"
+        },
+        {
+          "file": "worker_other.go",
+          "goBuild": "!windows || (!amd64 && !arm64)"
+        },
+        {
+          "file": "worker_windows.go",
+          "goBuild": "windows && (amd64 || arm64)",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/resident/execution/cmd/execution-linux-launcher",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [
+        {
+          "file": "main_linux_amd64.go",
+          "goBuild": "linux && !android && amd64",
+          "goarch": "amd64",
+          "goos": "linux"
+        }
+      ],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/resident/execution/internal/linuxworker",
+      "packageNames": [
+        "linuxworker"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [
+        {
+          "file": "launch_linux_amd64.go",
+          "goBuild": "linux && !android && amd64",
+          "goarch": "amd64",
+          "goos": "linux"
+        }
+      ],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/resident/internal/recorded",
+      "packageNames": [
+        "recorded"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/resident/localoracle",
+      "packageNames": [
+        "localoracle"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/resident/protocol",
+      "packageNames": [
+        "protocol"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/resident/reading",
+      "packageNames": [
+        "reading"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "nous/resident/supervision",
+      "packageNames": [
+        "supervision"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 31,
+      "constrainedFiles": [
+        {
+          "file": "carrier_other.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "carrier_windows.go",
+          "goBuild": "windows",
+          "goos": "windows"
+        },
+        {
+          "file": "export_links_other.go",
+          "goBuild": "!windows && !unix"
+        },
+        {
+          "file": "export_links_unix.go",
+          "goBuild": "unix"
+        },
+        {
+          "file": "export_links_windows.go",
+          "goBuild": "windows",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "libraries/inspect-managed-work"
+      }
+    },
+    {
+      "directory": "nous/seatbudget/meter",
+      "packageNames": [
+        "meter"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 5,
+      "constrainedFiles": [
+        {
+          "file": "publish_posix.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "publish_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "libraries/recall-and-policy"
+      }
+    },
+    {
+      "directory": "proto/spec",
+      "packageNames": [
+        "spec"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 18,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/archive-records"
+      }
+    },
+    {
+      "directory": "reservoirwork",
+      "packageNames": [
+        "reservoirwork"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 5,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/inspect-managed-work"
+      }
+    },
+    {
+      "directory": "seshat/nearest",
+      "packageNames": [
+        "nearest"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/exact-numbers"
+      }
+    },
+    {
+      "directory": "seshat/nearest/internal/crmath",
+      "packageNames": [
+        "crmath"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 16,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/exact-numbers"
+      }
+    },
+    {
+      "directory": "seshat/whole",
+      "packageNames": [
+        "whole"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/exact-numbers"
+      }
+    },
+    {
+      "directory": "tekton/inspector",
+      "packageNames": [
+        "inspector"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/archive-records"
+      }
+    },
+    {
+      "directory": "tekton/resident",
+      "packageNames": [
+        "resident"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "libraries/inspect-managed-work"
+      }
+    },
+    {
+      "directory": "tools/resident-composition",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/composition-and-handoff"
+      }
+    },
+    {
+      "directory": "world/earth",
+      "packageNames": [
+        "earth"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 66,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/checkpoint",
+      "packageNames": [
+        "checkpoint"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/flora",
+      "packageNames": [
+        "flora"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/frameappend",
+      "packageNames": [
+        "frameappend"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [
+        {
+          "file": "writer_unix.go",
+          "goBuild": "linux || darwin || dragonfly || freebsd || netbsd || openbsd"
+        },
+        {
+          "file": "writer_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/grid",
+      "packageNames": [
+        "grid"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 6,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/temperature-history",
+        "anchor": "use-soliii-as-a-library"
+      }
+    },
+    {
+      "directory": "world/earth/gridscale",
+      "packageNames": [
+        "gridscale"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 5,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data",
+        "anchor": "locate-and-read-a-gridscale-patch-in-javascript"
+      }
+    },
+    {
+      "directory": "world/earth/heat",
+      "packageNames": [
+        "heat"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 13,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/heat/dynamicsea",
+      "packageNames": [
+        "dynamicsea"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 7,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/heat/implicit",
+      "packageNames": [
+        "implicit"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/heat/profile",
+      "packageNames": [
+        "profile"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/heat/seaice",
+      "packageNames": [
+        "seaice"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/heat/shortwave",
+      "packageNames": [
+        "shortwave"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "world/earth/internal/auditwhole",
+      "packageNames": [
+        "auditwhole"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/model",
+      "packageNames": [
+        "model"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/native",
+      "packageNames": [
+        "native"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/ocean",
+      "packageNames": [
+        "ocean"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 3,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/ocean/cmd/climate-fixture",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/ocean/explicit",
+      "packageNames": [
+        "explicit"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/ocean/free_surface",
+      "packageNames": [
+        "freesurface"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/climate-and-water"
+      }
+    },
+    {
+      "directory": "world/earth/ocean/internal/climatefixture",
+      "packageNames": [
+        "climatefixture"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/ocean/marine",
+      "packageNames": [
+        "marine"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/ocean/wetheat",
+      "packageNames": [
+        "wetheat"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/ocean/wetstep",
+      "packageNames": [
+        "wetstep"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 10,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/readport",
+      "packageNames": [
+        "readport"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 6,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/stability",
+      "packageNames": [
+        "stability"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 13,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/stability/next",
+      "packageNames": [
+        "nextgate"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 14,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/transport",
+      "packageNames": [
+        "transport"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/v2",
+      "packageNames": [
+        "v2"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/v2audit",
+      "packageNames": [
+        "v2audit"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 6,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/v3",
+      "packageNames": [
+        "v3"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 16,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/v3/cloudc",
+      "packageNames": [
+        "cloudc"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 5,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/v3/cloudfallout",
+      "packageNames": [
+        "cloudfallout"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 12,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/earth-data"
+      }
+    },
+    {
+      "directory": "world/earth/v3audit",
+      "packageNames": [
+        "v3audit"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 35,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/v3audit/cloudc",
+      "packageNames": [
+        "cloudcaudit"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/v3audit/cloudfallout",
+      "packageNames": [
+        "cloudfalloutaudit"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 21,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/v3audit/internal/retainedcloud",
+      "packageNames": [
+        "retainedcloud"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/water",
+      "packageNames": [
+        "water"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 16,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/water/cloud",
+      "packageNames": [
+        "cloud"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 5,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/water/cloudlanding",
+      "packageNames": [
+        "cloudlanding"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 7,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/water/runoff",
+      "packageNames": [
+        "runoff"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 14,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/earth/weather/dyn",
+      "packageNames": [
+        "dyn"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 22,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/transport"
+      }
+    },
+    {
+      "directory": "world/earth/weather/dyn/cmd/hs94",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries",
+        "anchor": "compare-two-short-hs94-runs"
+      }
+    },
+    {
+      "directory": "world/earth/weather/dyn/cmd/terrain",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries",
+        "anchor": "run-a-short-terrain-diagnostic"
+      }
+    },
+    {
+      "directory": "world/earth/weather/dyn/internal/drymass",
+      "packageNames": [
+        "drymass"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 6,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/transport"
+      }
+    },
+    {
+      "directory": "world/earth/weather/dyn/internal/filter",
+      "packageNames": [
+        "filter"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/transport"
+      }
+    },
+    {
+      "directory": "world/earth/weather/dyn/internal/pressure",
+      "packageNames": [
+        "pressure"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/transport"
+      }
+    },
+    {
+      "directory": "world/earth/weather/moist/column",
+      "packageNames": [
+        "column"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 9,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/model-boundaries"
+      }
+    },
+    {
+      "directory": "world/effect",
+      "packageNames": [
+        "effect"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 6,
+      "constrainedFiles": [
+        {
+          "file": "ownership_linux.go",
+          "goos": "linux"
+        },
+        {
+          "file": "ownership_other.go",
+          "goBuild": "!linux && !windows"
+        },
+        {
+          "file": "ownership_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "runtime/bridge-and-abi"
+      }
+    },
+    {
+      "directory": "world/runauthority",
+      "packageNames": [
+        "runauthority"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 11,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "runtime/bridge-and-abi"
+      }
+    },
+    {
+      "directory": "world/solar",
+      "packageNames": [
+        "solar"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "world/solar/orbit",
+      "packageNames": [
+        "orbit"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 7,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "world/solar/sf3",
+      "packageNames": [
+        "sf3"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "world/solar/star",
+      "packageNames": [
+        "star"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 9,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "worlds/solar"
+      }
+    },
+    {
+      "directory": "worldpack/bellquay",
+      "packageNames": [
+        "bellquay"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 18,
+      "constrainedFiles": [
+        {
+          "file": "keeper_gate_linux.go",
+          "goBuild": "linux && !android",
+          "goos": "linux"
+        },
+        {
+          "file": "keeper_gate_other.go",
+          "goBuild": "(!linux && !windows) || android"
+        },
+        {
+          "file": "keeper_gate_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "tools/private-shift"
+      }
+    },
+    {
+      "directory": "worldpack/bellquay/internal/keeperfile",
+      "packageNames": [
+        "keeperfile"
+      ],
+      "kind": "package",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [
+        {
+          "file": "path_linux.go",
+          "goBuild": "linux",
+          "goos": "linux"
+        },
+        {
+          "file": "path_other.go",
+          "goBuild": "!linux && !windows"
+        },
+        {
+          "file": "path_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "tools/private-shift"
+      }
+    },
+    {
+      "directory": "worldpack/catchment",
+      "packageNames": [
+        "catchment"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 11,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "rules/build-a-catchment-host"
+      }
+    },
+    {
+      "directory": "worldpack/cistern",
+      "packageNames": [
+        "cistern"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "rules/prepare-a-worldpack"
+      }
+    },
+    {
+      "directory": "worldpack/exam",
+      "packageNames": [
+        "exam"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worldpacks"
+      }
+    },
+    {
+      "directory": "worldpack/oh",
+      "packageNames": [
+        "oh"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 8,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/oh"
+      }
+    },
+    {
+      "directory": "worldpack/oh/resident",
+      "packageNames": [
+        "resident"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 42,
+      "constrainedFiles": [
+        {
+          "file": "publish_bundle_other.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "publish_bundle_windows.go",
+          "goos": "windows"
+        },
+        {
+          "file": "scope_other.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "scope_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "tools/oh"
+      }
+    },
+    {
+      "directory": "worldpack/oh/resident/countercheck",
+      "packageNames": [
+        "countercheck"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 9,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/oh"
+      }
+    },
+    {
+      "directory": "worldpack/oh/rules",
+      "packageNames": [
+        "rules"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/oh"
+      }
+    },
+    {
+      "directory": "worldpack/pack",
+      "packageNames": [
+        "pack"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 10,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worldpacks"
+      }
+    },
+    {
+      "directory": "worldpack/patchreview",
+      "packageNames": [
+        "patchreview"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 2,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worldpacks"
+      }
+    },
+    {
+      "directory": "worldpack/realm",
+      "packageNames": [
+        "realm"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 4,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worldpacks"
+      }
+    },
+    {
+      "directory": "worldpack/reservoir",
+      "packageNames": [
+        "reservoir"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 5,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worldpacks"
+      }
+    },
+    {
+      "directory": "worldpack/sensory",
+      "packageNames": [
+        "sensory"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 14,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "reference/worldpacks"
+      }
+    },
+    {
+      "directory": "worldpack/tidewatch",
+      "packageNames": [
+        "tidewatch"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "tools/world-operators"
+      }
+    },
+    {
+      "directory": "worldpack/timeline",
+      "packageNames": [
+        "timeline"
+      ],
+      "kind": "package",
+      "visibility": "external",
+      "goDiscoveryIgnored": false,
+      "fileCount": 23,
+      "constrainedFiles": [
+        {
+          "file": "portable_file_posix.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "portable_file_windows.go",
+          "goos": "windows"
+        },
+        {
+          "file": "storage_posix.go",
+          "goBuild": "!windows"
+        },
+        {
+          "file": "storage_windows.go",
+          "goos": "windows"
+        }
+      ],
+      "docs": {
+        "id": "histories/recover"
+      }
+    },
+    {
+      "directory": "worldpack/timeline/internal/tailrestore",
+      "packageNames": [
+        "main"
+      ],
+      "kind": "command",
+      "visibility": "internal",
+      "goDiscoveryIgnored": false,
+      "fileCount": 1,
+      "constrainedFiles": [],
+      "docs": {
+        "id": "histories/recover"
+      }
+    }
+  ]
+}

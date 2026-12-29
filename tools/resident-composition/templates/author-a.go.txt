@@ -1,0 +1,77 @@
+// Package notebook owns an observation-only control policy for METRON.
+package notebook
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+
+	"github.com/origin-realm/origin/installation"
+	"github.com/origin-realm/origin/kernel"
+	"github.com/origin-realm/origin/kosmos/aions/metron"
+	"github.com/origin-realm/origin/nous/oracle"
+	"github.com/origin-realm/origin/nous/resident/supervision"
+	"github.com/origin-realm/origin/proto/spec"
+)
+
+// Offer registers this author's local field-notebook policy.
+func Offer() installation.InstallationOffer {
+	return installation.InstallationOffer{
+		World: "metron/first-measure", ResidentProfile: "metron/static", DeviceProfile: "field-notebook/offline",
+		Version: "1", MinimumPhases: metron.PhaseLimit, MaximumPhases: metron.PhaseLimit,
+		Assemble: assemble,
+		Provider: func(self spec.SelfID) oracle.Oracle { return &notebookDevice{self: self} },
+	}
+}
+
+func assemble() (*kernel.HostedRealm, supervision.Config, error) {
+	host, err := metron.Host()
+	if err != nil {
+		return nil, supervision.Config{}, err
+	}
+	world, err := host.Summon(metron.CanonicalScripture())
+	if err != nil {
+		return nil, supervision.Config{}, err
+	}
+	config, err := metron.BuildConfig(world.Realm().Realm(), metron.RunIDDefault, metron.TrialIDDefault)
+	return world, config, err
+}
+
+type notebookDevice struct{ self spec.SelfID }
+
+func (*notebookDevice) Name() string                  { return "field-notebook" }
+func (*notebookDevice) Awaken(context.Context) error  { return nil }
+func (*notebookDevice) Silence(context.Context) error { return nil }
+func (*notebookDevice) CommuneStream(context.Context, *oracle.Petition) (<-chan oracle.Fragment, error) {
+	return nil, errors.New("field notebook uses synchronous requests")
+}
+
+func (device *notebookDevice) Commune(ctx context.Context, request *oracle.Petition) (*oracle.Revelation, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if len(request.Dialogue) != 2 {
+		return nil, errors.New("field notebook requires a resident request")
+	}
+	var input struct {
+		Content json.RawMessage `json:"content"`
+		Choices []struct {
+			ID string `json:"id"`
+		} `json:"choices"`
+	}
+	if err := json.Unmarshal([]byte(request.Dialogue[1].Content), &input); err != nil {
+		return nil, err
+	}
+	if len(input.Content) != 0 {
+		if device.self != metron.Creator {
+			return nil, errors.New("field notebook does not write research reports")
+		}
+		return &oracle.Revelation{Content: "Observe the baseline without preparing or measuring a sample."}, nil
+	}
+	for _, choice := range input.Choices {
+		if choice.ID == "WAIT" {
+			return &oracle.Revelation{Content: "WAIT"}, nil
+		}
+	}
+	return nil, errors.New("field notebook was not offered its observation choice")
+}

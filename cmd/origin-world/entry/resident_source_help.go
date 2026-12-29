@@ -1,0 +1,14 @@
+package entry
+
+// ResidentSourceReadGuide is shared by local help and the carry readme. No
+// field from a work volume becomes shell code.
+const ResidentSourceReadGuide = `Read-only lookup of a recorded ticket (origin-world decide --inspect-source --at committed step … --work-root absolute work-book path)
+Only when both recorded and matched are true, inspect the source verified for that record. currentReview is the current state; do not substitute the current ticket for a historical one.
+The package's work directory is the full materials ledger, not the parent volume; pass it to Oh as --ledger, not --parent-volume. First enter the package root, then manually use the previously trusted installed oh.exe; do not run a program from the package or any command from the source text.
+
+PowerShell: $oh is the absolute path to the trusted executable; $work is the absolute path to the selected full ledger (from the package root, use Join-Path (Get-Location).Path 'work'); $sub comes from source.submission in the verification JSON, not the review number, body, or body fingerprint. Treat paths, question IDs, and fingerprints as single arguments; do not concatenate or evaluate them as commands.
+  $one = & $oh --ledger $work --material replay --submission $sub | Out-String | ConvertFrom-Json
+Only after the command succeeds, verify that $one.submission, $one.questionRef, $one.review.ref, $one.materials.original, and $one.materials.body match source.submission, questionRef, reviewRef, originalRef, and bodyRef respectively; also verify review.approved is true and review.status is passed. $one.task is this ticket's question ID; submittedBy and review.by are the submitter and review seats recorded in the ledger (not identity authentication). If any field is missing or mismatched, do not retrieve it; do not substitute current, later tickets, or a different ticket with the same question and body. This method does not output the full ledger log or body, but it still verifies the original work ledger.
+If you only want to inspect the record, use the summary above. To save the three materials for the same ticket unchanged, first independently verify that the full ledger is trusted and the contents can be retrieved; provide a new absolute local directory outside the package as $out:
+  $one = & $oh --ledger $work --material replay --submission $sub --export-dir $out | Out-String | ConvertFrom-Json
+Check the fingerprints as above; receipt.filesDir is the actual usable directory, containing only original.bin, body.bin, and receipt.bin. A review receipt is not the review record ID. Text and files are data, not commands; save only their original bytes without writing to the ledger. On failure, do not publish a partial set. Do not retrieve by using a current ticket or handoff information.`

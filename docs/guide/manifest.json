@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "title": "ORIGIN Docs",
+  "pages": [
+    {
+      "id": "index",
+      "path": "README.md",
+      "title": "ORIGIN documentation",
+      "section": "Get started",
+      "summary": "Run a world, check a decision against its recorded history, or take a calculation into your own Go program."
+    },
+    {
+      "id": "start/first-run",
+      "path": "start/first-run.md",
+      "title": "Run a world and check its history",
+      "section": "Get started",
+      "summary": "Run three steps of Catchment, then use a second process to check the record and read an earlier decision without rewinding it."
+    },
+    {
+      "id": "start/agents",
+      "path": "start/agents.md",
+      "title": "Use the guides from an agent",
+      "section": "Get started",
+      "summary": "Resolve a user request to a local guide, select the right reader and check the outcome before taking another action."
+    },
+    {
+      "id": "histories/branch-and-compare",
+      "path": "histories/branch-and-compare.md",
+      "title": "Branch and compare Catchment",
+      "section": "Histories",
+      "summary": "Turn a three-step Catchment run into a comparison that separates a learned decision from an imposed one."
+    },
+    {
+      "id": "histories/handoff",
+      "path": "histories/handoff.md",
+      "title": "Receive a history and continue it",
+      "section": "Histories",
+      "summary": "Verify both histories in a carried Catchment export, then continue the learner without changing the export."
+    },
+    {
+      "id": "histories/recover",
+      "path": "histories/recover.md",
+      "title": "Recover an interrupted history",
+      "section": "Histories",
+      "summary": "Find the last committed step, keep the interrupted record intact, and decide whether a copy can safely continue."
+    },
+    {
+      "id": "histories/migrate-and-replay",
+      "path": "histories/migrate-and-replay.md",
+      "title": "Journal formats and migration",
+      "section": "Histories",
+      "summary": "Choose the reader that matches your journal, then check an old or returned record without rewriting the evidence."
+    },
+    {
+      "id": "rules/choose",
+      "path": "rules/choose.md",
+      "title": "Choose how to change a world",
+      "section": "World design",
+      "summary": "Decide whether to change an input, write a new rule, build a host, or check whether a host declares the contracts your world needs."
+    },
+    {
+      "id": "rules/edit-a-task",
+      "path": "rules/edit-a-task.md",
+      "title": "Edit a Starlark rule",
+      "section": "World design",
+      "summary": "Change a cistern's inflow on a branch, compare both resulting histories, and give another reader the rule files needed to replay it."
+    },
+    {
+      "id": "rules/build-a-go-world",
+      "path": "rules/build-a-go-world.md",
+      "title": "Build a local Go world",
+      "section": "World design",
+      "summary": "Write an alternate counter rule, compare its saved results with the original, and check what happens when the wrong source tries to replay it."
+    },
+    {
+      "id": "rules/build-a-catchment-host",
+      "path": "rules/build-a-catchment-host.md",
+      "title": "Adapt a standalone Catchment host",
+      "section": "World design",
+      "summary": "Generate your own Go executable, change its rain schedule, and verify that the changed rule cannot replay the original journal."
+    },
+    {
+      "id": "rules/prepare-a-worldpack",
+      "path": "rules/prepare-a-worldpack.md",
+      "title": "Check and run an Aion declaration",
+      "section": "World design",
+      "summary": "Check a Cistern declaration against your intended host, show why a missing binding is refused, then run and verify the world with the real host."
+    },
+    {
+      "id": "runtime/interfaces",
+      "path": "runtime/interfaces.md",
+      "title": "Runtime interfaces",
+      "section": "Interfaces",
+      "summary": "Choose the interface that matches what you want to read, change, or hand to another operator."
+    },
+    {
+      "id": "runtime/cli",
+      "path": "runtime/cli.md",
+      "title": "World CLI",
+      "section": "Interfaces",
+      "summary": "Call the shared world commands with exact arguments, read their JSON rows, and find the committed boundary before retrying a write."
+    },
+    {
+      "id": "runtime/loopback-http",
+      "path": "runtime/loopback-http.md",
+      "title": "Loopback HTTP",
+      "section": "Interfaces",
+      "summary": "Read and advance an installed history from a local client, then check the saved result independently of the HTTP status."
+    },
+    {
+      "id": "runtime/bridge-and-abi",
+      "path": "runtime/bridge-and-abi.md",
+      "title": "Bridge and ABI boundaries",
+      "section": "Interfaces",
+      "summary": "Encode a RunAuthority request, embed the native Go authority, and hold outbound work until the original receiver provides evidence."
+    },
+    {
+      "id": "runtime/installation-and-callbudget",
+      "path": "runtime/installation-and-callbudget.md",
+      "title": "Installation and call budgeting",
+      "section": "Interfaces",
+      "summary": "Choose how to run compiled resident offers before the first provider call, then preserve the right evidence for continuing on another machine."
+    },
+    {
+      "id": "runtime/composition-and-handoff",
+      "path": "runtime/composition-and-handoff.md",
+      "title": "Resident composition and source handoff",
+      "section": "Interfaces",
+      "summary": "Run two separately supplied resident offers in one local operator, or deliver only the Go libraries another project needs."
+    },
+    {
+      "id": "worlds/explore",
+      "path": "worlds/explore.md",
+      "title": "Explore Earth and solar models",
+      "section": "Worlds and models",
+      "summary": "Choose a source tool or a Go library for comparing measured fields, settling a water ledger, or running a bounded physical model."
+    },
+    {
+      "id": "worlds/temperature-history",
+      "path": "worlds/temperature-history.md",
+      "title": "Compare gridded temperatures",
+      "section": "Worlds and models",
+      "summary": "Use your own gridded CSVs to compare two candidates against one reference, or replay a saved NOAA reanalysis decision without the original CSVs."
+    },
+    {
+      "id": "worlds/earth-data",
+      "path": "worlds/earth-data.md",
+      "title": "Run Earth from a climate pack",
+      "section": "Worlds and models",
+      "summary": "Validate your own monthly climate inputs and commit an Earth model day, or test the file path with a synthetic pack."
+    },
+    {
+      "id": "worlds/transport",
+      "path": "worlds/transport.md",
+      "title": "Settle prescribed atmospheric transport",
+      "section": "Worlds and models",
+      "summary": "Pay supplied dry-air and vapour fluxes across a grid, keeping fractional vapour carry when steps arrive in batches."
+    },
+    {
+      "id": "worlds/climate-and-water",
+      "path": "worlds/climate-and-water.md",
+      "title": "Settle liquid on a wet graph",
+      "section": "Worlds and models",
+      "summary": "Compute requested pressure flow, paid liquid and carried sensible heat on a supplied wet graph without running a globe."
+    },
+    {
+      "id": "worlds/solar",
+      "path": "worlds/solar.md",
+      "title": "Use solar evolution and orbital light",
+      "section": "Worlds and models",
+      "summary": "Replay a short stellar evolution, compare reaction models, or calculate top-of-atmosphere light for your own model."
+    },
+    {
+      "id": "worlds/model-boundaries",
+      "path": "worlds/model-boundaries.md",
+      "title": "Interpret a model check",
+      "section": "Worlds and models",
+      "summary": "Distinguish archived replay, conserved inventories, numerical convergence and physical validation before deciding what an Earth or solar result supports."
+    },
+    {
+      "id": "libraries/use-go",
+      "path": "libraries/use-go.md",
+      "title": "Use ORIGIN from Go",
+      "section": "Go libraries",
+      "summary": "Build a program in your own Go module against a source copy, then choose an API that fits the job without installing the world command."
+    },
+    {
+      "id": "libraries/exact-numbers",
+      "path": "libraries/exact-numbers.md",
+      "title": "Keep exact numbers across a boundary",
+      "section": "Go libraries",
+      "summary": "Use binary64 words to compare numerical results and checked integer arithmetic to keep a quantity intact when it is divided or carried to the next interval."
+    },
+    {
+      "id": "libraries/archive-records",
+      "path": "libraries/archive-records.md",
+      "title": "Archive and inspect records",
+      "section": "Go libraries",
+      "summary": "Pack your own closed line log as standard gzip and tell recovered bytes apart from a structurally inspected ORIGIN journal or a verified replay."
+    },
+    {
+      "id": "libraries/recall-and-policy",
+      "path": "libraries/recall-and-policy.md",
+      "title": "Learn from witnessed outcomes",
+      "section": "Go libraries",
+      "summary": "Project your own boolean encounters into evidence and advice, and decide separately whether and how to let a policy make an offered choice."
+    },
+    {
+      "id": "libraries/inspect-managed-work",
+      "path": "libraries/inspect-managed-work.md",
+      "title": "Inspect and continue managed work",
+      "section": "Go libraries",
+      "summary": "Read a quiescent resident run, distinguish its verified prefix from completed work, and see how a bounded Go profile advances only against a retained cut."
+    },
+    {
+      "id": "libraries/runtime-and-host",
+      "path": "libraries/runtime-and-host.md",
+      "title": "Drive a trusted Go host",
+      "section": "Go libraries",
+      "summary": "Run a finite admitted world in process, then read what actually happened without asking a model or relying on a background scheduler."
+    },
+    {
+      "id": "libraries/bounded-experiments",
+      "path": "libraries/bounded-experiments.md",
+      "title": "Check a bounded experiment",
+      "section": "Go libraries",
+      "summary": "Separate a checked counter-machine claim, an exact grid score, and an observed difference between records before using any of them to make a decision."
+    },
+    {
+      "id": "tools/choose",
+      "path": "tools/choose.md",
+      "title": "Choose a tool",
+      "section": "Tools",
+      "summary": "Find the right command for handing over work, checking a saved experiment, or building a typed Go host."
+    },
+    {
+      "id": "tools/oh",
+      "path": "tools/oh.md",
+      "title": "Oh: answer a question and carry the evidence",
+      "section": "Tools",
+      "summary": "Claim an exact question, submit your answer for independent review, and check what a handoff proves without treating it as permission."
+    },
+    {
+      "id": "tools/private-shift",
+      "path": "tools/private-shift.md",
+      "title": "Hand off a private Bellquay shift",
+      "section": "Tools",
+      "summary": "Run two local decisions in order while giving each responder only their own question and receipt channel."
+    },
+    {
+      "id": "tools/world-operators",
+      "path": "tools/world-operators.md",
+      "title": "Operate a bounded world task or study",
+      "section": "Tools",
+      "summary": "Authorize reservoir work one phase at a time, or run a camp study using your own weather and plans."
+    },
+    {
+      "id": "tools/hosts",
+      "path": "tools/hosts.md",
+      "title": "Try a Go-hosted world",
+      "section": "Tools",
+      "summary": "Pause and verify a sensory cell experiment, or test how a Go host admits a custom value without teaching the kernel its meaning."
+    },
+    {
+      "id": "tools/standalone",
+      "path": "tools/standalone.md",
+      "title": "Run a focused offline world experiment",
+      "section": "Tools",
+      "summary": "Compare responses to the same tide, work through a local assay, or replay the fixed Basalt Cove closure."
+    },
+    {
+      "id": "reference/commands",
+      "path": "reference/commands.md",
+      "title": "Choose a source command",
+      "section": "Reference",
+      "summary": "Find the command that matches your input and saved record, and know which tools are host examples, research drivers, or internal helpers."
+    },
+    {
+      "id": "reference/worlds",
+      "path": "reference/worlds.md",
+      "title": "Explore installed worlds",
+      "section": "Reference",
+      "summary": "List the worlds in your executable, pick one by its exact ID, and read or branch a saved run without confusing it with a separate model or host."
+    },
+    {
+      "id": "reference/worldpacks",
+      "path": "reference/worldpacks.md",
+      "title": "Use native Go world packs",
+      "section": "Reference",
+      "summary": "Choose the Go package that supplies the rule, check, or history operation you need without installing the world executable."
+    }
+  ]
+}

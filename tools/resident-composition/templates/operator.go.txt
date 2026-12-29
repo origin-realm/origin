@@ -1,0 +1,549 @@
+// The receiver compiles only the offers it explicitly imports.
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"strconv"
+	"strings"
+
+	"github.com/origin-realm/origin/genesis"
+	"github.com/origin-realm/origin/installation"
+	"github.com/origin-realm/origin/kosmos/aions/metron"
+	"github.com/origin-realm/origin/nous/resident/supervision"
+	"github.com/origin-realm/origin/proto/spec"
+	notebook "local.example/residents/field-notebook"
+	assay "local.example/residents/intervention-lab"
+)
+
+func main() {
+	if err := command(context.Background(), os.Args[1:]); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+
+// A workspace generated without -guarded has no callbudget import.
+var guardedCommand func(context.Context, []string, map[string]installation.InstallationOffer) error
+
+func registeredOffers() (notebookOffer, assayOffer installation.InstallationOffer) {
+	return notebook.Offer(), assay.Offer()
+}
+
+func registeredCatalog() (installation.InstallationCatalog, error) {
+	return installation.NewInstallationCatalog(registeredOffers())
+}
+
+func command(ctx context.Context, args []string) error {
+	if len(args) == 0 {
+		return errors.New("choose offers, explain, run, inspect, verify, or guard")
+	}
+	if args[0] == "offers" {
+		if len(args) != 1 {
+			return errors.New("offers takes no arguments")
+		}
+		catalog, err := registeredCatalog()
+		if err != nil {
+			return err
+		}
+		return printResult(catalog.Offers(), nil)
+	}
+	if args[0] == "guard" {
+		if guardedCommand == nil {
+			return errors.New("guard is available only in a new workspace generated with -guarded")
+		}
+		notebookOffer, assayOffer := registeredOffers()
+		return guardedCommand(ctx, args[1:], map[string]installation.InstallationOffer{
+			"notebook": notebookOffer, "assay": assayOffer,
+		})
+	}
+	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
+	if args[0] == "verify" {
+		source := flags.String("source", "", "ORIGIN root used by the operator module")
+		directory := flags.String("directory", "", "new directory for verification evidence")
+		if err := flags.Parse(args[1:]); err != nil {
+			return err
+		}
+		if flags.NArg() != 0 || *source == "" || *directory == "" {
+			return errors.New("verify requires -source and a new -directory")
+		}
+		return verify(ctx, *source, *directory)
+	}
+
+	planPath := flags.String("plan", "", "path to a plan document")
+	directory := flags.String("directory", "", "dedicated installation directory")
+	target := flags.Int("cut", 0, "absolute completed phase target for each domain")
+	expect := flags.String("expect", "", "existing retained-cut file outside the installation")
+	save := flags.String("save", "", "new retained-cut file outside the installation")
+	private := flags.Bool("private", false, "include private evidence as the local operator")
+	var interrupted string
+	if args[0] == "run" {
+		flags.Func("save-interrupted", "new external cut file for a verified interrupted run (requires -expect)", func(path string) error {
+			if path == "" {
+				return errors.New("a new file path is required")
+			}
+			interrupted = path
+			return nil
+		})
+	}
+	if err := flags.Parse(args[1:]); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 || *planPath == "" {
+		return errors.New("a -plan file is required")
+	}
+	if args[0] != "run" && (*target != 0 || *expect != "" || *save != "") || args[0] != "inspect" && *private {
+		return errors.New("flags do not match the command")
+	}
+	document, err := os.ReadFile(*planPath)
+	if err != nil {
+		return err
+	}
+	catalog, err := registeredCatalog()
+	if err != nil {
+		return err
+	}
+	switch args[0] {
+	case "explain":
+		view, err := catalog.ExplainPlanned(document)
+		return printResult(view, err)
+	case "run":
+		if *directory == "" || *target < 1 {
+			return errors.New("run requires -directory and a positive -cut")
+		}
+		return run(ctx, catalog, document, *directory, *target, cutFiles{expect: *expect, save: *save, interrupted: interrupted})
+	case "inspect":
+		if *directory == "" {
+			return errors.New("inspect requires -directory")
+		}
+		access := supervision.OperatorAccess{TrustedOperator: *private, IncludePrivate: *private}
+		view, err := catalog.InspectPlanned(ctx, *directory, document, access)
+		return printResult(view, err)
+	default:
+		return fmt.Errorf("unknown command %q", args[0])
+	}
+}
+
+func printResult(result any, err error) error {
+	if err != nil {
+		return err
+	}
+	encoder := json.NewEncoder(os.Stdout)
+	encoder.SetIndent("", "  ")
+	return encoder.Encode(result)
+}
+
+type cutFiles struct {
+	expect      string
+	save        string
+	interrupted string
+}
+
+func run(ctx context.Context, catalog installation.InstallationCatalog, document []byte, directory string, target int, files cutFiles) error {
+	if files.interrupted != "" {
+		resolved, err := files.resolveInterruptedPaths(directory)
+		if err != nil {
+			return err
+		}
+		files = resolved
+	}
+
+	options := installation.PlannedOptions{CompletedCut: target}
+	if files.expect != "" {
+		if err := externalPath(directory, files.expect); err != nil {
+			return err
+		}
+		raw, err := os.ReadFile(files.expect)
+		if err != nil {
+			return err
+		}
+		if err := json.Unmarshal(raw, &options.ExpectedCuts); err != nil {
+			return err
+		}
+		if options.ExpectedCuts == nil {
+			return errors.New("expected cut file must contain an object")
+		}
+	}
+	if files.save != "" {
+		if err := checkNewCutPath(directory, files.save); err != nil {
+			return err
+		}
+	}
+
+	var result installation.PlannedResult
+	var err error
+	if files.interrupted == "" {
+		result, err = catalog.RunPlanned(ctx, directory, document, options)
+	} else {
+		var cuts map[string]supervision.OperatorCut
+		result, cuts, err = catalog.RunPlannedWithRetainedCuts(ctx, directory, document, options)
+		if err != nil && cuts != nil {
+			if saveErr := writeCutFile(files.interrupted, cuts, "verified interrupted cuts were available"); saveErr != nil {
+				return errors.Join(err, saveErr)
+			}
+			return fmt.Errorf("%w\nverified interrupted cuts saved to %q; review them before deciding whether to continue", err, files.interrupted)
+		}
+	}
+	if err != nil {
+		return err
+	}
+	if files.save != "" {
+		cuts := make(map[string]supervision.OperatorCut, len(result.Domains))
+		for _, domain := range result.Domains {
+			cuts[domain.Instance] = domain.Cut
+		}
+		if err := writeCutFile(files.save, cuts, "run completed"); err != nil {
+			return err
+		}
+	}
+	return printResult(result, nil)
+}
+
+func (files cutFiles) resolveInterruptedPaths(directory string) (cutFiles, error) {
+	if files.expect == "" {
+		return cutFiles{}, errors.New("-save-interrupted requires -expect")
+	}
+	store, err := filepath.Abs(directory)
+	if err != nil {
+		return cutFiles{}, err
+	}
+	store, err = filepath.EvalSymlinks(store)
+	if err != nil {
+		return cutFiles{}, fmt.Errorf("resolve existing installation directory: %w", err)
+	}
+	files.expect, err = filepath.EvalSymlinks(files.expect)
+	if err != nil {
+		return cutFiles{}, fmt.Errorf("resolve -expect: %w", err)
+	}
+	if err := externalPath(store, files.expect); err != nil {
+		return cutFiles{}, fmt.Errorf("-expect: %w", err)
+	}
+	files.interrupted, err = resolveCutOutput(files.interrupted)
+	if err != nil {
+		return cutFiles{}, fmt.Errorf("-save-interrupted: %w", err)
+	}
+	if err := checkNewCutPath(store, files.interrupted); err != nil {
+		return cutFiles{}, fmt.Errorf("-save-interrupted: %w", err)
+	}
+	if files.save != "" {
+		files.save, err = resolveCutOutput(files.save)
+		if err != nil {
+			return cutFiles{}, fmt.Errorf("-save: %w", err)
+		}
+		if err := externalPath(store, files.save); err != nil {
+			return cutFiles{}, fmt.Errorf("-save: %w", err)
+		}
+		// Rel compares case-insensitively on Windows.
+		if relative, err := filepath.Rel(files.save, files.interrupted); err == nil && relative == "." {
+			return cutFiles{}, errors.New("-save-interrupted and -save must name different files")
+		}
+	}
+	return files, nil
+}
+
+func resolveCutOutput(path string) (string, error) {
+	if path == "" || os.IsPathSeparator(path[len(path)-1]) {
+		return "", errors.New("cut output must name a file, not a directory")
+	}
+	if name := filepath.Base(path); !filepath.IsLocal(name) || name == "." ||
+		runtime.GOOS == "windows" && (strings.Contains(name, ":") || strings.TrimRight(name, ". ") != name) {
+		return "", errors.New("cut output must name an ordinary file")
+	}
+	path, err := filepath.Abs(path)
+	if err != nil {
+		return "", err
+	}
+	parent, err := filepath.EvalSymlinks(filepath.Dir(path))
+	if err != nil {
+		return "", fmt.Errorf("resolve cut output parent: %w", err)
+	}
+	return filepath.Join(parent, filepath.Base(path)), nil
+}
+
+func checkNewCutPath(directory, path string) error {
+	if err := externalPath(directory, path); err != nil {
+		return err
+	}
+	if _, err := os.Lstat(path); !errors.Is(err, os.ErrNotExist) {
+		return errors.New("saved cut must be a new file")
+	}
+	if parent, err := os.Stat(filepath.Dir(path)); err != nil || !parent.IsDir() {
+		return errors.New("saved cut parent must exist")
+	}
+	return nil
+}
+
+func writeCutFile(path string, cuts map[string]supervision.OperatorCut, state string) error {
+	file, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+	if err != nil {
+		return fmt.Errorf("%s but cuts could not be saved: %w", state, err)
+	}
+	writeErr := json.NewEncoder(file).Encode(cuts)
+	if err := errors.Join(writeErr, file.Close()); err != nil {
+		return fmt.Errorf("%s but cut output is incomplete: %w", state, err)
+	}
+	return nil
+}
+
+func externalPath(directory, path string) error {
+	store, err := filepath.Abs(directory)
+	if err != nil {
+		return err
+	}
+	path, err = filepath.Abs(path)
+	if err != nil {
+		return err
+	}
+	if relative, err := filepath.Rel(store, path); err == nil &&
+		relative != ".." && !strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
+		return errors.New("retain cuts outside the installation directory")
+	}
+	return nil
+}
+
+func verify(ctx context.Context, source, root string) error {
+	if err := verifyImports(ctx, source); err != nil {
+		return err
+	}
+	root, err := filepath.Abs(root)
+	if err != nil {
+		return err
+	}
+	if err := os.Mkdir(root, 0700); err != nil {
+		return fmt.Errorf("start with a new evidence directory: %w", err)
+	}
+	program, err := os.Executable()
+	if err != nil {
+		return err
+	}
+	for _, trial := range []string{"author-a", "author-b", "combined"} {
+		if err := verifyTrial(ctx, program, root, trial); err != nil {
+			return fmt.Errorf("%s: %w", trial, err)
+		}
+	}
+
+	missing := filepath.Join(root, "refused")
+	var result installation.PlannedResult
+	err = child(ctx, program, &result, "run", "-plan", filepath.Join("plans", "uncompiled.json"), "-directory", missing, "-cut", "1")
+	if err == nil || !strings.Contains(err.Error(), "no matching offer") {
+		return fmt.Errorf("uncompiled offer did not refuse as expected: %v", err)
+	}
+	if _, err := os.Lstat(missing); !errors.Is(err, os.ErrNotExist) {
+		return fmt.Errorf("refused plan touched installation storage: %v", err)
+	}
+	fmt.Println("Uncompiled late offer refused; no installation was created.")
+	return nil
+}
+
+func verifyImports(ctx context.Context, source string) error {
+	want := map[string]string{
+		"github.com/origin-realm/origin/installation": filepath.Join(source, "installation"),
+		"local.example/residents/field-notebook":      "../author-a",
+		"local.example/residents/intervention-lab":    "../author-b",
+	}
+	output, err := exec.CommandContext(ctx, "go", "list", "-json",
+		"github.com/origin-realm/origin/installation", "local.example/residents/field-notebook",
+		"local.example/residents/intervention-lab").Output()
+	if err != nil {
+		return fmt.Errorf("resolve local package sources: %w", err)
+	}
+	decoder := json.NewDecoder(bytes.NewReader(output))
+	for count := 0; count < len(want); count++ {
+		var entry struct{ ImportPath, Dir string }
+		if err := decoder.Decode(&entry); err != nil {
+			return err
+		}
+		dir, found := want[entry.ImportPath]
+		if !found {
+			return fmt.Errorf("unexpected import %q", entry.ImportPath)
+		}
+		actual, err := os.Stat(entry.Dir)
+		if err != nil {
+			return err
+		}
+		expected, err := os.Stat(dir)
+		if err != nil {
+			return err
+		}
+		if !os.SameFile(actual, expected) {
+			return fmt.Errorf("%s resolved to %q instead of the requested local source", entry.ImportPath, entry.Dir)
+		}
+		fmt.Printf("Verified local source: %s\n", entry.ImportPath)
+	}
+	if err := decoder.Decode(new(any)); !errors.Is(err, io.EOF) {
+		return errors.New("unexpected package listing")
+	}
+	return nil
+}
+
+func child(ctx context.Context, program string, result any, args ...string) error {
+	process := exec.CommandContext(ctx, program, args...)
+	var stderr bytes.Buffer
+	process.Stderr = &stderr
+	output, err := process.Output()
+	if err != nil {
+		return fmt.Errorf("operator %s: %w: %s", args[0], err, strings.TrimSpace(stderr.String()))
+	}
+	decoder := json.NewDecoder(bytes.NewReader(output))
+	decoder.UseNumber()
+	return decoder.Decode(result)
+}
+
+func verifyTrial(ctx context.Context, program, root, trial string) error {
+	base := filepath.Join(root, trial)
+	if err := os.Mkdir(base, 0700); err != nil {
+		return err
+	}
+	store := filepath.Join(base, "installation")
+	first := filepath.Join(base, "cut-one.json")
+	second := filepath.Join(base, "cut-two.json")
+	common := []string{"-plan", filepath.Join("plans", trial+".json"), "-directory", store}
+	var results [2]installation.PlannedResult
+	for phase := 1; phase <= 2; phase++ {
+		cut := first
+		args := append([]string{"run", "-cut", strconv.Itoa(phase)}, common...)
+		if phase == 2 {
+			cut = second
+			args = append(args, "-expect", first)
+		}
+		if err := child(ctx, program, &results[phase-1], append(args, "-save", cut)...); err != nil {
+			return err
+		}
+		var inspection installation.PlannedInspection
+		args = append([]string{"inspect", "-private"}, common...)
+		if err := child(ctx, program, &inspection, args...); err != nil {
+			return err
+		}
+		if err := verifyPhase(trial, phase, results[phase-1], inspection); err != nil {
+			return err
+		}
+	}
+
+	var repeat installation.PlannedResult
+	args := append([]string{"run", "-cut", "2", "-expect", second}, common...)
+	if err := child(ctx, program, &repeat, args...); err != nil {
+		return err
+	}
+	last := results[1]
+	if len(repeat.Domains) != len(last.Domains) || repeat.ManifestDigest != last.ManifestDigest {
+		return errors.New("repeat did not identify the same installation")
+	}
+	for index, domain := range repeat.Domains {
+		if domain.Instance != last.Domains[index].Instance || domain.NewPhases != 0 || domain.Cut != last.Domains[index].Cut {
+			return fmt.Errorf("repeat changed %q", domain.Instance)
+		}
+	}
+	fmt.Printf("%s: phases 1 and 2 verified across separate processes; repeat replayed no completed phase.\n", trial)
+	return nil
+}
+
+func verifyPhase(trial string, phase int, result installation.PlannedResult, view installation.PlannedInspection) error {
+	names := map[string][]string{"author-a": {"notebook"}, "author-b": {"assay"}, "combined": {"notebook", "assay"}}[trial]
+	if len(result.Domains) != len(names) || len(view.Domains) != len(names) || result.ManifestDigest != view.ManifestDigest {
+		return errors.New("run and inspection did not agree")
+	}
+	for index, name := range names {
+		run := result.Domains[index]
+		domain := view.Domains[index]
+		if run.Instance != name || domain.Instance != name || run.CompletedPhases != phase || run.NewPhases != 1 ||
+			domain.Cut == nil || *domain.Cut != run.Cut || !domain.Evidence.OperationsConsistent ||
+			!domain.Evidence.WorldPrefixVerified || domain.Evidence.Private == nil || len(domain.Evidence.Phases) != phase {
+			return fmt.Errorf("%q does not have the expected verified cut at phase %d", name, phase)
+		}
+		lab, err := observedLab(domain.Evidence)
+		if err != nil {
+			return err
+		}
+		verb := metron.ObserveVerb
+		switch {
+		case name == "notebook":
+			if lab.SampleSerial != 0 || lab.Ready || len(lab.Measurements) != 0 {
+				return errors.New("field notebook changed the laboratory sample state")
+			}
+		case phase == 2:
+			verb = metron.ProbeVerb
+			if lab.SampleSerial != 1 || lab.Ready || len(lab.Measurements) != 1 ||
+				lab.Measurements[0].Variable != "X" || lab.Measurements[0].Value != 0 {
+				return errors.New("intervention lab did not record the X=0 measurement")
+			}
+		default:
+			verb = metron.PrepareVerb
+			if lab.SampleSerial != 1 || !lab.Ready || len(lab.Measurements) != 0 {
+				return fmt.Errorf("%q did not prepare the expected unused sample", name)
+			}
+		}
+		if err := verifyGrant(domain.Evidence, phase, verb); err != nil {
+			return err
+		}
+		fmt.Printf("%s phase %d: %s granted=%s sample=%d ready=%t measurements=%d\n",
+			trial, phase, name, verb, lab.SampleSerial, lab.Ready, len(lab.Measurements))
+	}
+	return nil
+}
+
+func verifyGrant(evidence supervision.Inspection, phase int, verb spec.VerbID) error {
+	view := evidence.Phases[phase-1]
+	if !view.Completion || !view.Correspondence {
+		return errors.New("phase did not have a verified completion")
+	}
+	for _, attempt := range view.Offered {
+		if attempt.SelfID != metron.ResearcherA || attempt.OutcomeType != "granted" {
+			continue
+		}
+		for _, deed := range evidence.Private.History {
+			if deed.Event.EventID != attempt.OutcomeEventID || deed.Event.Type != "granted" {
+				continue
+			}
+			var granted struct {
+				Prayer spec.Prayer `json:"prayer"`
+			}
+			if err := json.Unmarshal(deed.Event.Payload, &granted); err != nil {
+				return err
+			}
+			if granted.Prayer.SelfID != nil && *granted.Prayer.SelfID == metron.ResearcherA && granted.Prayer.VerbID == verb {
+				return nil
+			}
+		}
+	}
+	return fmt.Errorf("verified phase %d lacks the expected %q grant", phase, verb)
+}
+
+func observedLab(evidence supervision.Inspection) (metron.Lab, error) {
+	history := evidence.Private.History
+	for index := len(history) - 1; index >= 0; index-- {
+		percept, found := history[index].Percepts[string(metron.ResearcherA)]
+		if !found {
+			continue
+		}
+		raw, err := json.Marshal(percept)
+		if err != nil {
+			return metron.Lab{}, err
+		}
+		var delivered genesis.ObservationDelivery
+		if err := json.Unmarshal(raw, &delivered); err != nil {
+			return metron.Lab{}, err
+		}
+		if delivered.Percept.SelfID != metron.ResearcherA {
+			return metron.Lab{}, errors.New("audited lab observation names a different resident")
+		}
+		var view struct {
+			Lab *metron.Lab `json:"lab"`
+		}
+		if err := json.Unmarshal(delivered.Percept.Observation, &view); err != nil {
+			return metron.Lab{}, err
+		}
+		if view.Lab != nil {
+			return *view.Lab, nil
+		}
+	}
+	return metron.Lab{}, errors.New("no delivered METRON lab observation in the audited history")
+}

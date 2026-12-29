@@ -1,0 +1,16 @@
+{
+  "id": "my-world",
+  "name": "My world",
+  "steps": 30,
+  "clock": {"unit": "step"},
+  "quantities": [
+    {"key": "total", "name": "Current total", "unit": "point", "kind": "stock", "up": "none",
+     "from": [{"how": "calc", "by": "Each step adds the growth amount to the previous total"}]}
+  ],
+  "conserves": [
+    {"name": "Total increases only by the growth amount", "sum": {"total": 1}, "in": "rate"}
+  ],
+  "controls": [
+    {"key": "rate", "name": "Amount added per step", "unit": "point/step", "type": "number", "min": 0, "max": 9}
+  ]
+}

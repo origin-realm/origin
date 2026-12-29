@@ -1,0 +1,15 @@
+{
+  "id": "tidewatch",
+  "name": "Tides",
+  "steps": 64,
+  "step_unit": "tide watch",
+  "clock": {"unit": "tide watch"},
+  "quantities": [
+    {"key": "tide", "name": "Tide level", "unit": "point", "kind": "stock", "range": [0, 28],
+     "from": [{"how": "calc", "by": "Calculated from the previous tide level and the original tide rules"}]},
+    {"key": "stage", "name": "Tide trend", "unit": "", "kind": "category",
+     "from": [{"how": "calc", "by": "Compared with the previous tide level: rising, falling, or unchanged"}]},
+    {"key": "watches", "name": "Tide observations completed", "unit": "turn", "kind": "stock"}
+  ],
+  "controls": []
+}

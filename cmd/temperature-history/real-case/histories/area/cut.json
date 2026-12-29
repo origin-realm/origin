@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "kind": "temperature-mae-study-v1-world",
+  "model_steps": 2,
+  "step": 2,
+  "position": 9,
+  "bytes": 47008,
+  "prefix_root": "sha256:6c3b646b67b2edf47b5fe6006f3ac9d6b04bb6b4fccb9e5231cf4925be84e0c2"
+}

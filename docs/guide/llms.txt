@@ -1,0 +1,83 @@
+# ORIGIN Docs
+
+> Run a world, check a decision against its recorded history, or take a calculation into your own Go program.
+
+## Get started
+
+- [ORIGIN documentation](README.md): Run a world, check a decision against its recorded history, or take a calculation into your own Go program.
+- [Run a world and check its history](start/first-run.md): Run three steps of Catchment, then use a second process to check the record and read an earlier decision without rewinding it.
+- [Use the guides from an agent](start/agents.md): Resolve a user request to a local guide, select the right reader and check the outcome before taking another action.
+
+## Histories
+
+- [Branch and compare Catchment](histories/branch-and-compare.md): Turn a three-step Catchment run into a comparison that separates a learned decision from an imposed one.
+- [Receive a history and continue it](histories/handoff.md): Verify both histories in a carried Catchment export, then continue the learner without changing the export.
+- [Recover an interrupted history](histories/recover.md): Find the last committed step, keep the interrupted record intact, and decide whether a copy can safely continue.
+- [Journal formats and migration](histories/migrate-and-replay.md): Choose the reader that matches your journal, then check an old or returned record without rewriting the evidence.
+
+## World design
+
+- [Choose how to change a world](rules/choose.md): Decide whether to change an input, write a new rule, build a host, or check whether a host declares the contracts your world needs.
+- [Edit a Starlark rule](rules/edit-a-task.md): Change a cistern's inflow on a branch, compare both resulting histories, and give another reader the rule files needed to replay it.
+- [Build a local Go world](rules/build-a-go-world.md): Write an alternate counter rule, compare its saved results with the original, and check what happens when the wrong source tries to replay it.
+- [Adapt a standalone Catchment host](rules/build-a-catchment-host.md): Generate your own Go executable, change its rain schedule, and verify that the changed rule cannot replay the original journal.
+- [Check and run an Aion declaration](rules/prepare-a-worldpack.md): Check a Cistern declaration against your intended host, show why a missing binding is refused, then run and verify the world with the real host.
+
+## Interfaces
+
+- [Runtime interfaces](runtime/interfaces.md): Choose the interface that matches what you want to read, change, or hand to another operator.
+- [World CLI](runtime/cli.md): Call the shared world commands with exact arguments, read their JSON rows, and find the committed boundary before retrying a write.
+- [Loopback HTTP](runtime/loopback-http.md): Read and advance an installed history from a local client, then check the saved result independently of the HTTP status.
+- [Bridge and ABI boundaries](runtime/bridge-and-abi.md): Encode a RunAuthority request, embed the native Go authority, and hold outbound work until the original receiver provides evidence.
+- [Installation and call budgeting](runtime/installation-and-callbudget.md): Choose how to run compiled resident offers before the first provider call, then preserve the right evidence for continuing on another machine.
+- [Resident composition and source handoff](runtime/composition-and-handoff.md): Run two separately supplied resident offers in one local operator, or deliver only the Go libraries another project needs.
+
+## Worlds and models
+
+- [Explore Earth and solar models](worlds/explore.md): Choose a source tool or a Go library for comparing measured fields, settling a water ledger, or running a bounded physical model.
+- [Compare gridded temperatures](worlds/temperature-history.md): Use your own gridded CSVs to compare two candidates against one reference, or replay a saved NOAA reanalysis decision without the original CSVs.
+- [Run Earth from a climate pack](worlds/earth-data.md): Validate your own monthly climate inputs and commit an Earth model day, or test the file path with a synthetic pack.
+- [Settle prescribed atmospheric transport](worlds/transport.md): Pay supplied dry-air and vapour fluxes across a grid, keeping fractional vapour carry when steps arrive in batches.
+- [Settle liquid on a wet graph](worlds/climate-and-water.md): Compute requested pressure flow, paid liquid and carried sensible heat on a supplied wet graph without running a globe.
+- [Use solar evolution and orbital light](worlds/solar.md): Replay a short stellar evolution, compare reaction models, or calculate top-of-atmosphere light for your own model.
+- [Interpret a model check](worlds/model-boundaries.md): Distinguish archived replay, conserved inventories, numerical convergence and physical validation before deciding what an Earth or solar result supports.
+
+## Go libraries
+
+- [Use ORIGIN from Go](libraries/use-go.md): Build a program in your own Go module against a source copy, then choose an API that fits the job without installing the world command.
+- [Keep exact numbers across a boundary](libraries/exact-numbers.md): Use binary64 words to compare numerical results and checked integer arithmetic to keep a quantity intact when it is divided or carried to the next interval.
+- [Archive and inspect records](libraries/archive-records.md): Pack your own closed line log as standard gzip and tell recovered bytes apart from a structurally inspected ORIGIN journal or a verified replay.
+- [Learn from witnessed outcomes](libraries/recall-and-policy.md): Project your own boolean encounters into evidence and advice, and decide separately whether and how to let a policy make an offered choice.
+- [Inspect and continue managed work](libraries/inspect-managed-work.md): Read a quiescent resident run, distinguish its verified prefix from completed work, and see how a bounded Go profile advances only against a retained cut.
+- [Drive a trusted Go host](libraries/runtime-and-host.md): Run a finite admitted world in process, then read what actually happened without asking a model or relying on a background scheduler.
+- [Check a bounded experiment](libraries/bounded-experiments.md): Separate a checked counter-machine claim, an exact grid score, and an observed difference between records before using any of them to make a decision.
+
+## Tools
+
+- [Choose a tool](tools/choose.md): Find the right command for handing over work, checking a saved experiment, or building a typed Go host.
+- [Oh: answer a question and carry the evidence](tools/oh.md): Claim an exact question, submit your answer for independent review, and check what a handoff proves without treating it as permission.
+- [Hand off a private Bellquay shift](tools/private-shift.md): Run two local decisions in order while giving each responder only their own question and receipt channel.
+- [Operate a bounded world task or study](tools/world-operators.md): Authorize reservoir work one phase at a time, or run a camp study using your own weather and plans.
+- [Try a Go-hosted world](tools/hosts.md): Pause and verify a sensory cell experiment, or test how a Go host admits a custom value without teaching the kernel its meaning.
+- [Run a focused offline world experiment](tools/standalone.md): Compare responses to the same tide, work through a local assay, or replay the fixed Basalt Cove closure.
+
+## Reference
+
+- [Choose a source command](reference/commands.md): Find the command that matches your input and saved record, and know which tools are host examples, research drivers, or internal helpers.
+- [Explore installed worlds](reference/worlds.md): List the worlds in your executable, pick one by its exact ID, and read or branch a saved run without confusing it with a separate model or host.
+- [Use native Go world packs](reference/worldpacks.md): Choose the Go package that supplies the rule, check, or history operation you need without installing the world executable.
+
+## Further reading in the source tree
+
+- [Fieldbook: 12 results](../fieldbook/index.md): Inspect the evidence and limits of twelve results, with links to the relevant guides.
+- [Intersect quantity bounds](../reference/quantity-intersection.md): Find the tightest limits and their sources, or distinguish a contradiction from inputs that cannot be compared.
+- [Restore a trusted checkpoint](../../world/earth/weather/dyn/TRANSPORT-SESSION.md#portable-checkpoints): Retain fractional carry across processes without replaying earlier inputs.
+- [White paper](../whitepaper/README.md): Examine which parts of an experiment a second investigator can check.
+- [Challenge a decision](../reference/decision-handoff.md): Record a decision and change one disputed input on a copy.
+- [Compare recorded state paths](../reference/timeline-comparison.md): Select a reader that understands the original host.
+- [Compare two learners](../research/memory-streams.md): Use a shared stream and separate prediction from feedback.
+- [Use Witness from Go](../../cmd/origin-world/witnessbook/README.md): Record an observation and a choice before acting, then settle the outcome.
+- [Weight sensitivity](../../cmd/temperature-history/WEIGHT-SENSITIVITY.md): Test the effect of bounded changes to temperature weights with Python.
+- [Rebin whole kilograms](../../world/earth/weather/dyn/pressure_parts.go): Use `RemapPartsKG` for disjoint components over a shared pressure range. Component order can affect rounding.
+- [Compare saved climate runs](../../world/earth/weather/dyn/COMPARE-HS94.md#long-climate-runs): Find the first differing retained observation.
+- [Terrain diagnostics](../../world/earth/weather/dyn/TERRAIN-DIAGNOSTICS.md): Read summaries of saved terrain snapshots without rerunning the model.

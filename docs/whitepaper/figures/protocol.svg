@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="protocol-title protocol-desc" xml:lang="en">
+  <title id="protocol-title">What the recipient gets</title>
+  <desc id="protocol-desc">At the sender, main reaches main@16. The baseline donor and learner both diverge from main@0 and reach donor@16 and learner@7, respectively. The learner fork retains the source digest and genesis, not the donor journal. The committed export includes main at main@0 and learner at learner@7, with the information needed to rederive the lesson. The sender supplies an independent reference outside the export. The recipient verifies against that reference before extending the detached learner to learner@16, while main remains at main@0.</desc>
+  <rect width="1200" height="700" fill="#fff"/>
+  <g font-family="system-ui, Segoe UI, Arial, sans-serif" fill="#202729">
+    <text x="78" y="82" font-size="44" font-weight="650">What the recipient gets</text>
+    <g font-size="31" font-weight="650">
+      <text x="78" y="152">Sender</text>
+      <text x="464" y="152">Committed export</text>
+      <text x="811" y="152">Detached copy</text>
+    </g>
+
+    <g font-size="26" text-anchor="middle">
+      <text x="128" y="216">main@0</text>
+      <text x="365" y="216">main@16</text>
+      <text x="365" y="294" fill="#4d595d">donor@16</text>
+      <text x="283" y="452" fill="#205671">learner@7</text>
+    </g>
+    <text x="365" y="350" font-size="22" fill="#4d595d" text-anchor="middle">Baseline</text>
+    <g fill="none" stroke-linejoin="round" stroke-width="4">
+      <path d="M128 242H365" stroke="#202729"/>
+      <path d="M128 242L189 317H365" stroke="#586468"/>
+      <path d="M128 242L178 414H283" stroke="#205671"/>
+    </g>
+    <circle cx="128" cy="242" r="8"/>
+    <circle cx="365" cy="242" r="8"/>
+    <circle cx="365" cy="317" r="8" fill="#586468"/>
+    <circle cx="283" cy="414" r="8" fill="#fff" stroke="#205671" stroke-width="4"/>
+    <path d="M215 326V399" fill="none" stroke="#4d595d" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <path d="M208 392L215 401L222 392" fill="none" stroke="#4d595d" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="235" y="378" font-size="23">Lesson source</text>
+
+    <rect x="464" y="178" width="293" height="308" fill="none" stroke="#a3abad" stroke-width="2"/>
+    <g font-size="26">
+      <text x="524" y="216" text-anchor="middle">main@0</text>
+      <text x="725" y="392" fill="#205671" text-anchor="end">learner@7</text>
+    </g>
+    <path d="M524 242L569 414H725" fill="none" stroke="#205671" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="524" cy="242" r="8"/>
+    <circle cx="725" cy="414" r="8" fill="#fff" stroke="#205671" stroke-width="4"/>
+    <text x="524" y="455" font-size="23">Lesson inputs</text>
+
+    <path d="M422 414H449 M441 407L449 414L441 421 M770 414H797 M789 407L797 414L789 421"
+          fill="none" stroke="#4d595d" stroke-width="2.5" stroke-linejoin="round"/>
+    <g font-size="26">
+      <text x="870" y="216" text-anchor="middle">main@0</text>
+      <text x="990" y="452" fill="#205671" text-anchor="middle">learner@7</text>
+      <text x="1122" y="392" fill="#205671" text-anchor="end">learner@16</text>
+    </g>
+    <path d="M870 242L915 414H990" fill="none" stroke="#205671" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M990 414H1122" fill="none" stroke="#205671" stroke-width="6"/>
+    <circle cx="870" cy="242" r="8"/>
+    <circle cx="990" cy="414" r="8" fill="#fff" stroke="#205671" stroke-width="4"/>
+    <circle cx="1122" cy="414" r="8" fill="#fff" stroke="#205671" stroke-width="4"/>
+
+    <path d="M113 487V591H972V558" fill="none" stroke="#4d595d" stroke-width="2.5" stroke-dasharray="8 6" stroke-linejoin="round"/>
+    <path d="M965 566L972 557L979 566" fill="none" stroke="#4d595d" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="972" y="539" font-size="25" text-anchor="middle">Verify, then extend</text>
+    <text x="542" y="632" font-size="25" text-anchor="middle">Independent reference</text>
+  </g>
+</svg>

@@ -1,0 +1,2 @@
+# Keep the manifest and realm embed bytes stable on every checkout.
+* -text

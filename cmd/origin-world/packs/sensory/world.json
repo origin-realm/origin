@@ -1,0 +1,22 @@
+{
+  "id": "sensory",
+  "name": "Light-Seeking Cell",
+  "steps": 28,
+  "step_unit": "step",
+  "clock": {"unit": "step"},
+  "quantities": [
+    {"key": "site", "name": "Cell position", "unit": "point", "kind": "stock"},
+    {"key": "energy", "name": "Intracellular energy", "unit": "point", "kind": "stock"},
+    {"key": "signal", "name": "Signal sensed before acting", "unit": "level", "kind": "stock"},
+    {"key": "vigor", "name": "Vigor sensed before acting", "unit": "level", "kind": "stock"},
+    {"key": "uptake", "name": "Nutrient uptake this step", "unit": "unit", "kind": "flow"},
+    {"key": "drawn", "name": "Nutrient received so far", "unit": "unit", "kind": "stock"},
+    {"key": "alpha_ligand", "name": "Alpha-site signal strength this step", "unit": "point", "kind": "stock"},
+    {"key": "beta_ligand", "name": "Beta-site signal strength this step", "unit": "point", "kind": "stock"}
+  ],
+  "controls": [
+    {"key": "policy", "name": "How the cell chooses an action", "unit": "option", "type": "string", "at_start": true,
+     "note": "At step 0, compare the two strategies. Here, “light” is actually a ligand signal, not food; the signal source and nutrient source need not be at the same location.",
+     "choices": ["baseline", "adaptive"]}
+  ]
+}

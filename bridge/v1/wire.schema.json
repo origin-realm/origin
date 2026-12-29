@@ -1,0 +1,907 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ORIGIN bridge/v1 RunAuthority",
+  "description": "Shape contract after strict UTF-8 JSON parsing. The codec separately rejects duplicate names, invalid scalars and trailing input before checking these shapes.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/createRequest"
+    },
+    {
+      "$ref": "#/$defs/acquireWriterRequest"
+    },
+    {
+      "$ref": "#/$defs/stateRequest"
+    },
+    {
+      "$ref": "#/$defs/admitRequest"
+    },
+    {
+      "$ref": "#/$defs/freezeRequest"
+    },
+    {
+      "$ref": "#/$defs/driveRequest"
+    },
+    {
+      "$ref": "#/$defs/settleRequest"
+    },
+    {
+      "$ref": "#/$defs/recoverRequest"
+    },
+    {
+      "$ref": "#/$defs/writerResponse"
+    },
+    {
+      "$ref": "#/$defs/runStateResponse"
+    },
+    {
+      "$ref": "#/$defs/admissionReceiptResponse"
+    },
+    {
+      "$ref": "#/$defs/frozenResponse"
+    },
+    {
+      "$ref": "#/$defs/driveReportResponse"
+    },
+    {
+      "$ref": "#/$defs/cutResponse"
+    },
+    {
+      "$ref": "#/$defs/recoveryReportResponse"
+    }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 71,
+      "maxLength": 71,
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "counter": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,18}|18446744073709551615|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|1844674407370955[0-0][0-9]{3}|18446744073709551[0-5][0-9]{2}|184467440737095516[0-0][0-9]{1}|1844674407370955161[0-4])(?![\\s\\S])"
+    },
+    "positiveCounter": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/counter"
+        },
+        {
+          "not": {
+            "const": "0"
+          }
+        }
+      ]
+    },
+    "runRef": {
+      "type": "object",
+      "properties": {
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "world_id",
+        "run_id"
+      ],
+      "additionalProperties": false
+    },
+    "anchor": {
+      "type": "object",
+      "properties": {
+        "prefix_root": {
+          "$ref": "#/$defs/digest"
+        },
+        "position": {
+          "$ref": "#/$defs/positiveCounter"
+        },
+        "payload_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "prefix_root",
+        "position",
+        "payload_digest"
+      ],
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "properties": {
+        "effect_id": {
+          "$ref": "#/$defs/digest"
+        },
+        "status": {
+          "enum": [
+            "prepared",
+            "not-started",
+            "started",
+            "observed",
+            "unknown"
+          ]
+        },
+        "receipt_digest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "effect_id",
+        "status",
+        "receipt_digest"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "observed"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "receipt_digest": {
+            "$ref": "#/$defs/digest"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "receipt_digest": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "createRequest": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.create/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "idempotency_key": {
+          "$ref": "#/$defs/identifier"
+        },
+        "workspace_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "pack_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "corpus_root": {
+          "$ref": "#/$defs/digest"
+        },
+        "policy_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "execution_generation": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "idempotency_key",
+        "workspace_digest",
+        "pack_digest",
+        "corpus_root",
+        "policy_digest",
+        "execution_generation"
+      ],
+      "additionalProperties": false
+    },
+    "acquireWriterRequest": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.acquire-writer/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "expected_epoch": {
+          "$ref": "#/$defs/counter"
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "run_id",
+        "expected_epoch"
+      ],
+      "additionalProperties": false
+    },
+    "stateRequest": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.state/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "run_id"
+      ],
+      "additionalProperties": false
+    },
+    "admitRequest": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.admit/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "target_moment": {
+          "$ref": "#/$defs/counter"
+        },
+        "idempotency_key": {
+          "$ref": "#/$defs/identifier"
+        },
+        "verb_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "run_id",
+        "target_moment",
+        "idempotency_key",
+        "verb_id",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "freezeRequest": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.freeze/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "moment": {
+          "$ref": "#/$defs/counter"
+        },
+        "previous_root": {
+          "$ref": "#/$defs/digest"
+        },
+        "policy_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "execution_generation": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "run_id",
+        "moment",
+        "previous_root",
+        "policy_digest",
+        "execution_generation"
+      ],
+      "additionalProperties": false
+    },
+    "driveRequest": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.drive/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "frozen_id": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "run_id",
+        "frozen_id"
+      ],
+      "additionalProperties": false
+    },
+    "settleRequest": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.settle/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "frozen_id": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "run_id",
+        "frozen_id"
+      ],
+      "additionalProperties": false
+    },
+    "recoverRequest": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.recover/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "expected_root": {
+          "$ref": "#/$defs/digest"
+        },
+        "mode": {
+          "enum": [
+            "inspect",
+            "adopt-verified"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "run_id",
+        "expected_root",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "nestedFrozen": {
+      "type": "object",
+      "properties": {
+        "run": {
+          "$ref": "#/$defs/runRef"
+        },
+        "moment": {
+          "$ref": "#/$defs/counter"
+        },
+        "writer_epoch": {
+          "$ref": "#/$defs/positiveCounter"
+        },
+        "previous_root": {
+          "$ref": "#/$defs/digest"
+        },
+        "frozen_id": {
+          "$ref": "#/$defs/digest"
+        },
+        "frozen_inputs_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "driver_plan_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "run",
+        "moment",
+        "writer_epoch",
+        "previous_root",
+        "frozen_id",
+        "frozen_inputs_digest",
+        "driver_plan_digest"
+      ],
+      "additionalProperties": false
+    },
+    "nestedSafeCut": {
+      "type": "object",
+      "properties": {
+        "run": {
+          "$ref": "#/$defs/runRef"
+        },
+        "moment": {
+          "$ref": "#/$defs/counter"
+        },
+        "final": {
+          "const": true
+        },
+        "completeness": {
+          "const": "complete"
+        },
+        "anchor": {
+          "$ref": "#/$defs/anchor"
+        },
+        "handle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "held_effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      },
+      "required": [
+        "run",
+        "moment",
+        "final",
+        "completeness",
+        "anchor",
+        "handle",
+        "held_effects"
+      ],
+      "additionalProperties": false
+    },
+    "writerResponse": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.writer/1"
+        },
+        "writer": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "required": [
+        "v",
+        "writer"
+      ],
+      "additionalProperties": false
+    },
+    "runStateResponse": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.state-report/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "next_unfrozen": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latest_sealed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/identifier"
+        },
+        "owner_intervened": {
+          "type": "boolean"
+        },
+        "head": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "writer_epoch": {
+          "$ref": "#/$defs/counter"
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "run_id",
+        "next_unfrozen",
+        "latest_sealed",
+        "status",
+        "owner_intervened",
+        "head",
+        "writer_epoch"
+      ],
+      "additionalProperties": false
+    },
+    "admissionReceiptResponse": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.admission-receipt/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "target_moment": {
+          "$ref": "#/$defs/counter"
+        },
+        "receipt_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "status": {
+          "enum": [
+            "admitted",
+            "refused-unrecorded",
+            "granted",
+            "denied",
+            "held-unknown"
+          ]
+        },
+        "request_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "run_id",
+        "target_moment",
+        "receipt_id",
+        "status",
+        "request_digest",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "granted",
+              "denied"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "$ref": "#/$defs/anchor"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "evidence": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "frozenResponse": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.frozen/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "moment": {
+          "$ref": "#/$defs/counter"
+        },
+        "writer_epoch": {
+          "$ref": "#/$defs/positiveCounter"
+        },
+        "previous_root": {
+          "$ref": "#/$defs/digest"
+        },
+        "frozen_id": {
+          "$ref": "#/$defs/digest"
+        },
+        "frozen_inputs_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "driver_plan_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "run_id",
+        "moment",
+        "writer_epoch",
+        "previous_root",
+        "frozen_id",
+        "frozen_inputs_digest",
+        "driver_plan_digest"
+      ],
+      "additionalProperties": false
+    },
+    "driveReportResponse": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.drive-report/1"
+        },
+        "frozen_id": {
+          "$ref": "#/$defs/digest"
+        },
+        "state": {
+          "enum": [
+            "not-started",
+            "completed-attempt",
+            "partial",
+            "unknown"
+          ]
+        },
+        "tail": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchor"
+          }
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      },
+      "required": [
+        "v",
+        "frozen_id",
+        "state",
+        "tail",
+        "outcomes",
+        "effects"
+      ],
+      "additionalProperties": false
+    },
+    "cutResponse": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.cut/1"
+        },
+        "world_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "moment": {
+          "$ref": "#/$defs/counter"
+        },
+        "final": {
+          "type": "boolean"
+        },
+        "completeness": {
+          "enum": [
+            "complete",
+            "incomplete",
+            "unknown"
+          ]
+        },
+        "anchor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "handle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "held_effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      },
+      "required": [
+        "v",
+        "world_id",
+        "run_id",
+        "moment",
+        "final",
+        "completeness",
+        "anchor",
+        "handle",
+        "held_effects"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "final": {
+            "const": true
+          },
+          "completeness": {
+            "const": "complete"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "anchor": {
+            "$ref": "#/$defs/anchor"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "handle": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "recoveryReportResponse": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "origin.run.recovery-report/1"
+        },
+        "state": {
+          "$ref": "#/$defs/identifier"
+        },
+        "last_safe": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nestedSafeCut"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "open": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nestedFrozen"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_tail": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anchor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      },
+      "required": [
+        "v",
+        "state",
+        "last_safe",
+        "open",
+        "observed_tail",
+        "unresolved"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,63 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+)
+
+type state struct {
+	Total int `json:"total"`
+	Rate  int `json:"rate"`
+}
+
+// initial: returns the state to record at step 0.
+func initial() ([]byte, error) {
+	return json.Marshal(state{Rate: 2})
+}
+
+// Advance using only the step number, prior state, and recorded input. Reject input you cannot use instead of silently accepting it.
+func advance(step int, previous, input []byte) ([]byte, error) {
+	var given map[string]any
+	if err := json.Unmarshal(input, &given); err != nil {
+		return nil, err
+	}
+	if len(given) > 0 {
+		return nil, fmt.Errorf("This world does not accept input for a step; fork it to make changes.")
+	}
+	var s state
+	if err := json.Unmarshal(previous, &s); err != nil {
+		return nil, err
+	}
+	s.Total += s.Rate
+	return json.Marshal(s)
+}
+
+// change: fork a history at step at, update control values, and do not advance.
+func change(at int, previous, edits []byte) ([]byte, error) {
+	var s state
+	if err := json.Unmarshal(previous, &s); err != nil {
+		return nil, err
+	}
+	var edit struct {
+		Rate *int `json:"rate"`
+	}
+	if err := json.Unmarshal(edits, &edit); err != nil {
+		return nil, err
+	}
+	if edit.Rate != nil {
+		if *edit.Rate < 0 || *edit.Rate > 9 {
+		return nil, fmt.Errorf("rate must be an integer from 0 through 9")
+		}
+		s.Rate = *edit.Rate
+	}
+	return json.Marshal(s)
+}
+
+// view: quantity and control-value keys match world.json; writes neither history nor page.
+func view(raw []byte) (map[string]any, error) {
+	var s state
+	if err := json.Unmarshal(raw, &s); err != nil {
+		return nil, err
+	}
+	return map[string]any{"total": s.Total, "rate": s.Rate}, nil
+}

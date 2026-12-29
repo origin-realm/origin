@@ -1,0 +1,106 @@
+{
+  "identity": {
+    "semantic": true, "metadata": false,
+    "aion_id": "origin.ignite.blackstone-cove", "name": "Blackstone Cove",
+    "version": "0.1.0", "protocol_version": "0.1.6", "hash_algorithm": "sha256-v1"
+  },
+  "genesis": {
+    "semantic": true, "metadata": false,
+    "checkpoint": {"ref": "blackstone-cove.genesis", "at": 0, "provenance": "authored-earth-1858"},
+    "entrance_anchors": ["shore"],
+    "seed_commitment": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "initial_entities": [
+      {"entity_id": "causeway", "archetype": "causeway", "location": "shore", "components": {"water-mm": 380}, "provenance": "authored-at-dawn"},
+      {"entity_id": "chao", "archetype": "person", "location": "shore", "components": {"location": "shore", "life-state": "active", "nets": 0, "watch-hours": 0}, "provenance": "genesis-declared-standing"},
+      {"entity_id": "wei", "archetype": "person", "location": "islet", "components": {"location": "islet", "life-state": "active", "nets": 0, "watch-hours": 0}, "provenance": "genesis-declared-standing"}
+    ],
+    "residents": [
+      {"self_id": "self.chao", "incarnation_id": "body.chao", "mind_epoch_id": "mind.chao", "entity_id": "chao", "profile_id": "person"},
+      {"self_id": "self.wei", "incarnation_id": "body.wei", "mind_epoch_id": "mind.wei", "entity_id": "wei", "profile_id": "net-keeper"}
+    ]
+  },
+  "ontology": {
+    "semantic": true, "metadata": false,
+    "components": [
+      {"component_id": "water-mm", "kind": "int", "minimum": 0, "maximum": 1000, "default": 380},
+      {"component_id": "location", "kind": "id", "default": "shore"},
+      {"component_id": "life-state", "kind": "string", "enum": ["active"], "default": "active"},
+      {"component_id": "nets", "kind": "int", "minimum": 0, "maximum": 2000001, "default": 0},
+      {"component_id": "watch-hours", "kind": "int", "minimum": 0, "maximum": 2000001, "default": 0}
+    ],
+    "archetypes": [
+      {"archetype_id": "causeway", "required": ["water-mm"]},
+      {"archetype_id": "person", "required": ["location", "life-state", "nets", "watch-hours"]}
+    ]
+  },
+  "space": {
+    "semantic": true, "metadata": false, "unit": "millimetre",
+    "locations": [
+      {"location_id": "shore", "anchor": {"x_mm": 0, "y_mm": 0, "z_mm": 0}},
+      {"location_id": "islet", "anchor": {"x_mm": 18000, "y_mm": 0, "z_mm": 0}}
+    ],
+    "edges": [{"from": "shore", "to": "islet", "verb": "cross"}, {"from": "islet", "to": "shore", "verb": "cross"}]
+  },
+  "verbs": {
+    "semantic": true, "metadata": false,
+    "verbs": [
+      {"verb_id": "tide", "target_kind": "none", "origins": ["world-driver"], "governing_law": "law.tide", "capability": "act.tide", "temporal_mode": "instant"},
+      {"verb_id": "cross", "arguments": [{"name": "target", "kind": "id", "required": true}], "target_kind": "location", "origins": ["resident-will"], "governing_law": "law.cross", "capability": "act.cross", "temporal_mode": "instant"},
+      {"verb_id": "mend", "target_kind": "none", "origins": ["resident-will"], "governing_law": "law.mend", "capability": "act.mend", "temporal_mode": "instant"},
+      {"verb_id": "wait", "target_kind": "none", "origins": ["resident-will"], "governing_law": "law.wait", "capability": "act.wait", "temporal_mode": "instant"}
+    ]
+  },
+  "laws": {
+    "semantic": true, "metadata": false,
+    "laws": [
+      {"law_id": "law.tide", "version": "0.1.0", "implementation": "blackstone/tide-v1", "governs": ["tide"], "reads": ["causeway.water-mm"], "writes": ["causeway.water-mm"], "precondition": {"op": "true"}, "effects": [{"op": "set", "path": "causeway.water-mm", "value": {"from": "blackstone/tide-v1"}}]},
+      {"law_id": "law.cross", "version": "0.1.0", "implementation": "basalt/cross-v1", "governs": ["cross"], "reads": ["subject.location", "causeway.water-mm", "subject.life-state"], "writes": ["subject.location"], "precondition": {"op": "and", "args": [{"op": "eq", "path": "subject.life-state", "value": "active"}, {"op": "lte", "path": "causeway.water-mm", "value": 200}]}, "effects": [{"op": "set", "path": "subject.location", "value": {"from": "intent.target"}}]},
+      {"law_id": "law.mend", "version": "0.1.0", "implementation": "blackstone/mend-v1", "governs": ["mend"], "reads": ["subject.nets"], "writes": ["subject.nets"], "precondition": {"op": "true"}, "effects": [{"op": "add", "path": "subject.nets", "value": 1}]},
+      {"law_id": "law.wait", "version": "0.1.0", "implementation": "blackstone/wait-v1", "governs": ["wait"], "reads": ["causeway.water-mm", "subject.watch-hours"], "writes": ["subject.watch-hours"], "precondition": {"op": "true"}, "effects": [{"op": "add", "path": "subject.watch-hours", "value": 1}]}
+    ]
+  },
+  "time": {
+    "semantic": true, "metadata": false,
+    "clock": {"unit": "hour", "nanoseconds_per_moment": 3600000000000, "start": 0, "end": 2000000},
+    "entry_windows": [{"start": 0, "end": 0}],
+    "chronostrata": [{"chronostratum_id": "wooden-sail-era", "start": 0, "end": 2000000, "checkpoint_ref": "blackstone-cove.genesis"}],
+    "simulation_regimes": [{"regime_id": "hourly", "start": 0, "end": 2000000, "step_moments": 1, "resolution": "one-world-hour"}],
+    "law_epochs": [{"law_epoch_id": "coastal-v1", "start": 0, "law_versions": {"law.tide": "0.1.0", "law.cross": "0.1.0", "law.mend": "0.1.0", "law.wait": "0.1.0"}}]
+  },
+  "dynamics": {
+    "semantic": true, "metadata": false, "chance": "none",
+    "drivers": [{"driver_id": "hourly-tide", "origin": "world-driver", "priority": 0, "cadence_moments": 1, "trigger": {"op": "true"}, "emits": "tide"}]
+  },
+  "observation": {
+    "semantic": true, "metadata": false, "genesis_delivery": "all-declared",
+    "profiles": [
+      {"profile_id": "person", "channels": ["sight"], "range_mm": 20000, "fields": [
+        {"name": "tide_mm", "source_path": "causeway.water-mm", "transform": "blackstone/value-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}},
+        {"name": "place", "source_path": "subject.location", "transform": "blackstone/value-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}},
+        {"name": "nets_mended", "source_path": "subject.nets", "transform": "blackstone/value-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}
+      ]},
+      {"profile_id": "net-keeper", "channels": ["sight"], "range_mm": 20000, "fields": [
+        {"name": "tide_mm", "source_path": "causeway.water-mm", "transform": "blackstone/value-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}},
+        {"name": "place", "source_path": "subject.location", "transform": "blackstone/value-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}},
+        {"name": "nets_mended", "source_path": "subject.nets", "transform": "blackstone/value-v1", "visibility_policy": {"existence": "disclosed", "metadata": "disclosed", "payload_hash": "disclosed", "payload": "disclosed", "audience": "resident"}}
+      ]}
+    ],
+    "memory_policy": {"mode": "encoded-experience", "requires_receipt": true, "raw_ledger_allowed": false}
+  },
+  "lifecycle": {"semantic": true, "metadata": false, "initial_state": "active", "terminal": "none"},
+  "boundary": {
+    "semantic": true, "metadata": false,
+    "admission": {
+      "policy_id": "closed-cove-standing", "allowed_origin_aions": [],
+      "memory_mode": "reject", "allowed_capabilities": ["act.cross", "act.mend", "act.wait"],
+      "artifact_policy": {"mode": "none", "allowed_kinds": []}, "credential_kinds": [],
+      "destination_archetype": "person", "destination_profile": "person", "entrance_anchor": "shore",
+      "create_local_body": true, "require_exclusive_lease": true
+    },
+    "export": {"memory_mode": "none", "allowed_artifacts": [], "allowed_capabilities": [], "ledger_mode": "lineage-attestation", "body_mode": "remain-in-aion"}
+  },
+  "materialization": {
+    "semantic": true, "metadata": false, "substance": "genesis-complete",
+    "temporary_state": {"discardable": true, "may_cause": false, "may_be_perceived": false, "may_be_exported": false, "may_consume_semantic_entropy": false}
+  }
+}

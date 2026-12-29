@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "kind": "temperature-mae-study-v1-world",
+  "model_steps": 2,
+  "step": 2,
+  "position": 13,
+  "bytes": 62995,
+  "prefix_root": "sha256:45514b556ccffc8fa17640cf47cf660b046360c09f25ddce3e04afed3fdeab76",
+  "fork": {
+    "step": 1,
+    "source_prefix_root": "sha256:624f67b3b58e8918a5ceba9eaa391dd40185728e2140c3403a2537a0e169d654",
+    "source": "area",
+    "source_position": 5,
+    "change": "{\"weighting\":\"equal-bands\"}"
+  },
+  "fork_intent": "sha256:26907275ae77414fa3e2d18df27a9e41c50264076c169317bbb3e93ab0edf2b8"
+}

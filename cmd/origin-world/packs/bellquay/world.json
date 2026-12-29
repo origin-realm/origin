@@ -1,0 +1,26 @@
+{
+  "id": "bellquay",
+  "name": "Bell Keepers",
+  "steps": 4,
+  "step_unit": "action turns",
+  "clock": {"unit": "action turns"},
+  "quantities": [
+    {"key": "ren_attendance", "name": "Ren attendance", "unit": "turns", "kind": "stock"},
+    {"key": "mira_attendance", "name": "Mira attendance", "unit": "turns", "kind": "stock"},
+    {"key": "low_due", "name": "Low bell due step", "unit": "step", "kind": "stock"},
+    {"key": "high_due", "name": "High bell due step", "unit": "step", "kind": "stock"},
+    {"key": "low_holder", "name": "Who holds the low bell", "unit": "", "kind": "category"},
+    {"key": "low_status", "name": "Low bell commitment", "unit": "", "kind": "category"},
+    {"key": "high_holder", "name": "Who holds the high bell", "unit": "", "kind": "category"},
+    {"key": "high_status", "name": "High bell commitment", "unit": "", "kind": "category"}
+  ],
+  "controls": [
+    {"key": "choice", "name": "Next step: who does what?", "unit": "option", "type": "string",
+     "note": "Public operator view. A rejected choice still advances one step; branch from the same moment to try a different person or action.",
+     "choices": ["ren-claim-low", "mira-claim-low", "ren-fulfil-low", "mira-fulfil-low",
+       "ren-attend-low", "mira-attend-low", "ren-withdraw-low", "mira-withdraw-low",
+       "ren-claim-high", "mira-claim-high", "ren-fulfil-high", "mira-fulfil-high",
+       "ren-attend-high", "mira-attend-high", "ren-withdraw-high", "mira-withdraw-high",
+       "ren-rest", "mira-rest"]}
+  ]
+}

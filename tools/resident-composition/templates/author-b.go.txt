@@ -1,0 +1,95 @@
+// Package assay owns an intervention policy for the METRON research lab.
+package assay
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+
+	"github.com/origin-realm/origin/installation"
+	"github.com/origin-realm/origin/kernel"
+	"github.com/origin-realm/origin/kosmos/aions/metron"
+	"github.com/origin-realm/origin/nous/oracle"
+	"github.com/origin-realm/origin/nous/resident/supervision"
+	"github.com/origin-realm/origin/proto/spec"
+)
+
+// Offer registers this author's prepare-then-probe policy.
+func Offer() installation.InstallationOffer {
+	return installation.InstallationOffer{
+		World: "metron/first-measure", ResidentProfile: "metron/static", DeviceProfile: "intervention-lab/offline",
+		Version: "1", MinimumPhases: metron.PhaseLimit, MaximumPhases: metron.PhaseLimit,
+		Assemble: newLab,
+		Provider: func(self spec.SelfID) oracle.Oracle { return probeDevice{creator: self == metron.Creator} },
+	}
+}
+
+func newLab() (*kernel.HostedRealm, supervision.Config, error) {
+	registry, err := metron.Host()
+	if err != nil {
+		return nil, supervision.Config{}, err
+	}
+	realm, err := registry.Summon(metron.CanonicalScripture())
+	if err != nil {
+		return nil, supervision.Config{}, err
+	}
+	profile, err := metron.BuildConfig(realm.Realm().Realm(), metron.RunIDDefault, metron.TrialIDDefault)
+	return realm, profile, err
+}
+
+type probeDevice struct{ creator bool }
+
+func (probeDevice) Name() string                  { return "intervention-lab" }
+func (probeDevice) Awaken(context.Context) error  { return nil }
+func (probeDevice) Silence(context.Context) error { return nil }
+func (probeDevice) CommuneStream(context.Context, *oracle.Petition) (<-chan oracle.Fragment, error) {
+	return nil, errors.New("intervention lab uses synchronous requests")
+}
+
+func (device probeDevice) Commune(ctx context.Context, request *oracle.Petition) (*oracle.Revelation, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if len(request.Dialogue) != 2 {
+		return nil, errors.New("intervention lab requires a resident request")
+	}
+	var input struct {
+		Content json.RawMessage `json:"content"`
+		Percept struct {
+			Observation map[string]json.RawMessage `json:"observation"`
+		} `json:"percept"`
+		Choices []struct {
+			ID string `json:"id"`
+		} `json:"choices"`
+	}
+	if err := json.Unmarshal([]byte(request.Dialogue[1].Content), &input); err != nil {
+		return nil, err
+	}
+	if len(input.Content) != 0 {
+		if !device.creator {
+			return nil, errors.New("intervention lab does not write final reports")
+		}
+		return &oracle.Revelation{Content: "Prepare a sample and measure its response to do(X=0)."}, nil
+	}
+	choice := "WAIT"
+	if !device.creator {
+		raw := input.Percept.Observation["lab"]
+		var lab metron.Lab
+		if err := json.Unmarshal(raw, &lab); err != nil {
+			return nil, fmt.Errorf("decode delivered lab: %w", err)
+		}
+		switch {
+		case lab.Ready:
+			choice = "do_X_0"
+		case lab.SampleSerial == 0:
+			choice = "PREPARE"
+		}
+	}
+	for _, offered := range input.Choices {
+		if offered.ID == choice {
+			return &oracle.Revelation{Content: choice}, nil
+		}
+	}
+	return nil, fmt.Errorf("intervention lab was not offered %q", choice)
+}

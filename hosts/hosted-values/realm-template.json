@@ -1,0 +1,389 @@
+{
+  "identity": {
+    "semantic": true,
+    "metadata": false,
+    "aion_id": "hosted.values.laboratory",
+    "name": "Hosted Value Laboratory",
+    "version": "1.0.0",
+    "protocol_version": "0.1.3",
+    "rulebook": "hosted-values-laboratory",
+    "rulebook_binding": {
+      "version": "1.0.0",
+      "surface": [
+        "atom-counts",
+        "rgb-samples"
+      ]
+    },
+    "hash_algorithm": "sha256-v1",
+    "content_hash": "sha256:f752fcd43c202d100db097ee7b54a2e4f2c470fbf93450b88d4caef5d574c619"
+  },
+  "genesis": {
+    "semantic": true,
+    "metadata": false,
+    "checkpoint": {
+      "ref": "checkpoint.genesis",
+      "state_hash": "sha256:e6396b8f19153e1160772fc4ca9610eb806765af972b44a3459e0c6b1a0261a3",
+      "at": 0,
+      "provenance": "hosted-values-contract"
+    },
+    "entrance_anchors": [
+      "kelp-hollow"
+    ],
+    "seed_commitment": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "initial_entities": [
+      {
+        "entity_id": "warden",
+        "archetype": "warden",
+        "location": "kelp-hollow",
+        "components": {
+          "location": "kelp-hollow",
+          "life-state": "active",
+          "counter": 0,
+          "atoms": {
+            "left": {
+              "h": 2
+            },
+            "right": {
+              "h": 2
+            }
+          },
+          "color": [
+            0,
+            0,
+            0
+          ]
+        },
+        "provenance": "genesis"
+      }
+    ],
+    "residents": [
+      {
+        "self_id": "self.tidewatch.keeper",
+        "incarnation_id": "incarnation.tidewatch.keeper",
+        "mind_epoch_id": "mind.tidewatch.keeper",
+        "entity_id": "warden",
+        "profile_id": "keeper"
+      }
+    ]
+  },
+  "ontology": {
+    "semantic": true,
+    "metadata": false,
+    "components": [
+      {
+        "component_id": "location",
+        "kind": "id",
+        "default": "kelp-hollow"
+      },
+      {
+        "component_id": "life-state",
+        "kind": "string",
+        "default": "active",
+        "enum": [
+          "active"
+        ]
+      },
+      {
+        "component_id": "counter",
+        "kind": "int",
+        "default": 0
+      },
+      {
+        "component_id": "atoms",
+        "kind": "balanced-atoms",
+        "default": {
+          "left": {
+            "h": 2
+          },
+          "right": {
+            "h": 2
+          }
+        }
+      },
+      {
+        "component_id": "color",
+        "kind": "rgb8",
+        "default": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "archetypes": [
+      {
+        "archetype_id": "warden",
+        "required": [
+          "atoms",
+          "color",
+          "counter",
+          "life-state",
+          "location"
+        ]
+      }
+    ]
+  },
+  "space": {
+    "semantic": true,
+    "metadata": false,
+    "unit": "millimetre",
+    "locations": [
+      {
+        "location_id": "kelp-hollow",
+        "anchor": {
+          "x_mm": 0,
+          "y_mm": 0,
+          "z_mm": 0
+        }
+      }
+    ],
+    "edges": null
+  },
+  "verbs": {
+    "semantic": true,
+    "metadata": false,
+    "verbs": [
+      {
+        "verb_id": "set-samples",
+        "target_kind": "none",
+        "origins": [
+          "world-driver",
+          "resident-will"
+        ],
+        "arguments": [
+          {
+            "name": "atoms",
+            "kind": "balanced-atoms",
+            "required": true
+          },
+          {
+            "name": "color",
+            "kind": "rgb8",
+            "required": true
+          },
+          {
+            "name": "mode",
+            "kind": "string",
+            "required": true
+          }
+        ],
+        "governing_law": "law.set-samples",
+        "capability": "act.set-samples",
+        "temporal_mode": "instant"
+      }
+    ]
+  },
+  "laws": {
+    "semantic": true,
+    "metadata": false,
+    "laws": [
+      {
+        "law_id": "law.set-samples",
+        "version": "1.0.0",
+        "implementation": "laboratory.set-samples",
+        "governs": [
+          "set-samples"
+        ],
+        "reads": [
+          "entities.warden.counter"
+        ],
+        "writes": [
+          "entities.warden.counter",
+          "entities.warden.atoms",
+          "entities.warden.color"
+        ],
+        "precondition": {
+          "op": "true"
+        },
+        "effects": [
+          {
+            "op": "add",
+            "path": "entities.warden.counter",
+            "value": 1
+          },
+          {
+            "op": "set",
+            "path": "entities.warden.atoms",
+            "value": {
+              "from": "laboratory.set-samples"
+            }
+          },
+          {
+            "op": "set",
+            "path": "entities.warden.color",
+            "value": {
+              "from": "laboratory.set-samples"
+            }
+          }
+        ],
+        "invariants": []
+      }
+    ]
+  },
+  "time": {
+    "semantic": true,
+    "metadata": false,
+    "clock": {
+      "unit": "second",
+      "nanoseconds_per_moment": 1000000000,
+      "start": 0,
+      "end": 64
+    },
+    "entry_windows": [
+      {
+        "start": 0,
+        "end": 0
+      }
+    ],
+    "chronostrata": [
+      {
+        "chronostratum_id": "kelp-hollow",
+        "start": 0,
+        "end": 64,
+        "checkpoint_ref": "checkpoint.genesis"
+      }
+    ],
+    "simulation_regimes": [
+      {
+        "regime_id": "exact",
+        "start": 0,
+        "end": 64,
+        "step_moments": 1,
+        "resolution": "kelp-hollow"
+      }
+    ],
+    "law_epochs": [
+      {
+        "law_epoch_id": "law-epoch.kelp-hollow",
+        "start": 0,
+        "law_versions": {
+          "law.set-samples": "1.0.0"
+        }
+      }
+    ]
+  },
+  "dynamics": {
+    "semantic": true,
+    "metadata": false,
+    "chance": "none",
+    "entropy_streams": null,
+    "drivers": [
+      {
+        "driver_id": "driver.dormant",
+        "origin": "world-driver",
+        "priority": 0,
+        "cadence_moments": 1,
+        "trigger": {
+          "op": "false"
+        },
+        "emits": "set-samples"
+      }
+    ]
+  },
+  "observation": {
+    "semantic": true,
+    "metadata": false,
+    "profiles": [
+      {
+        "profile_id": "keeper",
+        "channels": [
+          "presence"
+        ],
+        "range_mm": 0,
+        "exposure_delta_mk": 0,
+        "fields": [
+          {
+            "name": "counter",
+            "source_path": "entities.warden.counter",
+            "transform": "laboratory.identity-v1",
+            "visibility_policy": {
+              "existence": "disclosed",
+              "metadata": "disclosed",
+              "payload_hash": "disclosed",
+              "payload": "disclosed",
+              "audience": "resident"
+            }
+          },
+          {
+            "name": "atoms",
+            "source_path": "entities.warden.atoms",
+            "transform": "laboratory.identity-v1",
+            "visibility_policy": {
+              "existence": "disclosed",
+              "metadata": "disclosed",
+              "payload_hash": "disclosed",
+              "payload": "disclosed",
+              "audience": "resident"
+            }
+          },
+          {
+            "name": "color",
+            "source_path": "entities.warden.color",
+            "transform": "laboratory.identity-v1",
+            "visibility_policy": {
+              "existence": "disclosed",
+              "metadata": "disclosed",
+              "payload_hash": "disclosed",
+              "payload": "disclosed",
+              "audience": "resident"
+            }
+          }
+        ]
+      }
+    ],
+    "memory_policy": {
+      "mode": "none",
+      "requires_receipt": false,
+      "raw_ledger_allowed": false
+    }
+  },
+  "lifecycle": {
+    "semantic": true,
+    "metadata": false,
+    "terminal": "none",
+    "initial_state": "active",
+    "transitions": null,
+    "outcomes": null
+  },
+  "boundary": {
+    "semantic": true,
+    "metadata": false,
+    "admission": {
+      "policy_id": "kelp-hollow",
+      "allowed_origin_aions": null,
+      "memory_mode": "seal",
+      "allowed_capabilities": null,
+      "artifact_policy": {
+        "mode": "none",
+        "allowed_kinds": null
+      },
+      "credential_kinds": null,
+      "destination_archetype": "warden",
+      "destination_profile": "keeper",
+      "entrance_anchor": "kelp-hollow",
+      "create_local_body": true,
+      "require_exclusive_lease": true
+    },
+    "export": {
+      "memory_mode": "none",
+      "allowed_artifacts": null,
+      "allowed_capabilities": null,
+      "ledger_mode": "lineage-attestation",
+      "body_mode": "remain-in-aion"
+    }
+  },
+  "materialization": {
+    "semantic": true,
+    "metadata": false,
+    "substance": "genesis-complete",
+    "regions": null,
+    "refinements": null,
+    "temporary_state": {
+      "discardable": true,
+      "may_cause": false,
+      "may_be_perceived": false,
+      "may_be_exported": false,
+      "may_consume_semantic_entropy": false
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 244" width="488" height="244" role="img" aria-labelledby="pulse-plate-title pulse-plate-description">
+  <title id="pulse-plate-title">One rule change, two counter traces</title>
+  <desc id="pulse-plate-description">Both totals are zero at step zero and two at step one. At step two the new rule reaches five points and the unchanged rule reaches four.</desc>
+  <rect width="488" height="244" fill="#eee8da"/>
+  <path d="M61 196H442M61 146H442M61 96H442M61 46H442M61 46V199M188 46V199M315 46V199M442 46V199" fill="none" stroke="#c4c6b6"/>
+  <g fill="#192b2a" font-family="monospace" font-size="15.5">
+    <text x="61" y="25">TOTAL POINTS</text>
+    <text x="394" y="25">STEP →</text>
+    <g text-anchor="end">
+      <text x="47" y="201">0</text><text x="47" y="151">6</text>
+      <text x="47" y="101">12</text><text x="47" y="51">18</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="61" y="222">0</text><text x="188" y="222">1</text>
+      <text x="315" y="222">2</text><text x="442" y="222">3</text>
+    </g>
+  </g>
+  <polyline points="61,196 188,179.33 315,162.67 442,146" fill="none" stroke="#176965" stroke-width="3" stroke-dasharray="8 5" stroke-linecap="round"/>
+  <polyline points="61,196 188,179.33 315,154.33 442,129.33" fill="none" stroke="#b44722" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M315 145V94H347" fill="none" stroke="#b44722" stroke-width="1.5"/>
+  <circle cx="315" cy="154.33" r="6" fill="#eee8da" stroke="#b44722" stroke-width="3"/>
+  <text x="355" y="99" fill="#b44722" font-family="monospace" font-size="16">5 VS 4</text>
+</svg>

@@ -1,0 +1,288 @@
+{
+  "roster": "origin-host-roster/1",
+  "bindings": [
+    {
+      "kind": "law",
+      "implementation": "atlas/evidence-v1",
+      "version": "1.0.0",
+      "digest": "sha256:5053f7819f6675d24608e2ceab2bd279626ab27bf739d7c298b8f0563bf64dd8",
+      "reads": ["bridge.workbook"],
+      "writes": ["bridge.workbook"]
+    },
+    {
+      "kind": "law",
+      "implementation": "atlas/evidence-v2",
+      "version": "2.0.0",
+      "digest": "sha256:d5d65f3b143f748063d27d0c47daf40cfab639accc7c21f424cfa56dc8e8843e",
+      "reads": ["bridge.workbook"],
+      "writes": ["bridge.workbook"]
+    },
+    {
+      "kind": "observation-transform",
+      "implementation": "atlas/presence-v1",
+      "version": "1.0.0",
+      "digest": "sha256:a71dc7dd892b1f71418303391087327dfcab582eaf7edc028484e65d04d37dd3",
+      "reads": ["bridge.location"],
+      "writes": []
+    },
+    {
+      "kind": "law",
+      "implementation": "basalt/cross-v1",
+      "version": "0.1.0",
+      "digest": "sha256:a689b005b999eff8ab31de5d19e784788f86c7bd827a99ddf30c5e740d22dd29",
+      "reads": [
+        "entities.causeway.water-mm",
+        "subject.life-state",
+        "subject.location"
+      ],
+      "writes": [
+        "subject.location"
+      ]
+    },
+    {
+      "kind": "law",
+      "implementation": "basalt/depart-v1",
+      "version": "0.1.0",
+      "digest": "sha256:a03e58c9502edda885926999bf28ed95a94d7b7e044ececaf1ddfa6b808d9298",
+      "reads": [
+        "entities.tide-card.owner",
+        "entities.weather.phase",
+        "subject.life-state",
+        "subject.location"
+      ],
+      "writes": [
+        "subject.life-state"
+      ]
+    },
+    {
+      "kind": "law",
+      "implementation": "basalt/drain-v1",
+      "version": "0.1.0",
+      "digest": "sha256:9939dafcbe4b0339a91f816661b4e0ffa9fac4cc78eb83999c5aafccec4eba58",
+      "reads": [
+        "entities.causeway.water-mm",
+        "entities.weather.phase"
+      ],
+      "writes": [
+        "entities.causeway.water-mm"
+      ]
+    },
+    {
+      "kind": "law",
+      "implementation": "basalt/enter-v1",
+      "version": "0.1.0",
+      "digest": "sha256:33de9531c1fc18f0433eb698cbe90941c64960e28b508a50c476d0cfd3ea9900",
+      "reads": [
+        "subject.life-state",
+        "subject.location"
+      ],
+      "writes": [
+        "subject.location"
+      ]
+    },
+    {
+      "kind": "law",
+      "implementation": "basalt/exposure-v1",
+      "version": "0.1.0",
+      "digest": "sha256:272563161941aeff9c733a967f481c2605fba35cb4fd3ce18c51f6644f4a31b6",
+      "reads": [
+        "entities.weather.phase",
+        "subject.location",
+        "subject.temperature-mk"
+      ],
+      "writes": [
+        "subject.life-state",
+        "subject.temperature-mk"
+      ]
+    },
+    {
+      "kind": "law",
+      "implementation": "basalt/open-v1",
+      "version": "0.1.0",
+      "digest": "sha256:d450333205c686d05bdfde45c90c3f0c220b82dd0376775f53f30d962e9ed928",
+      "reads": [
+        "entities.locker.open",
+        "subject.location"
+      ],
+      "writes": [
+        "entities.locker.open"
+      ]
+    },
+    {
+      "kind": "law",
+      "implementation": "basalt/runoff-v1",
+      "version": "0.1.0",
+      "digest": "sha256:6f58f1670899f2768f191b91494f2643965d7e6110309c1c1997c1c30ed47a7e",
+      "reads": [
+        "entities.catchment.drainage-mm",
+        "entities.causeway.water-mm",
+        "entities.weather.rain-mm"
+      ],
+      "writes": [
+        "entities.causeway.water-mm"
+      ]
+    },
+    {
+      "kind": "law",
+      "implementation": "basalt/storm-abate-v1",
+      "version": "0.1.0",
+      "digest": "sha256:0ae072c03ed181c180c5269d99226612eda03047389b40a2f92591406cb19188",
+      "reads": [
+        "entities.weather.phase"
+      ],
+      "writes": [
+        "entities.weather.phase",
+        "entities.weather.rain-mm"
+      ]
+    },
+    {
+      "kind": "law",
+      "implementation": "basalt/storm-arrive-v1",
+      "version": "0.1.0",
+      "digest": "sha256:6845a5c6415acc25725237d6a2d4acb9bdef0a55958c071d220b9085929f91ea",
+      "reads": [
+        "entities.weather.phase"
+      ],
+      "writes": [
+        "entities.weather.phase",
+        "entities.weather.rain-mm"
+      ]
+    },
+    {
+      "kind": "law",
+      "implementation": "basalt/take-v1",
+      "version": "0.1.0",
+      "digest": "sha256:0d5355493887336131234ae5747991518a8f7f7370d7b6f46ab378eb858662eb",
+      "reads": [
+        "entities.locker.open",
+        "entities.tide-card.owner",
+        "subject.location"
+      ],
+      "writes": [
+        "entities.tide-card.owner"
+      ]
+    },
+    {
+      "kind": "law",
+      "implementation": "vigrid/horn-v1",
+      "version": "0.1.0",
+      "digest": "sha256:d58696d5236ca6e18bf24f5485c82f0b1da2adc63cd111038e14a576ec41c3f6",
+      "reads": [
+        "entities.field.battle"
+      ],
+      "writes": [
+        "entities.field.battle"
+      ]
+    },
+    {
+      "kind": "law",
+      "implementation": "vigrid/strike-v1",
+      "version": "0.1.0",
+      "digest": "sha256:d275b03db9217193f5919b516a5955501173d0e5c25db1ea79de4f4e05bdfd9c",
+      "reads": [
+        "entities.field.battle",
+        "entities.host-aesir.hp",
+        "entities.host-jotnar.hp",
+        "subject.faction"
+      ],
+      "writes": [
+        "entities.field.last-fury",
+        "entities.host-aesir.hp",
+        "entities.host-jotnar.hp"
+      ]
+    },
+    {
+      "kind": "materializer",
+      "implementation": "basalt/catchment-v1",
+      "version": "0.1.0",
+      "digest": "sha256:680100dd3ca11759ae5c07a245794db562d7e4b706d539b9f03369d9f38db07a",
+      "writes": [
+        "entities.catchment.drainage-mm"
+      ]
+    },
+    {
+      "kind": "materializer",
+      "implementation": "vigrid/tally-v1",
+      "version": "0.1.0",
+      "digest": "sha256:0e1ed68c30382ffebf8c7f5e31424cb9149589daddbbb130b29f44ae3da1dad7",
+      "writes": [
+        "entities.field.last-fury"
+      ]
+    },
+    {
+      "kind": "observation-transform",
+      "implementation": "faction-identity-v1",
+      "version": "1.0.0",
+      "digest": "sha256:26ec5953d39db895026ad449044dd6be3d676ecbf614a38afb128ea157549e8c",
+      "reads": [
+        "subject.faction"
+      ]
+    },
+    {
+      "kind": "observation-transform",
+      "implementation": "integer-identity-v1",
+      "version": "1.0.0",
+      "digest": "sha256:e54b9d92f6087f40281ae361d0fa6eb71bf042d65d21d3bd5456aa2e3446d7a8",
+      "reads": [
+        "entities.causeway.water-mm",
+        "subject.temperature-mk"
+      ]
+    },
+    {
+      "kind": "observation-transform",
+      "implementation": "literacy-v1",
+      "version": "1.0.0",
+      "digest": "sha256:5aa10e383f2d21797990777b5361fba399e24a7161ad20bfb7589bb99ebb87d6",
+      "reads": [
+        "entities.tide-card.owner"
+      ]
+    },
+    {
+      "kind": "observation-transform",
+      "implementation": "passable-category-v1",
+      "version": "1.0.0",
+      "digest": "sha256:a5ec13dc116bd83e0f420b5dca30a6f8fd73332738a5a64e8dbde804e6f22397",
+      "reads": [
+        "entities.causeway.water-mm"
+      ]
+    },
+    {
+      "kind": "observation-transform",
+      "implementation": "temperature-band-v1",
+      "version": "1.0.0",
+      "digest": "sha256:7f54d448e4e644458d0f6c6e780f587012f6d5bf39f4c43dfe904778366817dc",
+      "reads": [
+        "subject.temperature-mk"
+      ]
+    },
+    {
+      "kind": "observation-transform",
+      "implementation": "vigrid-int-identity-v1",
+      "version": "1.0.0",
+      "digest": "sha256:762ba7bf6a6f334198f74b03e1649b7466f516e6cb618c30319369fcee896300",
+      "reads": [
+        "entities.field.last-fury",
+        "entities.host-aesir.hp",
+        "entities.host-jotnar.hp"
+      ]
+    },
+    {
+      "kind": "projection",
+      "implementation": "basalt/drainage-projection-v1",
+      "version": "0.1.0",
+      "digest": "sha256:69e173d4f532a52382ed9f56dd1dcf7ec7ed383bfbe84e43b38c4f1a0635b1f6",
+      "reads": [
+        "entities.catchment.drainage-mm"
+      ]
+    },
+    {
+      "kind": "projection",
+      "implementation": "vigrid/fury-projection-v1",
+      "version": "0.1.0",
+      "digest": "sha256:739f59b20a0b848ea1a929fe20f478b02daa37b7f4cb135fa60e80da8899750e",
+      "reads": [
+        "entities.field.last-fury"
+      ]
+    }
+  ]
+}

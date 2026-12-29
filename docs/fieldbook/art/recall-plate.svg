@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="recall-plate-title recall-plate-description">
+  <title id="recall-plate-title">A window selects a pair from an unchanged ledger</title>
+  <desc id="recall-plate-description">The four bits 01 / 11 point to the latest harmful and harmless observations at that exact window, encounters 2 and 3. The ledger also contains an earlier harmless observation and an unwitnessed encounter. Flip just the first bit and there is no exact pair.</desc>
+  <defs>
+    <pattern id="recall-plate-hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M-1 7 7-1M4 11 11 4" fill="none" stroke="#b2a996" stroke-width=".6"/>
+    </pattern>
+  </defs>
+  <path fill="#eeeadf" d="M0 0h1120v560H0z"/>
+  <path d="M35 37h1050v486H35z" fill="none" stroke="#a29d88"/>
+  <path d="M64 113h325M64 406h325M542 113h510M542 466h510" fill="none" stroke="#31524a"/>
+  <path d="M37 37h14m-16 2v14m1050-16h-16m16 2v14M37 523h14m-16-2v-14m1050 16h-16m16-2v-14" fill="none" stroke="#31524a" stroke-width="2"/>
+
+  <g font-family="Georgia, serif" fill="#193a35">
+    <text x="64" y="95" font-size="35">Window in question</text>
+    <text x="542" y="95" font-size="35">Applied history</text>
+  </g>
+
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#55574a" letter-spacing="1.4">
+    <text x="208" y="151" text-anchor="middle">A</text>
+    <text x="317" y="151" text-anchor="middle">B</text>
+    <text x="64" y="216">OLDER</text>
+    <text x="64" y="318">NEWER</text>
+    <text x="572" y="144">ENTRY</text>
+    <text x="663" y="144">WINDOW</text>
+    <text x="850" y="144">OUTCOME</text>
+  </g>
+
+  <path d="M163 166h90v84h-90z" fill="#f7f1e4" stroke="#a64327" stroke-width="2"/>
+  <path d="M272 166h90v84h-90zM163 268h90v84h-90zM272 268h90v84h-90z" fill="#234a41"/>
+  <g font-family="monospace" font-size="52" text-anchor="middle">
+    <text x="208" y="226" fill="#9c4129">0</text>
+    <text x="317" y="226" fill="#f8f4e7">1</text>
+    <text x="208" y="328" fill="#f8f4e7">1</text>
+    <text x="317" y="328" fill="#f8f4e7">1</text>
+  </g>
+
+  <path d="M374 259h90q15 0 15 15v7q0 15 15 15h24M518 243v106m0-106h15m-15 106h15" fill="none" stroke="#31524a" stroke-width="2"/>
+  <circle cx="374" cy="259" r="4" fill="#31524a"/>
+  <circle cx="518" cy="296" r="4" fill="#31524a"/>
+
+  <path d="M542 232h510v128H542z" fill="#dce5d6" stroke="#31524a"/>
+  <path d="M542 168h510m-510 64h510m-510 64h510m-510 64h510m-510 64h510" fill="none" stroke="#a29d88"/>
+  <path d="M633 168v256m191-256v256" fill="none" stroke="#a29d88"/>
+
+  <g font-family="monospace" font-size="24" fill="#193a35">
+    <text x="578" y="208">1</text><text x="663" y="208">01 / 11</text>
+    <text x="578" y="272">2</text><text x="663" y="272">01 / 11</text>
+    <text x="578" y="336">3</text><text x="663" y="336">01 / 11</text>
+    <text x="578" y="400">4</text><text x="663" y="400">01 / 11</text>
+  </g>
+
+  <circle cx="856" cy="199" r="8" fill="none" stroke="#216251" stroke-width="2"/>
+  <path d="m856 251 10 12-10 12-10-12z" fill="#9c4129"/>
+  <circle cx="856" cy="327" r="8" fill="#216251"/>
+  <circle cx="856" cy="391" r="9" fill="url(#recall-plate-hatch)" stroke="#746f62"/>
+
+  <g font-family="Arial, sans-serif" font-size="19" font-weight="bold" letter-spacing="1">
+    <text x="882" y="206" fill="#216251">HARMLESS</text>
+    <text x="882" y="270" fill="#9c4129">HARMFUL</text>
+    <text x="882" y="334" fill="#216251">HARMLESS</text>
+    <text x="882" y="398" fill="#55574a">UNWITNESSED</text>
+  </g>
+
+  <g font-family="Georgia, serif" font-size="24">
+    <text x="64" y="445" fill="#9c4129">Flip older A</text>
+    <text x="64" y="478" fill="#193a35"><tspan font-family="monospace" font-size="22">11 / 11</tspan><tspan dx="15">No exact pair</tspan></text>
+    <text x="542" y="497" fill="#193a35">Two opposing witnesses for 01 / 11</text>
+  </g>
+</svg>
